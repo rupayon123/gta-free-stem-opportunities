@@ -12,12 +12,22 @@ const wordSegmenter = typeof Intl.Segmenter === "function"
   ? new Intl.Segmenter(undefined, { granularity: "word" })
   : undefined;
 
+const tokenizedText = new Map<string, string[]>();
 function tokenize(value: string): string[] {
+  const cached = tokenizedText.get(value);
+  if (cached) return cached;
   const chunks = normalizeSearchText(value).match(/\d{4}-\d{2}-\d{2}|[\p{L}\p{M}\p{N}]+/gu) ?? [];
-  return chunks.flatMap((chunk) => {
+  const tokens = chunks.flatMap((chunk) => {
     if (!wordSegmenter || !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(chunk)) return [chunk];
     return Array.from(wordSegmenter.segment(chunk)).filter((part) => part.isWordLike).map((part) => part.segment);
   });
+  // Providers, categories and many recurring event fields repeat across the
+  // catalog. Fuse's tokenizer and the strict term check can reuse those words.
+  if (value.length <= 640) {
+    tokenizedText.set(value, tokens);
+    if (tokenizedText.size > 4096) tokenizedText.delete(tokenizedText.keys().next().value!);
+  }
+  return tokens;
 }
 
 function escapePattern(value: string): string {
@@ -181,21 +191,30 @@ type SearchDocument = {
 };
 
 const languages = Object.keys(languageMeta) as LanguageCode[];
+const categoryTerms = new Map<Opportunity["category"], string[]>();
+function categoryTermsFor(category: Opportunity["category"]) {
+  const cached = categoryTerms.get(category);
+  if (cached) return cached;
+  const terms = [category, ...languages.map(language => translatedCategory(category, language)), ...(categorySearchAliases[category] ?? [])].map(normalizeSearchText);
+  categoryTerms.set(category, terms);
+  return terms;
+}
 const documentCache = new WeakMap<Opportunity, SearchDocument>();
 function documentFor(item: Opportunity): SearchDocument {
   const cached = documentCache.get(item);
   if (cached) return cached;
   const categories = Array.from(new Set([item.category, ...item.categories]));
   const provider = [item.provider, item.organization];
+  const providerText = normalizeSearchText(provider.join(" "));
   const isLibrary = libraryPatterns.some((pattern) => {
     pattern.lastIndex = 0;
-    return pattern.test(normalizeSearchText(provider.join(" ")));
+    return pattern.test(providerText);
   });
   const sourceTopicText = normalizeSearchText([item.title, item.description, ...item.tags].join("\n"));
   const topicAliases = sourceTopicPatterns.flatMap(({ pattern, aliases }) => pattern.test(sourceTopicText) ? aliases : []);
   const fields = {
     title: normalizeSearchText(item.title),
-    categories: categories.flatMap((category) => [category, ...languages.map((language) => translatedCategory(category, language)), ...(categorySearchAliases[category] ?? [])]).map(normalizeSearchText),
+    categories: categories.flatMap(categoryTermsFor),
     provider: [...provider, ...(isLibrary ? ["library"] : [])].map(normalizeSearchText),
     description: [item.description, item.summary].map(normalizeSearchText),
     tags: [...item.tags, ...topicAliases].map(normalizeSearchText),
@@ -254,6 +273,35 @@ function indexFor(items: readonly Opportunity[]): CachedIndex {
   return entry;
 }
 
+function rankMatchingDocuments(index: CachedIndex, tokens: string[]): Opportunity[] {
+  const matchers = tokens.map(token => {
+    const seen = new Map<string, boolean>();
+    return (candidate: string) => {
+      const previous = seen.get(candidate);
+      if (previous !== undefined) return previous;
+      const matches = tokenMatches(token, candidate);
+      seen.set(candidate, matches);
+      return matches;
+    };
+  });
+  const fuseIndex = index.fuse.getIndex();
+  const allRecords = fuseIndex.records;
+  const relevantRecords = allRecords.filter(({ i }) =>
+    matchers.every(matches => index.documents[i].terms.some(matches)),
+  );
+  if (!relevantRecords.length) return [];
+  // Use the same mandatory whole-token test before fuzzy ranking. Keep the
+  // complete corpus's token frequencies and original record positions: making
+  // a new Fuse instance from these candidates would change their scores.
+  if (relevantRecords.length === allRecords.length) return index.fuse.search(tokens.join(" ")).map(({ item }) => item.item);
+  fuseIndex.setIndexRecords(relevantRecords);
+  try {
+    return index.fuse.search(tokens.join(" ")).map(({ item }) => item.item);
+  } finally {
+    fuseIndex.setIndexRecords(allRecords);
+  }
+}
+
 export type OpportunitySearchOptions = { proximityResolved?: boolean };
 
 /** Search only the supplied records; public/age/distance filters remain the caller's responsibility. */
@@ -275,9 +323,7 @@ export function searchOpportunities(items: readonly Opportunity[], query: string
     index.results.set(key, cached);
     return Array.from(cached);
   }
-  const result = index.fuse.search(tokens.join(" "))
-    .filter(({ item }) => tokens.every((token) => item.terms.some((candidate) => tokenMatches(token, candidate))))
-    .map(({ item }) => item.item);
+  const result = rankMatchingDocuments(index, tokens);
   index.results.set(key, result);
   if (index.results.size > maximumCachedQueries) index.results.delete(index.results.keys().next().value!);
   return Array.from(result);

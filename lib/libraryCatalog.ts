@@ -1,6 +1,7 @@
 import type { Opportunity } from "./types";
 import { readAccessibilitySupport } from "./accessibilitySupport";
 import { isOpportunityVerificationStale } from "./opportunityStatus";
+import { unpackLibraryRows } from "./libraryCatalogPacking";
 
 const maximumCatalogSize = 15000;
 const stringLists = ["categories", "communityFocus", "grades", "language", "languages", "accessibility", "tags"] as const;
@@ -14,12 +15,18 @@ function finite(value: unknown): value is number { return typeof value === "numb
 
 /** The optional website catalog must not replace the small, known-good core on failure. */
 export function decodeLibraryCatalog(value: unknown, now = new Date()): Opportunity[] {
-  if (!record(value) || value.schemaVersion !== 1 || !Array.isArray(value.opportunities) || value.count !== value.opportunities.length || value.opportunities.length > maximumCatalogSize) throw new Error("Invalid library catalog.");
+  if (!record(value) || (value.schemaVersion !== 1 && value.schemaVersion !== 2)
+      || !finite(value.count) || !Number.isSafeInteger(value.count) || value.count < 0 || value.count > maximumCatalogSize) {
+    throw new Error("Invalid library catalog.");
+  }
   if (typeof value.generatedAt !== "string" || isOpportunityVerificationStale(value.generatedAt, now) || Date.parse(value.generatedAt) > now.getTime() + 86400000) throw new Error("The library catalog needs a fresh source check.");
   const health = record(value.sourceHealth) && record(value.sourceHealth.library) ? value.sourceHealth.library : null;
   if (!health || health.status !== "healthy" || !finite(health.acceptedListings) || !finite(health.minimumAcceptedListings) || health.acceptedListings < health.minimumAcceptedListings || !finite(health.pageSuccessRatio) || !finite(health.minimumPageSuccessRatio) || health.pageSuccessRatio < health.minimumPageSuccessRatio) throw new Error("Library source checks did not pass.");
+  const entries = value.schemaVersion === 2 ? unpackLibraryRows(value.packed, value.count) : value.opportunities;
+  if (!Array.isArray(entries) || value.count !== entries.length) throw new Error("Invalid library catalog.");
+
   const ids = new Set<string>();
-  for (const item of value.opportunities) {
+  for (const item of entries) {
     if (!record(item) || requiredText.some(key => typeof item[key] !== "string") || !item.id || !item.title || ids.has(item.id as string)) throw new Error("Invalid or duplicate library event.");
     if (stringLists.some(key => !Array.isArray(item[key]) || !(item[key] as unknown[]).every(entry => typeof entry === "string"))) throw new Error("Invalid library event fields.");
     if (!record(item.ages) || !finite(item.ages.min) || item.ages.min < 0 || item.ages.min > 130 || (item.ages.max !== undefined && (!finite(item.ages.max) || item.ages.max < item.ages.min || item.ages.max > 130)) || item.ageMin !== item.ages.min || item.ageMax !== item.ages.max) throw new Error("Invalid library age range.");
@@ -30,7 +37,7 @@ export function decodeLibraryCatalog(value: unknown, now = new Date()): Opportun
     if ((item.endDate !== undefined && (typeof item.endDate !== "string" || !Number.isFinite(Date.parse(item.endDate)))) || (item.deadline !== undefined && (typeof item.deadline !== "string" || !Number.isFinite(Date.parse(item.deadline))))) throw new Error("Invalid library event schedule.");
     ids.add(item.id as string);
   }
-  return value.opportunities.map(item => {
+  return entries.map(item => {
     const { accessibilitySupport, accessibilitySupportUnavailable: _untrustedMarker, ...base } = item as Record<string, unknown>;
     return { ...base, ...readAccessibilitySupport(accessibilitySupport) };
   }) as Opportunity[];
@@ -46,7 +53,10 @@ export async function loadLibraryCatalog(signal: AbortSignal): Promise<LibraryCa
   if (signal.aborted) controller.abort();
   const timeout = setTimeout(abort, 20000);
   try {
-    const response = await fetch("/library-catalog.json", { signal: controller.signal, credentials: "omit", redirect: "error", cache: "no-cache" });
+    const request = { signal: controller.signal, credentials: "omit", redirect: "error", cache: "no-cache" } as const;
+    let response = await fetch("/library-catalog-v2.json", request);
+    // A cached page can outlive a rollback to a deployment with the original file.
+    if (response.status === 404) response = await fetch("/library-catalog.json", request);
     if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw new Error("The library catalog could not be loaded.");
     const text = await response.text();
     if (text.length > 32000000) throw new Error("The library catalog is too large.");
