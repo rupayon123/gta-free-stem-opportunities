@@ -12,6 +12,9 @@ import type { Filters, LanguageCode, Opportunity } from "@/lib/types";
 import { coordinatesFromPostal, createCalendarFile, filterOpportunities, formatDateRange, formatDeadline, haversineKm, type Coordinates } from "@/lib/utils";
 import { GtaArtwork } from "./GtaArtwork";
 import { ExplorerMap } from "./ExplorerMap";
+import { emptyAccessibilitySelection, matchesOpportunityAccessibility } from "@/lib/accessibilitySelection";
+import { AccessibilityFilter } from "./AccessibilityFilter";
+import { ListingUpdates } from "./ListingUpdates";
 import { hasUnresolvedProximityQuery } from "@/lib/search";
 import { useLibraryCatalog } from "./useLibraryCatalog";
 import { useOpportunitySearch } from "./useOpportunitySearch";
@@ -75,6 +78,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   const [filterNotice, setFilterNotice] = useState("");
   const [filterStorageError, setFilterStorageError] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
+  const [support, setSupport] = useState(emptyAccessibilitySelection);
   const [view, setView] = useState<"list" | "map">("map");
   const [sort, setSort] = useState<SortOrder>("relevance");
   const [page, setPage] = useState(1);
@@ -90,12 +94,13 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   const [locating, setLocating] = useState(false);
   const [selected, setSelected] = useState<Opportunity | null>(null);
   const [now, setNow] = useState<Date | undefined>();
+  const filtersButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const savedCountCallback = useRef(onSavedCountChange);
   savedCountCallback.current = onSavedCountChange;
   const initialKey = JSON.stringify(initialFilters);
-  const { events: libraryEvents, status: libraryStatus, retry: retryLibraryCatalog } = useLibraryCatalog();
+  const { events: libraryEvents, status: libraryStatus, retry: retryLibraryCatalog, revision: libraryRevision } = useLibraryCatalog();
   const catalog = useMemo(() => {
     const merged = new globalThis.Map(opportunities.map(item => [item.id, item]));
     libraryEvents.forEach(item => { if (!merged.has(item.id)) merged.set(item.id, item); });
@@ -105,13 +110,13 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   useEffect(() => {
     const readUrl = () => {
       let next = filtersFromUrl(JSON.parse(initialKey), window.location.search);
-      setSelectedFilterId(""); setFilterName("");
+      setSelectedFilterId(""); setFilterName(""); setSupport(emptyAccessibilitySelection());
       try {
         const records = readSavedFilters(window.localStorage);
         setNamedFilters(records); setFilterStorageError("");
         const id = new URLSearchParams(window.location.search).get("savedFilter");
         const saved = records.find(item => item.id === id && item.highSchool === highSchool);
-        if (saved) { next = { ...saved.filters }; setSelectedFilterId(saved.id); setFilterName(saved.name); }
+        if (saved) { next = { ...saved.filters }; setSelectedFilterId(saved.id); setFilterName(saved.name); setSupport(saved.support ?? emptyAccessibilitySelection()); }
         else if (id) setFilterNotice("This saved filter is unavailable in this browser or belongs to a different page. You can still browse.");
       } catch (error) { setFilterStorageError(error instanceof Error ? error.message : "Saved filters could not load. Your existing data has not been changed."); }
       setFilters(next); setDeviceLocation(null);
@@ -133,10 +138,10 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
     Object.entries(URL_TOGGLES).forEach(([param, key]) => { values[param] = filters[key] ? "1" : ""; });
     Object.entries(values).forEach(([key, value]) => { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); });
     const selectedPreset = namedFilters.find(item => item.id === selectedFilterId);
-    if (selectedPreset && JSON.stringify(selectedPreset.filters) === JSON.stringify(filters)) url.searchParams.set("savedFilter", selectedPreset.id);
+    if (selectedPreset && JSON.stringify(selectedPreset.filters) === JSON.stringify(filters) && JSON.stringify(selectedPreset.support ?? emptyAccessibilitySelection()) === JSON.stringify(support)) url.searchParams.set("savedFilter", selectedPreset.id);
     else url.searchParams.delete("savedFilter");
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
-  }, [filters, urlReady, selectedFilterId, namedFilters]);
+  }, [filters, support, urlReady, selectedFilterId, namedFilters]);
   useEffect(() => {
     setNow(new Date());
     const interval = window.setInterval(() => setNow(new Date()), 60000);
@@ -170,7 +175,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
     }
   }, [namedFilters, selectedFilterId, urlReady]);
   const selectedPreset = namedFilters.find(item => item.id === selectedFilterId);
-  const presetDirty = !!selectedPreset && (JSON.stringify(selectedPreset.filters) !== JSON.stringify(filters) || selectedPreset.name !== filterName.trim());
+  const presetDirty = !!selectedPreset && (JSON.stringify(selectedPreset.filters) !== JSON.stringify(filters) || JSON.stringify(selectedPreset.support ?? emptyAccessibilitySelection()) !== JSON.stringify(support) || selectedPreset.name !== filterName.trim());
   const detachPreset = () => { setSelectedFilterId(""); setFilterName(""); setFilterNotice(""); };
   const applyPreset = (id: string) => {
     if (!id) { detachPreset(); return; }
@@ -179,13 +184,13 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
       setNamedFilters(current);
       const preset = current.find(item => item.id === id && item.highSchool === highSchool);
       if (!preset) throw new Error("That saved filter is no longer available. Your current search has not changed.");
-      setFilters({ ...preset.filters }); setDeviceLocation(null); setSelectedFilterId(id); setFilterName(preset.name);
+      setFilters({ ...preset.filters }); setSupport(preset.support ?? emptyAccessibilitySelection()); setDeviceLocation(null); setSelectedFilterId(id); setFilterName(preset.name);
       setFilterNotice(`Applied “${preset.name}”. Results update immediately.`); setFilterStorageError("");
     } catch (error) { setFilterStorageError(error instanceof Error ? error.message : "The filter could not be applied."); }
   };
   const persistPreset = () => {
     try {
-      const updated = saveNamedFilter(window.localStorage, { id: selectedFilterId || undefined, name: filterName, filters, highSchool });
+      const updated = saveNamedFilter(window.localStorage, { id: selectedFilterId || undefined, name: filterName, filters, highSchool, support });
       const saved = updated.find(item => selectedFilterId ? item.id === selectedFilterId : item.name === filterName.trim() && item.highSchool === highSchool);
       setNamedFilters(updated);
       if (saved) { setSelectedFilterId(saved.id); setFilterName(saved.name); }
@@ -223,8 +228,13 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
     const candidates = available.filter((item) => (!savedOnly || savedIds.includes(item.id)) && (!highSchool || (
       item.ages.min <= 17 && (item.ages.max ?? 99) >= 14
     )));
-    return filterOpportunities(candidates, { ...filters, query: "" }, null, { searchLanguage: language }).filter((item) => !location || item.virtual || haversineKm(location, item) <= filters.distanceKm);
-  }, [available, filters, location, savedIds, savedOnly, highSchool, language]);
+    const scoped = filterOpportunities(candidates, { ...filters, query: "" }, null, { searchLanguage: language });
+    const checkedAt = now?.toISOString();
+    return scoped.filter(item =>
+      (!location || item.virtual || haversineKm(location, item) <= filters.distanceKm)
+      && (!checkedAt || matchesOpportunityAccessibility(item, support, checkedAt)),
+    );
+  }, [available, filters, location, savedIds, savedOnly, highSchool, language, now, support]);
   const { results: searchMatches, searching, error: searchError } = useOpportunitySearch(catalog, eligible, filters.query, language, Boolean(location || filters.city));
   const results = useMemo(() => {
     const result = [...searchMatches];
@@ -237,10 +247,14 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   const resultsPending = searching || (libraryStatus === "loading" && results.length === 0);
   const staleCount = results.filter((item) => isOpportunityVerificationStale(item.lastVerified, now)).length;
   const visibleResults = results.slice(0, PAGE_SIZE * page);
-  useEffect(() => { setPage(1); }, [filters, sort, savedOnly, highSchool]);
+  useEffect(() => { setPage(1); }, [filters, sort, savedOnly, highSchool, support]);
 
   const updateFilter = <K extends keyof Filters>(key: K, value: Filters[K]) => { setFilterNotice(""); setFilters((current) => ({ ...current, [key]: value })); };
-  const clearFilters = () => { detachPreset(); setFilters({ ...DEFAULT_FILTERS }); setLocationNotice(""); setNearbyInput(""); setNearbyError(""); setDeviceLocation(null); };
+  const closeFilters = () => {
+    setFilterOpen(false);
+    filtersButtonRef.current?.focus();
+  };
+  const clearFilters = () => { detachPreset(); setFilters({ ...DEFAULT_FILTERS }); setSupport(emptyAccessibilitySelection()); setLocationNotice(""); setNearbyInput(""); setNearbyError(""); setDeviceLocation(null); };
   const applyNearbyLocation = () => {
     const entered = nearbyInput.trim();
     const city = cityOptions.find((option) => option.toLowerCase() === entered.toLowerCase());
@@ -311,7 +325,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
     };
   }, [selected]);
 
-  const chips: { key: keyof Filters; label: string; reset: () => void }[] = [];
+  const chips: { key: keyof Filters | "support"; label: string; reset: () => void }[] = [];
   if (filters.query) chips.push({ key: "query", label: `“${filters.query}”`, reset: () => updateFilter("query", "") });
   if (filters.category !== "All") chips.push({ key: "category", label: translatedCategory(filters.category, language), reset: () => updateFilter("category", "All") });
   if (filters.region !== "All") chips.push({ key: "region", label: filters.region, reset: () => updateFilter("region", "All") });
@@ -320,6 +334,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   if (location) chips.push({ key: "distanceKm", label: `${filters.distanceKm} km · ${location.label ?? "your area"}`, reset: () => setFilters((current) => ({ ...current, nearMe: false, postalCode: "" })) });
   const toggles: [ToggleFilter, "black" | "girls" | "indigenous" | "volunteerHours" | "coop" | "mentorship" | "leadership"][] = [["blackFocused", "black"], ["girlsFocused", "girls"], ["indigenousFocused", "indigenous"], ["volunteerHours", "volunteerHours"], ["coop", "coop"], ["mentorship", "mentorship"], ["leadership", "leadership"]];
   toggles.forEach(([key, label]) => { if (filters[key]) chips.push({ key, label: t(language, label), reset: () => updateFilter(key, false) }); });
+  if (support.categories.length) chips.push({ key: "support", label: t(language, "access"), reset: () => setSupport(emptyAccessibilitySelection()) });
   const browseParams = new URLSearchParams();
   const browseValues = {
     q: filters.query, category: filters.category === "All" ? "" : filters.category,
@@ -337,13 +352,17 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
       <h2 id="oe-heading" className="oe-sr-only">{savedOnly ? t(language, "saved") : highSchool ? t(language, "highSchool") : t(language, "navOpportunities")}</h2>
       {!landing && <div className="oe-search-row">
         <div className="oe-search"><Search size={21} aria-hidden="true" /><label className="oe-sr-only" htmlFor="oe-search">{t(language, "search")}</label><input id="oe-search" type="search" value={filters.query} onChange={(event) => updateFilter("query", event.target.value)} placeholder={t(language, "searchPlaceholder")} autoComplete="off" maxLength={250} dir="auto" enterKeyHint="search" spellCheck aria-describedby="oe-search-help" /></div>
-        <button data-science-press type="button" className="oe-filter-toggle" aria-expanded={filterOpen} aria-controls="oe-filters" onClick={() => setFilterOpen((open) => !open)}><GtaArtwork role="filters" />{t(language, "filters")}{chips.length > 0 && <span>{chips.length}</span>}<ChevronDown size={16} aria-hidden="true" /></button>
+        <button ref={filtersButtonRef} data-science-press type="button" className="oe-filter-toggle" aria-expanded={filterOpen} aria-controls="oe-filters" onClick={() => setFilterOpen((open) => !open)}>
+          <GtaArtwork role="filters" />
+          {t(language, "filters")}
+          {chips.length > 0 && <span className="oe-filter-count">{chips.length}</span>}
+        </button>
       </div>}
       {!landing && <p className="search-help oe-search-help" id="oe-search-help" lang="en" dir="ltr">Search topics, libraries or cities. Small spelling mistakes are okay.</p>}
       {hasUnresolvedProximityQuery(filters.query) && !location && !filters.city && <p className="oe-inline-notice" lang="en" dir="ltr">For nearby results, choose a city or postal code in the location filters.</p>}
       {libraryStatus === "loading" && <p className="oe-catalog-notice" role="status" lang="en">Loading more free library events…</p>}
       {libraryStatus === "error" && <div className="oe-catalog-notice" role="status" lang="en"><p>More library events could not load. You can still use the available listings.</p><button data-science-press type="button" onClick={retryLibraryCatalog}>Try library events again</button><a href="/programs/#provider-calendars">Provider calendars</a></div>}
-      <div className="oe-layout">
+      <div className={`oe-layout${!landing && filterOpen ? " oe-layout-filter-open" : ""}`}>
         {landing ? <aside className="oe-interest-panel" aria-labelledby="oe-interest-heading">
           <h3 id="oe-interest-heading" lang="en">Start with your interests</h3>
           <p className="oe-interest-intro" lang="en">Choose what you’re curious about and find opportunities near you.</p>
@@ -364,7 +383,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
             {location && filters.postalCode && !nearbyError && <p className="oe-nearby-help" id="oe-nearby-help" lang="en">Within {filters.distanceKm} km of {location.label}. Postal-area distances are approximate.</p>}
             <button data-science-press className="oe-nearby-submit" type="submit" lang="en"><Search size={20} aria-hidden="true" />Find nearby opportunities</button>
           </form>
-        </aside> : <aside id="oe-filters" className={`oe-filters${filterOpen ? " oe-filters-open" : ""}`} aria-label={t(language, "filters")}>
+        </aside> : <aside id="oe-filters" className={`oe-filters${filterOpen ? " oe-filters-open" : ""}`} hidden={!filterOpen} aria-label={t(language, "filters")}>
           <div className="oe-filter-heading"><h3>{t(language, "filters")}</h3><button data-science-press type="button" onClick={clearFilters}>{t(language, "clearFilters")}</button></div>
           <section className="oe-named-filters" aria-labelledby="saved-filter-heading" lang="en">
             <h4 id="saved-filter-heading"><GtaArtwork role="saved" />Saved filters</h4>
@@ -380,12 +399,16 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
           <div className="oe-field"><label htmlFor="oe-region">{t(language, "region")}</label><select id="oe-region" value={filters.region} onChange={(event) => { setFilters((current) => ({ ...current, region: event.target.value as Filters["region"], city: "" })); }}><option value="All">{t(language, "allGta")}</option>{regions.map((region) => <option key={region}>{region}</option>)}</select></div>
           <div className="oe-field"><label htmlFor="oe-city">{t(language, "city")}</label><select id="oe-city" value={filters.city} onChange={(event) => updateFilter("city", event.target.value)}><option value="">{t(language, "allCities")}</option>{cityOptions.map((city) => <option key={city}>{city}</option>)}</select></div>
           <div className="oe-field"><label htmlFor="oe-age">{t(language, "age")}</label><input id="oe-age" type="number" min="0" max="99" step="any" inputMode="decimal" aria-describedby="oe-age-help" value={filters.age} onChange={(event) => updateFilter("age", event.target.value)} placeholder={t(language, "any")} /><p className="oe-hint" id="oe-age-help" lang="en">Age in years; 0.5 means 6 months.</p></div>
+          <AccessibilityFilter value={support} onChange={setSupport} />
+          <fieldset className="oe-community-filters">
+            <legend>{t(language, "equity")}</legend>
+            {toggles.slice(0, 3).map(([key, label]) => <label key={key} className="oe-check"><input type="checkbox" checked={filters[key]} onChange={(event) => updateFilter(key, event.target.checked)} /><span>{t(language, label)}</span></label>)}
+          </fieldset>
           <details className="oe-more-filters"><summary data-science-press>{t(language, "showFilters")}<ChevronDown size={17} aria-hidden="true" /></summary><div>
-            <fieldset><legend>{t(language, "equity")}</legend>{toggles.slice(0, 3).map(([key, label]) => <label key={key} className="oe-check"><input type="checkbox" checked={filters[key]} onChange={(event) => updateFilter(key, event.target.checked)} /><span>{t(language, label)}</span></label>)}</fieldset>
             <fieldset><legend>{t(language, "highSchool")}</legend>{toggles.slice(3).map(([key, label]) => <label key={key} className="oe-check"><input type="checkbox" checked={filters[key]} onChange={(event) => updateFilter(key, event.target.checked)} /><span>{t(language, label)}</span></label>)}</fieldset>
             <fieldset><legend>{t(language, "distance")}</legend><div className="oe-field"><label htmlFor="oe-postal">{t(language, "postal")}</label><input id="oe-postal" type="text" value={filters.postalCode} onChange={(event) => setFilters((current) => ({ ...current, postalCode: event.target.value.toUpperCase(), nearMe: false }))} placeholder="M5T" maxLength={7} autoComplete="postal-code" aria-describedby="oe-postal-help" /></div><p className="oe-hint" id="oe-postal-help" lang="en">Enter the first 3 characters. Approximate distance from supported GTA postal areas.</p>{filters.postalCode.length >= 3 && !location && <p className="oe-inline-notice" role="status" lang="en">This postal area is not in our distance lookup. Choose a city instead.</p>}<button data-science-press className="oe-location-button" type="button" onClick={useLocation} disabled={locating}><LocateFixed size={16} aria-hidden="true" />{locating ? <span lang="en">Finding your location…</span> : t(language, "nearMe")}</button>{locationNotice && <p className="oe-inline-notice" role="status" lang="en">{locationNotice}</p>}<div className="oe-field"><label htmlFor="oe-distance">{t(language, "distance")}</label><select id="oe-distance" value={filters.distanceKm} onChange={(event) => updateFilter("distanceKm", Number(event.target.value))}>{[5, 10, 25, 50, 100].map((distance) => <option value={distance} key={distance} lang="en">Within {distance} km</option>)}</select></div></fieldset>
           </div></details>
-          <button data-science-press type="button" className="oe-mobile-apply" onClick={() => setFilterOpen(false)}>{t(language, "applyFilters")}<ArrowRight size={17} aria-hidden="true" /></button>
+          <button data-science-press type="button" className="oe-mobile-apply" onClick={closeFilters}>{t(language, "applyFilters")}<ArrowRight size={17} aria-hidden="true" /></button>
           <p className="oe-filter-note" lang="en"><Check size={17} aria-hidden="true" />Every listing is free to join.<br />Always check the provider’s details.</p>
         </aside>}
         {landing && <div className="oe-discovery-map"><span className="oe-map-badge"><Map size={18} aria-hidden="true" /><span lang="en">Map preview</span></span><a className="oe-map-skip" href="#oe-results" lang="en">Skip map to opportunity list</a>{now ? <ExplorerMap items={results} onSelect={openDetail} language={language} /> : <div className="oe-map-placeholder" role="status" lang="en">Loading the neighbourhood…</div>}</div>}
@@ -393,12 +416,26 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
           {landing && <div className="oe-landing-results-heading" lang="en"><h3>Opportunities to explore</h3><a href={browseHref}>Browse all<ArrowRight size={17} aria-hidden="true" /></a></div>}
           {chips.length > 0 && <div className="oe-active-filters" role="group" aria-label={t(language, "filters")}>{chips.map((chip) => <button data-science-press type="button" key={chip.key} onClick={chip.reset} aria-label={`${t(language, "clearFilters")}: ${chip.label}`}>{chip.label}<X size={14} aria-hidden="true" /></button>)}<button data-science-press className="oe-clear-all" type="button" onClick={clearFilters}>{t(language, "clearFilters")}</button></div>}
           <div className="oe-result-toolbar"><p role="status" aria-live="polite" aria-atomic="true" lang={!now ? "en" : language}>{!now || resultsPending ? "Finding opportunities…" : searchError ? "Search is unavailable" : <><strong>{results.length}</strong> {t(language, "results")}</>}</p><div className="oe-result-actions"><div className="oe-sort" lang="en"><label className="oe-sr-only" htmlFor="oe-sort">Sort opportunities</label><select id="oe-sort" value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}><option value="relevance">Best match</option><option value="soonest">Starting soon</option><option value="recent">Recently checked</option><option value="title">A to Z</option>{location && <option value="distance">Nearest first</option>}</select></div>{!landing && <div className="oe-view-toggle" role="group" aria-label={t(language, "viewMode")}><button data-science-press type="button" aria-pressed={view === "list"} aria-label={t(language, "list")} onClick={() => setView("list")}><List size={18} aria-hidden="true" /><span>{t(language, "list")}</span></button><button data-science-press type="button" aria-pressed={view === "map"} aria-label={t(language, "map")} onClick={() => setView("map")}><Map size={18} aria-hidden="true" /><span>{t(language, "map")}</span></button></div>}</div></div>
-          <div className="oe-source-status" lang="en"><div className={`oe-feedback-slot${saveFeedback && !selected ? " is-active" : ""}`}><p className="oe-source-meta" aria-hidden={saveFeedback && !selected ? true : undefined}>{!now ? "Loading the published snapshot…" : available.length > 0 ? <>{available.length} published listings · {coverage}<br />Last source check: <bdi lang={language} dir="auto">{shortDate(latestCheck, language)}</bdi>.</> : "No current listings in this published snapshot."}</p>{saveFeedback && !selected && <div key={saveFeedback.sequence} className="oe-save-feedback" aria-hidden="true" lang="en" dir="auto"><Check size={20} /><span>{saveFeedback.text}</span></div>}</div><button data-science-press type="button" onClick={() => window.location.reload()} title="Reload this page for the latest published listings."><RefreshCw size={14} aria-hidden="true" />Refresh listings</button></div>
+          {!landing && !savedOnly && !highSchool && <ListingUpdates
+            language={language}
+            items={available}
+            revision={libraryRevision}
+            savedFilters={namedFilters}
+            onOpenOpportunity={openDetail}
+          />}
+          <details className="oe-source-status" lang="en">
+            <summary>Listing source <ChevronDown size={16} aria-hidden="true" /></summary>
+            <div className="oe-source-content">
+              <p className="oe-source-meta">{!now ? "Loading the published snapshot…" : available.length > 0 ? <>{available.length} published listings · {coverage}<br />Last source check: <bdi lang={language} dir="auto">{shortDate(latestCheck, language)}</bdi>.</> : "No current listings in this published snapshot."}</p>
+              <button data-science-press type="button" onClick={() => window.location.reload()}><RefreshCw size={16} aria-hidden="true" />Refresh listings</button>
+            </div>
+          </details>
+          {saveFeedback && !selected && <p key={saveFeedback.sequence} className="oe-bookmark-feedback" aria-hidden="true" lang="en" dir="auto"><Check size={18} aria-hidden="true" />{saveFeedback.text}</p>}
           {storageNotice && <p className="oe-inline-notice" role="status" lang="en">{storageNotice}</p>}
           {now && !resultsPending && !searchError && results.length === 0 && filters.query.trim() && <div className="oe-search-options" lang="en" dir="ltr"><button data-science-press type="button" className="oe-secondary" onClick={() => updateFilter("query", "")}>Clear search, keep filters</button><a href="/programs/">Browse the program directory</a><a href="/programs/#provider-calendars">Explore more provider calendars</a></div>}
           {savedOnly && now && <p className="oe-saved-note" lang="en"><Bookmark size={16} aria-hidden="true" />No account needed. Saved opportunities stay in this browser.{uncheckedSaved.length > 0 && ` ${uncheckedSaved.length} library ${uncheckedSaved.length === 1 ? "save is" : "saves are"} waiting to be checked and remain stored.`}{pastSavedCount > 0 && ` ${pastSavedCount} past or unavailable ${pastSavedCount === 1 ? "listing is" : "listings are"} kept below.`}</p>}
           {staleCount > 0 && <p className="oe-data-note" lang="en">Some listings were last checked more than 14 days ago. Confirm dates and spaces with the provider.</p>}
-          {!now || resultsPending ? <div className="oe-loading" role="status" lang="en"><Search size={24} aria-hidden="true" /><p>Finding your next opportunity…</p></div> : searchError ? <div className="oe-empty" lang="en"><h3>Search could not finish.</h3><p role="status">{searchError}</p><button data-science-press className="oe-primary" type="button" onClick={() => updateFilter("query", "")}>Clear search, keep filters</button></div> : savedOnly && !results.length && uncheckedSaved.length > 0 ? <div className="oe-empty" lang="en"><h3>Your library saves are still here.</h3><p>These saved listings could not be checked while the library catalog is unavailable. Try loading library events again above.</p></div> : !results.length ? <div className="oe-empty" lang="en"><div className="oe-empty-icon">{savedOnly ? <Bookmark size={27} aria-hidden="true" /> : <Search size={27} aria-hidden="true" />}</div><h3>{savedOnly && !savedCount ? pastSavedCount > 0 ? "Your saved listings are no longer current." : "Your next great find belongs here." : "A different search might open a door."}</h3><p>{savedOnly && !savedCount ? pastSavedCount > 0 ? "Your past or unavailable saves are kept below. Remove them when you’re ready, or explore something new." : "Tap the bookmark on any opportunity to keep it here. Past events are kept separately." : available.length === 0 ? "Our current listings have ended or are awaiting review. Explore the official provider calendars while new opportunities are checked." : "Try a nearby city, another interest, or fewer filters. Only active listings appear here."}</p>{chips.length > 0 ? <button data-science-press className="oe-primary" type="button" onClick={clearFilters} lang={language}>{t(language, "clearFilters")}<ArrowRight size={17} aria-hidden="true" /></button> : <a className="oe-primary" href={savedOnly ? "/opportunities/" : "https://www.torontopubliclibrary.ca/programs-and-classes/"} {...(!savedOnly ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{savedOnly ? "Find opportunities" : "Browse library programs"}<ArrowRight size={17} aria-hidden="true" /></a>}</div> : <>
+          {!now || resultsPending ? <div className="oe-loading" role="status" lang="en"><Search size={24} aria-hidden="true" /><p>Finding your next opportunity…</p></div> : searchError ? <div className="oe-empty" lang="en"><h3>Search could not finish.</h3><p role="status">{searchError}</p><button data-science-press className="oe-primary" type="button" onClick={() => updateFilter("query", "")}>Clear search, keep filters</button></div> : savedOnly && !results.length && uncheckedSaved.length > 0 ? <div className="oe-empty" lang="en"><h3>Your library saves are still here.</h3><p>These saved listings could not be checked while the library catalog is unavailable. Try loading library events again above.</p></div> : !results.length ? <div className="oe-empty" lang="en"><div className="oe-empty-icon">{savedOnly ? <Bookmark size={27} aria-hidden="true" /> : <Search size={27} aria-hidden="true" />}</div><h3>{savedOnly && !savedCount ? pastSavedCount > 0 ? "Your saved listings are no longer current." : "Your next great find belongs here." : "A different search might open a door."}</h3><p>{savedOnly && !savedCount ? pastSavedCount > 0 ? "Your past or unavailable saves are kept below. Remove them when you’re ready, or explore something new." : "Tap the bookmark on any opportunity to keep it here. Past events are kept separately." : available.length === 0 ? "Our current listings have ended or are awaiting review. Explore the official provider calendars while new opportunities are checked." : support.categories.length ? "No current listing matches these options with reviewed accessibility information. Try fewer filters or check directly with the provider." : "Try a nearby city, another interest, or fewer filters. Only active listings appear here."}</p>{chips.length > 0 ? <button data-science-press className="oe-primary" type="button" onClick={clearFilters} lang={language}>{t(language, "clearFilters")}<ArrowRight size={17} aria-hidden="true" /></button> : <a className="oe-primary" href={savedOnly ? "/opportunities/" : "https://www.torontopubliclibrary.ca/programs-and-classes/"} {...(!savedOnly ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{savedOnly ? "Find opportunities" : "Browse library programs"}<ArrowRight size={17} aria-hidden="true" /></a>}</div> : <>
             {!landing && view === "map" && <ExplorerMap items={results} onSelect={openDetail} language={language} />}
             <div className={`oe-card-grid${view === "map" ? " oe-card-grid-map" : ""}`}>
               {visibleResults.map((item) => <OpportunityCard key={item.id} item={item} language={language} saved={savedIds.includes(item.id)} onSave={() => toggleSave(item)} onOpen={() => openDetail(item)} location={location} now={now} />)}
@@ -417,7 +454,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
 
 function OpportunityCard({ item, language, saved, onSave, onOpen, location, now }: { item: Opportunity; language: LanguageCode; saved: boolean; onSave: () => void; onOpen: () => void; location: Coordinates | null; now?: Date }) {
   const stale = isOpportunityVerificationStale(item.lastVerified, now);
-  return <article className="oe-card"><div className="oe-card-top"><span className="oe-category"><GtaArtwork role={item.categories.some(c => /Coding|Robotics/.test(c)) ? "code" : item.categories.some(c => /Art|Creat/.test(c)) ? "art" : item.categories.some(c => /Science|STEM|Engineering/.test(c)) ? "science" : "library"} />{translatedCategory(item.categories.find((category) => category !== "STEM") ?? item.categories[0], language)}</span><button data-science-press type="button" className={`oe-bookmark${saved ? " oe-bookmarked" : ""}`} aria-label={`${t(language, saved ? "saved" : "save")}: ${item.title}`} aria-pressed={saved} onClick={onSave}><Bookmark data-science-icon size={20} fill={saved ? "currentColor" : "none"} aria-hidden="true" /></button></div><p className="oe-provider" lang="en">{item.provider}</p><h3 lang="en"><button data-science-press type="button" onClick={onOpen}>{item.title}</button></h3><p className="oe-summary" lang={originalSummary(item, language) ? "en" : language}>{originalSummary(item, language) ? programExcerpt(item, 256) : translatedSummary(item, language)}</p><ul className="oe-card-facts"><li><CalendarDays size={16} aria-hidden="true" /><span lang="en">{formatDateRange(item.startDate, item.endDate)}</span></li><li><MapPin size={16} aria-hidden="true" /><span lang="en">{item.virtual ? "Online" : item.city}{location && !item.virtual ? ` · ${Math.round(haversineKm(location, item))} km away` : ""}</span></li><li><UsersRound size={16} aria-hidden="true" /><span>{t(language, "ages")} <bdi lang="en">{ageRange(item)}</bdi>{item.volunteerHoursEligible ? ` · ${t(language, "volunteerHours")}` : ""}</span></li></ul><div className="oe-card-bottom"><div><span className="oe-free"><span aria-hidden="true" />{t(language, "verifiedFree")}</span><span className="oe-checked" lang="en">{stale ? "Check latest details" : "Source checked"} · <time className="oe-verified-date" dateTime={item.lastVerified}><bdi lang={language} dir="auto">{shortDate(item.lastVerified, language)}</bdi></time></span></div><button data-science-press type="button" className="oe-details-link" onClick={onOpen} lang="en" aria-label={`View details for ${item.title}`}>Details<ArrowRight data-science-icon size={16} aria-hidden="true" /></button></div></article>;
+  return <article className="oe-card"><div className="oe-card-top"><span className="oe-category"><GtaArtwork role={item.categories.some(c => /Coding|Robotics/.test(c)) ? "code" : item.categories.some(c => /Art|Creat/.test(c)) ? "art" : item.categories.some(c => /Science|STEM|Engineering/.test(c)) ? "science" : "library"} />{translatedCategory(item.categories.find((category) => category !== "STEM") ?? item.categories[0], language)}</span><button data-science-press type="button" className={`oe-bookmark${saved ? " oe-bookmarked" : ""}`} aria-label={`${t(language, saved ? "saved" : "save")}: ${item.title}`} aria-pressed={saved} onClick={onSave}><Bookmark data-science-icon size={20} fill={saved ? "currentColor" : "none"} aria-hidden="true" /></button></div><p className="oe-provider" lang="en">{item.provider}</p><h3 lang="en"><button data-science-press type="button" onClick={onOpen}>{item.title}</button></h3><p className="oe-event-date" lang="en"><CalendarDays size={17} aria-hidden="true" />{formatDateRange(item.startDate, item.endDate)}</p><p className="oe-summary" lang={originalSummary(item, language) ? "en" : language}>{originalSummary(item, language) ? programExcerpt(item, 256) : translatedSummary(item, language)}</p><ul className="oe-card-facts"><li><MapPin size={16} aria-hidden="true" /><span lang="en">{item.virtual ? "Online" : item.city}{location && !item.virtual ? ` · ${Math.round(haversineKm(location, item))} km away` : ""}</span></li><li><UsersRound size={16} aria-hidden="true" /><span>{t(language, "ages")} <bdi lang="en">{ageRange(item)}</bdi>{item.volunteerHoursEligible ? ` · ${t(language, "volunteerHours")}` : ""}</span></li></ul><div className="oe-card-bottom"><div><span className="oe-free"><span aria-hidden="true" />{t(language, "verifiedFree")}</span><span className="oe-checked" lang="en">{stale ? "Check latest details" : "Source checked"} · <time className="oe-verified-date" dateTime={item.lastVerified}><bdi lang={language} dir="auto">{shortDate(item.lastVerified, language)}</bdi></time></span></div><button data-science-press type="button" className="oe-details-link" onClick={onOpen} lang="en" aria-label={`View details for ${item.title}`}>Details<ArrowRight data-science-icon size={16} aria-hidden="true" /></button></div></article>;
 }
 
 function DetailContent({ item, language, saved, onSave, onClose, now }: { item: Opportunity; language: LanguageCode; saved: boolean; onSave: () => void; onClose: () => void; now?: Date }) {
@@ -440,5 +477,5 @@ function DetailContent({ item, language, saved, onSave, onClose, now }: { item: 
     [t(language, "access"), item.accessibility.join(" · ")],
     [t(language, "equipment"), item.equipment], [t(language, "food"), item.food], [t(language, "capacity"), item.capacity]
   ].filter(([, value]) => value);
-  return <div className="oe-detail-content"><div className="oe-detail-top"><span className="oe-category"><GtaArtwork role={item.categories.some(c => /Coding|Robotics/.test(c)) ? "code" : item.categories.some(c => /Art|Creat/.test(c)) ? "art" : item.categories.some(c => /Science|STEM|Engineering/.test(c)) ? "science" : "library"} />{translatedCategory(item.categories.find((category) => category !== "STEM") ?? item.categories[0], language)}</span><button data-science-press type="button" className="oe-dialog-close" onClick={onClose} autoFocus lang="en" aria-label="Close opportunity details"><X size={22} aria-hidden="true" /></button></div><p className="oe-provider" lang="en">{item.provider}</p><h2 id="oe-detail-title" lang="en">{item.title}</h2><p className="oe-detail-summary" lang={originalSummary(item, language) ? "en" : language}>{originalSummary(item, language) ? programExcerpt(item) : translatedSummary(item, language)}</p><div className="oe-detail-description-links"><a className="oe-detail-description-link" href={`/programs/${encodeURIComponent(item.id)}/#provider-description`} hrefLang="en" lang={language}>{t(language, "readFullDescription")}</a>{(sourceUrl || registrationUrl) && <a className="oe-detail-description-link" href={sourceUrl || registrationUrl} target="_blank" rel="noopener noreferrer" lang="en">Read full program details<ExternalLink size={14} aria-hidden="true" /></a>}</div>{language !== "en" && (originalSummary(item, language) ? <p className="oe-hint" lang="en">This is a preview of the provider’s original description. Full translations are not available yet. Confirm the program language with the provider.</p> : <p className="oe-hint">{t(language, "translationNote")}</p>)}<div className="oe-detail-free" lang="en"><Check size={19} aria-hidden="true" /><div><strong lang={language}>{t(language, "verifiedFree")}</strong><p>{freeProgramNote(item)}</p></div></div><dl className="oe-detail-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd lang="en">{value}</dd></div>)}</dl><p className="oe-detail-verified" lang="en">{isOpportunityVerificationStale(item.lastVerified, now) ? "Details need a fresh check." : "Source last checked"} <bdi lang={language} dir="auto">{shortDate(item.lastVerified, language)}</bdi>. Registration, spaces, and any changes are confirmed by the provider.</p><div className="oe-detail-actions">{registrationUrl ? <a data-science-press href={registrationUrl} target="_blank" rel="noopener noreferrer" className="oe-primary">{t(language, "registerApply")}<ExternalLink size={16} aria-hidden="true" /></a> : <p lang="en">Registration link unavailable. Visit the official source for details.</p>}<button data-science-press type="button" className="oe-secondary" onClick={onSave} aria-pressed={saved}><Bookmark data-science-icon size={18} fill={saved ? "currentColor" : "none"} aria-hidden="true" />{saved ? t(language, "saved") : t(language, "saveOnThisDevice")}</button></div><div className="oe-detail-links"><button data-science-press type="button" onClick={downloadCalendar}><CalendarPlus size={16} aria-hidden="true" />{t(language, "calendar")}</button>{!item.virtual && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${item.address}, ${item.city}, Ontario`)}`} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true" />{t(language, "directions")}</a>}{sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{t(language, "source")}<ExternalLink size={14} aria-hidden="true" /></a>}<a href={reportUrl(item)} target="_blank" rel="noopener noreferrer">{t(language, "report")}<ExternalLink size={14} aria-hidden="true" /></a></div></div>;
+  return <div className="oe-detail-content"><div className="oe-detail-top"><span className="oe-category"><GtaArtwork role={item.categories.some(c => /Coding|Robotics/.test(c)) ? "code" : item.categories.some(c => /Art|Creat/.test(c)) ? "art" : item.categories.some(c => /Science|STEM|Engineering/.test(c)) ? "science" : "library"} />{translatedCategory(item.categories.find((category) => category !== "STEM") ?? item.categories[0], language)}</span><button data-science-press type="button" className="oe-dialog-close" onClick={onClose} autoFocus lang="en" aria-label="Close opportunity details"><X size={22} aria-hidden="true" /></button></div><p className="oe-provider" lang="en">{item.provider}</p><h2 id="oe-detail-title" lang="en">{item.title}</h2><p className="oe-detail-summary" lang={originalSummary(item, language) ? "en" : language}>{originalSummary(item, language) ? programExcerpt(item) : translatedSummary(item, language)}</p><div className="oe-detail-description-links"><a className="oe-detail-description-link" href={`/programs/${encodeURIComponent(item.id)}/#provider-description`} hrefLang="en" lang={language}>{t(language, "readFullDescription")}</a>{(sourceUrl || registrationUrl) && <a className="oe-detail-description-link" href={sourceUrl || registrationUrl} target="_blank" rel="noopener noreferrer" lang="en" aria-label={`Read the source at ${item.provider}`}>{item.provider}<ExternalLink size={14} aria-hidden="true" /></a>}</div>{language !== "en" && (originalSummary(item, language) ? <p className="oe-hint" lang="en">This is a preview of the provider’s original description. Full translations are not available yet. Confirm the program language with the provider.</p> : <p className="oe-hint">{t(language, "translationNote")}</p>)}<div className="oe-detail-free" lang="en"><Check size={19} aria-hidden="true" /><div><strong lang={language}>{t(language, "verifiedFree")}</strong><p>{freeProgramNote(item)}</p></div></div><dl className="oe-detail-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd lang="en">{value}</dd></div>)}</dl><p className="oe-detail-verified" lang="en">{isOpportunityVerificationStale(item.lastVerified, now) ? "Details need a fresh check." : "Source last checked"} <bdi lang={language} dir="auto">{shortDate(item.lastVerified, language)}</bdi>. Registration, spaces, and any changes are confirmed by the provider.</p><div className="oe-detail-actions">{registrationUrl ? <a data-science-press href={registrationUrl} target="_blank" rel="noopener noreferrer" className="oe-primary">{t(language, "registerApply")}<ExternalLink size={16} aria-hidden="true" /></a> : <p lang="en">Registration link unavailable. Visit the official source for details.</p>}<button data-science-press type="button" className="oe-secondary" onClick={onSave} aria-pressed={saved}><Bookmark data-science-icon size={18} fill={saved ? "currentColor" : "none"} aria-hidden="true" />{saved ? t(language, "saved") : t(language, "saveOnThisDevice")}</button></div><div className="oe-detail-links"><button data-science-press type="button" onClick={downloadCalendar}><CalendarPlus size={16} aria-hidden="true" />{t(language, "calendar")}</button>{!item.virtual && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${item.address}, ${item.city}, Ontario`)}`} target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden="true" />{t(language, "directions")}</a>}{sourceUrl && <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{t(language, "source")}<ExternalLink size={14} aria-hidden="true" /></a>}<a href={reportUrl(item)} target="_blank" rel="noopener noreferrer">{t(language, "report")}<ExternalLink size={14} aria-hidden="true" /></a></div></div>;
 }

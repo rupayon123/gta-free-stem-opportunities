@@ -53,6 +53,12 @@ const websiteData = [
     control: "Edit or delete individual entries in the notebook, or clear this site’s browser data. Clearing site data can remove the notebook. Keep your own exported copies; deleting a notebook entry does not remove a CSV you already downloaded. Leave student identity details, private contact information and signatures out of notes."
   },
   {
+    item: "New event summaries",
+    handling:
+      "If you opt in, this browser remembers public listing IDs from recent catalog releases and compares them with the latest available catalog. Saved filter names and any matches are calculated locally. Updates appear on the website. The website does not send push notifications or sync this history to other devices.",
+    control: "Turn off updates in Browse to clear the update history, or clear this site's data in browser settings."
+  },
+  {
     item: "Named saved filters",
     handling:
       "Filter names, search criteria, optional age and city or postal area, and creation/update dates stay in this browser's local storage. They are not an online account and do not sync across browsers or devices. A saved filter does not retain your device's location coordinates. Normal browsing URLs can include the search criteria you apply; sharing such a URL shares those criteria with the recipient and requested pages are visible to the host. Saving a filter does not enable notifications.",

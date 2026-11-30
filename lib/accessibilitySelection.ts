@@ -1,5 +1,6 @@
 import { accessibilitySupportCategories, accessibilitySupportDecision, readAccessibilitySupport,
   type AccessibilitySupportCategory, type AccessibilitySupportScope } from "./accessibilitySupport";
+import type { Opportunity } from "./types";
 
 export interface AccessibilitySelection {
   schemaVersion: 1;
@@ -58,4 +59,16 @@ export function matchAccessibilitySelection(
     return { category, scope, status: negative ? "not-available" as const : blocked ? "unknown" as const : primary.status, qualifies: false, reason: blocked ? "negative-or-conflicting" as const : primary.reason };
   });
   return { matches: decisions.every(d => d.qualifies), decisions };
+}
+
+/** Browse and saved-filter summaries must use the same reviewed evidence. */
+export function matchesOpportunityAccessibility(
+  item: Pick<Opportunity, "accessibilitySupport" | "accessibilitySupportUnavailable">,
+  selection: AccessibilitySelection | undefined,
+  now: string,
+): boolean {
+  if (!selection || selection.categories.length === 0) return true;
+  if (!item.accessibilitySupport || item.accessibilitySupportUnavailable) return false;
+  // The public catalogue does not associate listings with a reviewed venue ID.
+  return matchAccessibilitySelection(item, selection, { now }).matches;
 }

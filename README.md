@@ -8,16 +8,16 @@ This repository contains the public website, search tools and source collectors.
 
 ## The web experience
 
-The October 29 website refresh uses the approved cool light/dark canvas, Nunito and original GTA role artwork. Home offers topics and local saved-filter shortcuts; Browse keeps the citywide map and search. The screenshots below show the actual production export; their source and verification scope are recorded in the capture receipt.
+Home starts with the original animated science logo, illustrated topics and quick city and age filters. Browse opens on a citywide map with a List switch, saved filters and optional new-event summaries. The screenshots below show the November 29 static release preview.
 
 <table>
 <tr><th width="50%">Home — light</th><th width="50%">Browse — dark</th></tr>
-<tr><td align="center"><a href="docs/showcase/2026-10-29-ios-v3-web/desktop-home-light.png"><img src="docs/showcase/2026-10-29-ios-v3-web/desktop-home-light.png" alt="Actual production build with Nunito, original artwork, topic links and clear Home navigation" width="440"></a></td><td align="center"><a href="docs/showcase/2026-10-29-ios-v3-web/desktop-browse-dark.png"><img src="docs/showcase/2026-10-29-ios-v3-web/desktop-browse-dark.png" alt="Actual dark Browse build with named saved filters and citywide venue map" width="440"></a></td></tr>
+<tr><td align="center"><a href="docs/showcase/2026-11-29-web/desktop-home.png"><img src="docs/showcase/2026-11-29-web/desktop-home.png" alt="Desktop Home with the animated science logo, topics, and city and age filters" width="440"></a></td><td align="center"><a href="docs/showcase/2026-11-29-web/desktop-browse-dark.png"><img src="docs/showcase/2026-11-29-web/desktop-browse-dark.png" alt="Dark Browse with named filters, event updates, and the citywide map" width="440"></a></td></tr>
 </table>
 
-[Capture provenance and checks](docs/showcase/2026-10-29-ios-v3-web/README.md). Earlier public captures remain dated history: [October 29 city-map release](docs/showcase/2026-10-29-city-map-live/README.md) and [October 27 site](docs/showcase/README.md). Result counts change with accepted source refreshes.
+[Mobile preview and capture details](docs/showcase/2026-11-29-web/README.md). Earlier public captures remain dated history: [October 29 city-map release](docs/showcase/2026-10-29-city-map-live/README.md) and [October 27 site](docs/showcase/README.md). Result counts change with accepted source refreshes.
 
-The October 30 [High School pathway polish](docs/showcase/2026-10-30-high-school/card-polish/README.md) gives the four pathways distinct responsive cards and removes the redundant English banner. It also corrects age filtering for provider directories. Actual-role ingestion and accessibility/support filters remain in progress.
+The October 30 [High School pathway polish](docs/showcase/2026-10-30-high-school/card-polish/README.md) gives the four pathways distinct responsive cards and removes the redundant English banner. It also corrects age filtering for provider directories. The High School guide distinguishes volunteer roles, provider intakes and directories. Browse accessibility filters use recent provider evidence.
 
 ## What you can do
 
@@ -27,7 +27,8 @@ The October 30 [High School pathway polish](docs/showcase/2026-10-30-high-school
 - Open schedules, age ranges, accessibility information when provided, and original registration links.
 - Read the provider’s complete original description on a GTA event page, with a link back to the provider for updates.
 - Save activities in the current browser without signing in.
-- Save named filters for different interests or ages. Selecting applies them immediately; Save/Update is explicit. Filters remain local to this browser, with no automatic alerts or unread-result badges.
+- Save named filters for different interests, ages and accessibility needs. Selecting a filter applies it immediately. Save or Update keeps your edits in this browser.
+- In Browse, turn on **New events** to see newly published listings as you return. An event appears once and shows all of your saved filters that it matches.
 
 ## Find an activity
 
@@ -63,7 +64,7 @@ npm run qa
 npm run build
 ```
 
-The free static publication is written to `out/` by `npm run build:github-pages`. This produces portable trailing-slash pages, removes unused client-navigation payloads and checks every sitemap page's search metadata. Cloudflare Pages hosts the branded site; the old GitHub Pages address forwards visitors to the same website while retaining compatible app-feed files. Publication is automated by [the hosting repository](https://github.com/rupayon123/rupayon123.github.io). See [search visibility guidance](docs/search-visibility.md).
+The free static publication is written to `out/` by `npm run build:github-pages`. This produces portable trailing-slash pages, removes unused client-navigation payloads and checks every sitemap page's search metadata. Cloudflare Pages hosts the public site as a static export on the free plan. The old GitHub Pages address forwards visitors and retains compatible app-feed files. Publication is automated by [the hosting repository](https://github.com/rupayon123/rupayon123.github.io). See [search visibility guidance](docs/search-visibility.md).
 
 ## Accounts
 

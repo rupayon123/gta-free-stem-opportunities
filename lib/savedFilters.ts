@@ -1,3 +1,4 @@
+import { parseAccessibilitySelection, type AccessibilitySelection } from "./accessibilitySelection";
 import { categories, cityOptions } from "./filterOptions";
 import type { Filters } from "./types";
 
@@ -8,6 +9,7 @@ export type SavedFilter = {
   name: string;
   filters: Filters;
   highSchool: boolean;
+  support?: AccessibilitySelection;
   createdAt: string;
   updatedAt: string;
 };
@@ -55,8 +57,14 @@ function recordFrom(value: unknown): SavedFilter {
   if (!object(value) || typeof value.id !== "string" || !/^[a-zA-Z0-9-]{1,80}$/.test(value.id)
     || typeof value.highSchool !== "boolean" || typeof value.createdAt !== "string" || !Number.isFinite(Date.parse(value.createdAt))
     || typeof value.updatedAt !== "string" || !Number.isFinite(Date.parse(value.updatedAt))) return invalid();
+  let support: AccessibilitySelection | undefined;
+  if (Object.hasOwn(value, "support")) {
+    try { support = parseAccessibilitySelection(value.support); }
+    catch { return invalid(); }
+  }
   return { id: value.id, name: nameFrom(value.name), filters: criteriaFrom(value.filters),
-    highSchool: value.highSchool, createdAt: value.createdAt, updatedAt: value.updatedAt };
+    highSchool: value.highSchool, createdAt: value.createdAt, updatedAt: value.updatedAt,
+    ...(support?.categories.length ? { support } : {}) };
 }
 
 export function readSavedFilters(storage: Reader): SavedFilter[] {
@@ -79,7 +87,7 @@ function persist(storage: Writer, records: SavedFilter[]): SavedFilter[] {
   return records;
 }
 
-export function saveNamedFilter(storage: Writer, input: { id?: string; name: string; filters: Filters; highSchool: boolean }, now = new Date()): SavedFilter[] {
+export function saveNamedFilter(storage: Writer, input: { id?: string; name: string; filters: Filters; highSchool: boolean; support?: AccessibilitySelection }, now = new Date()): SavedFilter[] {
   if (input.filters.nearMe) throw new Error("Choose a city or postal area before saving. Your device location is not stored in a saved filter.");
   const name = nameFrom(input.name);
   const filters = criteriaFrom(input.filters);
@@ -95,7 +103,9 @@ export function saveNamedFilter(storage: Writer, input: { id?: string; name: str
   const stamp = now.toISOString();
   const id = previous?.id ?? crypto.randomUUID();
   if (!previous && current.some(item => item.id === id)) throw new Error("A new filter could not be created. Please try again.");
-  const record: SavedFilter = { id, name, filters, highSchool: input.highSchool, createdAt: previous?.createdAt ?? stamp, updatedAt: stamp };
+  const support = input.support === undefined ? previous?.support : parseAccessibilitySelection(input.support);
+  const record: SavedFilter = { id, name, filters, highSchool: input.highSchool, createdAt: previous?.createdAt ?? stamp, updatedAt: stamp,
+    ...(support?.categories.length ? { support } : {}) };
   return persist(storage, previous ? current.map(item => item.id === id ? record : item) : [...current, record]);
 }
 
