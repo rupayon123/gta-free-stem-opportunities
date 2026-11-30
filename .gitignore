@@ -38,4 +38,5 @@ artifacts/
 # Derived from the committed full library master before imports/builds.
 /lib/generatedCoreLibraryOpportunities.ts
 /public/library-catalog.json
+/public/library-catalog-v2.json
 /public/vendor/search/
