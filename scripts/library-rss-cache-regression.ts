@@ -52,12 +52,19 @@ export async function verifyLibraryRssCache() {
       fetcher: (async () => { throw new Error("A cached retry must not use the network."); }) as typeof fetch
     });
     const generated = readFileSync(masterPath, "utf8");
-    const rows = JSON.parse(generated.match(/generatedLibraryOpportunities = ([\s\S]*?) satisfies Opportunity\[\];/)![1]);
+    const rows = JSON.parse(generated.match(/const libraryBatch0: Opportunity\[\] = (\[[\s\S]*?\n\]);/)![1]);
     const health = JSON.parse(generated.match(/generatedLibrarySourceHealth = ([\s\S]*?) satisfies LibrarySourceHealth;/)![1]);
     assert.equal(rows.length, 30);
     assert(rows.every((row: { category: string; categories: string[] }) => row.category === "Library & Community" && !row.categories.includes("STEM")), "A changed classifier must run over raw RSS again, replacing old derived categories.");
     assert.equal(health.generatedAt, capturedAt, "The collection clock is its earliest actual raw-page capture.");
     assert.equal(health.successfulPages, 2, "Validated cached pages retain truthful successful page outcomes.");
+    await generateLibraryOpportunities({
+      feeds: [{ ...feed, pages: 2 }], cacheDirectory: directory, now: () => now,
+      fetcher: (async () => { throw new Error("A cached retry must not use the network."); }) as typeof fetch
+    });
+    const repeated = readFileSync(masterPath, "utf8");
+    const repeatedHealth = JSON.parse(repeated.match(/generatedLibrarySourceHealth = ([\s\S]*?) satisfies LibrarySourceHealth;/)![1]);
+    assert.equal(repeatedHealth.previousPublishedListings, 30, "The next refresh must read the typed predecessor.");
     process.chdir(originalDirectory);
 
     const validEnvelope = JSON.parse(readFileSync(cacheFile(1), "utf8"));

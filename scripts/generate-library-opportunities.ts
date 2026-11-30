@@ -434,13 +434,34 @@ export async function fetchFeed(feed: LibraryFeed, page: number, fetcher: typeof
   }
 }
 
+const generatedLibraryBatchSize = 64;
+const generatedLibraryBatchPattern = /^const libraryBatch\d+: Opportunity\[\] = (\[[\s\S]*?^\]);$/gm;
+
+export function renderLibraryOpportunityRows(rows: readonly Opportunity[]) {
+  const declarations: string[] = [];
+  const spreads: string[] = [];
+  // Contextual typing a single large heterogeneous literal still exceeds the
+  // compiler's union complexity limit. Each small batch is checked in full.
+  for (let offset = 0; offset < rows.length; offset += generatedLibraryBatchSize) {
+    const name = `libraryBatch${declarations.length}`;
+    const batch = rows.slice(offset, offset + generatedLibraryBatchSize);
+    declarations.push(`const ${name}: Opportunity[] = ${JSON.stringify(batch, null, 2)};`);
+    spreads.push(`...${name}`);
+  }
+  return [...declarations, `export const generatedLibraryOpportunities: Opportunity[] = [${spreads.join(", ")}];`].join("\n\n");
+}
+
 function previousPublishedLibraryCount() {
   try {
     const source = readFileSync("lib/generatedLibraryOpportunities.ts", "utf8");
-    const currentExport = source.match(/export const generatedLibraryOpportunities = ([\s\S]*?) satisfies Opportunity\[\];/);
-    if (!currentExport) return 0;
-    const parsed: unknown = JSON.parse(currentExport[1]);
-    return Array.isArray(parsed) ? parsed.length : 0;
+    const currentExport = source.match(
+      /^export const generatedLibraryOpportunities = (\[[\s\S]*?\]) satisfies Opportunity\[\];$/m
+    );
+    const arrays = currentExport ? [currentExport[1]] : Array.from(source.matchAll(generatedLibraryBatchPattern), match => match[1]);
+    return arrays.reduce((count, serialized) => {
+      const parsed: unknown = JSON.parse(serialized);
+      return count + (Array.isArray(parsed) ? parsed.length : 0);
+    }, 0);
   } catch {
     return 0;
   }
@@ -547,7 +568,7 @@ export async function generateLibraryOpportunities(options: LibraryRssFetchOptio
   const output = `import type { LibrarySourceHealth } from "./refreshHealth";
 import type { Opportunity } from "./types";
 
-export const generatedLibraryOpportunities = ${JSON.stringify(selected, null, 2)} satisfies Opportunity[];
+${renderLibraryOpportunityRows(selected)}
 
 export const generatedLibrarySourceHealth = ${JSON.stringify(refreshAssessment.health, null, 2)} satisfies LibrarySourceHealth;
 `;
