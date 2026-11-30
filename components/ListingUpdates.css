@@ -1,0 +1,77 @@
+.listing-updates {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--line) 44%, transparent);
+  border-radius: 14px;
+  margin-block: 0 1rem;
+  min-width: 0;
+}
+.listing-updates > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .5rem .85rem;
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+.listing-updates > summary::-webkit-details-marker { display: none; }
+.listing-updates > summary span { overflow-wrap: anywhere; }
+.listing-updates > summary svg {
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+}
+.listing-updates[open] .listing-updates-chevron { transform: rotate(180deg); }
+.listing-updates-body {
+  padding: .65rem .85rem .85rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 28%, transparent);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.listing-updates p { margin-block: 0 .45rem; }
+.listing-updates-follow {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--ink);
+  font-weight: 750;
+  cursor: pointer;
+}
+.listing-updates-follow input {
+  margin: 0;
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+.listing-updates-list { margin: .35rem 0 .7rem; padding: 0; list-style: none; }
+.listing-updates-list > li {
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 28%, transparent);
+  padding-block: .3rem .45rem;
+}
+.listing-updates-event,
+.listing-updates-actions button {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 800;
+  line-height: 1.35;
+  min-height: 44px;
+  text-align: start;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+.listing-updates-event { padding: .45rem 0; }
+.listing-updates-event:hover,
+.listing-updates-actions button:hover { text-decoration-line: underline; }
+.listing-updates-matches { color: var(--accent); font-weight: 650; }
+.listing-updates-actions { display: flex; flex-wrap: wrap; gap: .35rem .65rem; }
+.listing-updates-actions button {
+  background: var(--surface-strong);
+  padding: .45rem .75rem;
+  border-radius: .55rem;
+}

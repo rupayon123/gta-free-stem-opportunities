@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
 import { t } from "@/lib/i18n";
 import type { LanguageCode, Opportunity } from "@/lib/types";
@@ -67,8 +67,9 @@ export function ExplorerMap({ items, onSelect, language }: {
   const previousBoundsKey = useRef("");
   const currentItems = useRef(items);
   currentItems.current = items;
-  const mappedItemsKey = JSON.stringify(items.filter((item) => !item.virtual)
-    .slice().sort((a, b) => a.id.localeCompare(b.id)));
+  const mappedItemsKey = useMemo(() => JSON.stringify(
+    items.filter(item => !item.virtual).sort((a, b) => a.id.localeCompare(b.id)),
+  ), [items]);
   const containerRef = useRef<HTMLDivElement>(null);
   const programPanelRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
@@ -79,7 +80,7 @@ export function ExplorerMap({ items, onSelect, language }: {
   const [showGroups, setShowGroups] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
   const requestedLocation = useRef<string | null>(null);
-  const visibleLocations = mapLocations(items);
+  const visibleLocations = useMemo(() => mapLocations(items), [items]);
   const unmappedCount = items.filter((item) => !item.virtual).length - visibleLocations.reduce((sum, location) => sum + location.programs.length, 0);
 
   const chooseLocation = (key: string) => {
@@ -489,15 +490,15 @@ export function ExplorerMap({ items, onSelect, language }: {
         <button type="button" aria-pressed={showGroups} onClick={() => setShowGroups(true)}>Program groups</button>
         <span className="oe-map-dimensions" role="group" aria-label="Perspective">
         <button type="button" aria-pressed={!is3D} onClick={() => changePerspective(false)}>2D</button>
-        <button type="button" aria-pressed={is3D} disabled={!mapLocations(items).length} onClick={() => changePerspective(true)}>3D</button>
+        <button type="button" aria-pressed={is3D} disabled={!visibleLocations.length} onClick={() => changePerspective(true)}>3D</button>
         </span>
-        <button type="button" disabled={!mapLocations(items).length} onClick={() => void showAllLocations()}>Show all locations</button>
+        <button type="button" disabled={!visibleLocations.length} onClick={() => void showAllLocations()}>Show all locations</button>
         <label className="oe-map-venue-picker">
           <span>Choose a location ({visibleLocations.length})</span>
           <select value="" disabled={!visibleLocations.length} onChange={(event) => chooseLocation(event.target.value)}>
             <option value="">Select a venue to see its programs</option>
             {visibleLocations.slice().sort((a, b) => a.programs[0].address.localeCompare(b.programs[0].address)).map((location) =>
-              <option key={locationKey(location)} value={locationKey(location)}>{location.programs[0].address}, {location.programs[0].city} · {location.programs.length} programs</option>)}
+              <option key={locationKey(location)} value={locationKey(location)}>{location.programs[0].address}, {location.programs[0].city} · {location.programs.length} {location.programs.length === 1 ? "program" : "programs"}</option>)}
           </select>
         </label>
       </div>}

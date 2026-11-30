@@ -345,3 +345,78 @@
 :root[data-theme="dark"] .oe-interest-option:nth-of-type(3) .oe-interest-icon { background: #5a4c16; color: #ffe486; }
 :root[data-theme="dark"] :is(.oe-primary, .oe-map-marker) { color: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .oe-card:hover { transform: none; } }
+
+/* Browse controls share the iPhone app's solid surfaces and clear hierarchy. */
+.oe-explorer:not(.oe-landing) .oe-layout { grid-template-columns: minmax(0, 1fr); }
+.oe-filters[hidden] { display: none; }
+.oe-explorer .oe-filter-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 16px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--control-line);
+  border-radius: 12px;
+  font-weight: 750;
+}
+.oe-explorer .oe-filter-toggle[aria-expanded="true"] { background: var(--tint); color: var(--accent); }
+.oe-explorer .oe-filter-count {
+  min-inline-size: 22px;
+  min-block-size: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 8px;
+  font-size: .8em;
+}
+.oe-explorer .oe-filter-toggle .gta-artwork { flex-shrink: 0; inline-size: 20px; block-size: 20px; }
+.oe-explorer .oe-mobile-apply { display: flex; }
+.oe-filters .oe-community-filters { grid-column: 1 / -1; margin: 5px 0 12px; }
+.oe-result-toolbar > p { white-space: normal; }
+.oe-result-actions { max-inline-size: 100%; }
+.oe-view-toggle { gap: 4px; }
+.oe-view-toggle button span { display: inline; overflow-wrap: anywhere; }
+.oe-event-date { display: flex; align-items: flex-start; gap: .55rem; margin: 9px 0 12px; font-size: .925rem; font-weight: 800; color: var(--ink); }
+.oe-event-date svg { flex: 0 0 auto; margin-top: 2px; color: var(--accent); }
+.oe-source-status summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+.oe-source-status summary::-webkit-details-marker { display: none; }
+.oe-source-status[open] summary svg { transform: rotate(180deg); }
+.oe-source-status { display: block; margin: 0 0 14px; padding-bottom: 3px; }
+.oe-source-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; padding-bottom: 8px; }
+.oe-source-content p, .oe-source-content button { font-size: .8rem; }
+.oe-bookmark-feedback { display: flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 750; }
+@media (min-width: 821px) {
+  .oe-explorer:not(.oe-landing) .oe-layout-filter-open { grid-template-columns: minmax(250px, 290px) minmax(0, 1fr); }
+  .oe-explorer .oe-mobile-apply {
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 46px;
+    margin: 12px 0;
+    border: 0;
+    border-radius: 9px;
+    color: var(--surface);
+    background: var(--accent);
+    font-weight: 750;
+  }
+}
+@media (max-width: 560px) {
+  .oe-explorer .oe-filter-toggle { padding-inline: 11px; }
+  .oe-result-toolbar .oe-result-actions { justify-content: space-between; flex-wrap: wrap; }
+  .oe-view-toggle button { min-height: 44px; padding-inline: 8px; }
+}

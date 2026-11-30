@@ -36,22 +36,32 @@ export function decodeLibraryCatalog(value: unknown, now = new Date()): Opportun
   }) as Opportunity[];
 }
 
-let cached: { events: Opportunity[]; fetchedAt: number } | undefined;
-export async function loadLibraryCatalog(signal: AbortSignal): Promise<Opportunity[]> {
-  if (cached && Date.now() - cached.fetchedAt < 300000) return cached.events;
+type LibraryCatalog = { events: Opportunity[]; revision?: string };
+let cached: { catalog: LibraryCatalog; fetchedAt: number } | undefined;
+export async function loadLibraryCatalog(signal: AbortSignal): Promise<LibraryCatalog> {
+  if (cached && Date.now() - cached.fetchedAt < 300000) return cached.catalog;
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal.addEventListener("abort", abort, { once: true });
   if (signal.aborted) controller.abort();
   const timeout = setTimeout(abort, 20000);
   try {
-    const response = await fetch("/library-catalog.json", { signal: controller.signal, credentials: "omit", redirect: "error" });
+    const response = await fetch("/library-catalog.json", { signal: controller.signal, credentials: "omit", redirect: "error", cache: "no-cache" });
     if (!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw new Error("The library catalog could not be loaded.");
     const text = await response.text();
     if (text.length > 32000000) throw new Error("The library catalog is too large.");
-    const events = decodeLibraryCatalog(JSON.parse(text));
-    cached = { events, fetchedAt: Date.now() };
-    return events;
+    const payload: unknown = JSON.parse(text);
+    const events = decodeLibraryCatalog(payload);
+    const envelope = payload as { generatedAt: string; sourceHealth: { library: { successfulPages?: unknown; attemptedPages?: unknown; generatedAt?: unknown } } };
+    const { successfulPages, attemptedPages, generatedAt } = envelope.sourceHealth.library;
+    // Browse can display a healthy partial collection. Only a complete collection
+    // can move the update baseline forward and identify first-seen records.
+    const revision = typeof attemptedPages === "number" && Number.isSafeInteger(attemptedPages)
+      && attemptedPages > 0 && attemptedPages === successfulPages
+      && generatedAt === envelope.generatedAt ? envelope.generatedAt : undefined;
+    const catalog = { events, revision };
+    cached = { catalog, fetchedAt: Date.now() };
+    return catalog;
   } finally {
     clearTimeout(timeout);
     signal.removeEventListener("abort", abort);
