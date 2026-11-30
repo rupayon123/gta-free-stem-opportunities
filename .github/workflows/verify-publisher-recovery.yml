@@ -1,0 +1,75 @@
+name: Verify publisher recovery
+
+on:
+  push:
+    branches: [codex/verify-publisher-recovery-20261129]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'rupayon123/gta-free-stem-opportunities' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GTA_MAX_LIBRARY_OPPORTUNITIES: "15000"
+      GTA_LIBRARY_PAGES_PER_SOURCE: "300"
+      GTA_LOOKAHEAD_DAYS: "365"
+      GTA_DISCOVERY_MAX_CANDIDATES_PER_SOURCE: "250"
+      GTA_MIN_LIBRARY_PAGE_SUCCESS_RATIO: "0.75"
+      GTA_MIN_LIBRARY_SOURCE_SUCCESS_RATIO: "0.50"
+      GTA_MIN_LIBRARY_OUTPUT_RATIO: "0.65"
+      GTA_MIN_LIBRARY_OPPORTUNITIES: "30"
+      GTA_MIN_DISCOVERY_SOURCE_SUCCESS_RATIO: "0.75"
+
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: python3 scripts/test-refresh-publication.py
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Save last published inputs for comparison
+        run: |
+          cp public/opportunities.json "$RUNNER_TEMP/previous-v1.json"
+          cp public/opportunities-v2.json "$RUNNER_TEMP/previous-v2.json"
+      - name: Collect and validate using production gates
+        run: npm run engine:refresh
+        env:
+          GTA_LIBRARY_RSS_CACHE_DIR: ${{ runner.temp }}/gta-library-rss
+      - name: Build the candidate static export
+        run: npm run build
+      - name: Compare export with validated candidate and previous v2
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import hashlib, json, os
+
+          def read_feed(path):
+              data = path.read_bytes()
+              feed = json.loads(data)
+              ids = {row["id"] for row in feed["opportunities"]}
+              if not (0 < feed["count"] == len(ids) == len(feed["opportunities"]) <= 4999 and len(data) <= 10_000_000):
+                  raise ValueError(f"Invalid native envelope: {path}")
+              return feed, ids, data
+
+          for version, name in (("v1", "opportunities.json"), ("v2", "opportunities-v2.json")):
+              old, old_ids, old_data = read_feed(Path(os.environ["RUNNER_TEMP"]) / f"previous-{version}.json")
+              feed, ids, data = read_feed(Path("public") / name)
+              if data != (Path("out") / name).read_bytes():
+                  raise ValueError(f"Static export differs from accepted candidate: {name}")
+              print(json.dumps({
+                  "version": version, "previous": len(old_ids), "candidate": len(ids),
+                  "addedIDs": len(ids-old_ids), "removedIDs": len(old_ids-ids),
+                  "lastDataChange": feed["lastDataChange"], "revision": feed["publicationRevision"],
+                  "previousSHA256": hashlib.sha256(old_data).hexdigest(), "candidateSHA256": hashlib.sha256(data).hexdigest(),
+                  "bytes": len(data)
+              }))
+          PYTHON
