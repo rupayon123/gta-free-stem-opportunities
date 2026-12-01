@@ -3,28 +3,26 @@ import type { DiscoveredOpportunity } from "./discovery";
 export const generatedDiscoverySummary = {
   "mode": "deterministic",
   "sourcesChecked": 34,
-  "candidatesFound": 427,
-  "newCandidates": 185,
-  "duplicatesSkipped": 231,
+  "candidatesFound": 451,
+  "newCandidates": 203,
+  "duplicatesSkipped": 206,
   "warnings": [
-    "Could not check Ontario Science Centre pop-up events: No recognizable event cards; retained previous review candidates pending source check.",
     "Could not check Mississauga Library volunteer opportunities: No review candidates remain; retained previous records pending source check.",
     "Could not check Milton Public Library programs: No review candidates remain; retained previous records pending source check.",
     "Could not check Credit Valley Conservation youth opportunities: 403 Forbidden.",
+    "Could not check TRCA youth volunteer opportunities: 503 Service Unavailable.",
     "Could not check Volunteer MBC youth opportunities: 403 Forbidden.",
-    "Could not check University of Toronto Engineering Outreach: No review candidates remain; retained previous records pending source check.",
-    "Could not check Eventbrite free science and technology events: 405 Not Allowed.",
-    "Could not check Eventbrite free online science and technology events: 405 Not Allowed."
+    "Could not check University of Toronto Engineering Outreach: No review candidates remain; retained previous records pending source check."
   ],
   "sourceHealth": {
     "schemaVersion": 1,
-    "generatedAt": "2026-11-30T08:29:40.928Z",
+    "generatedAt": "2026-12-01T02:13:17.670Z",
     "status": "healthy",
     "failureReasons": [],
     "sourcesChecked": 34,
-    "successfulSources": 26,
-    "failedSources": 8,
-    "sourceSuccessRatio": 0.7647,
+    "successfulSources": 28,
+    "failedSources": 6,
+    "sourceSuccessRatio": 0.8235,
     "minimumSourceSuccessRatio": 0.75,
     "sources": [
       {
@@ -32,7 +30,7 @@ export const generatedDiscoverySummary = {
         "status": "ok",
         "candidates": 19,
         "accepted": 11,
-        "retained": 11
+        "retained": 12
       },
       {
         "sourceId": "autism-ontario-quiet-time",
@@ -43,9 +41,9 @@ export const generatedDiscoverySummary = {
       },
       {
         "sourceId": "ontario-science-centre-events",
-        "status": "failed",
-        "candidates": 0,
-        "accepted": 0,
+        "status": "ok",
+        "candidates": 1,
+        "accepted": 1,
         "retained": 0
       },
       {
@@ -59,21 +57,21 @@ export const generatedDiscoverySummary = {
         "sourceId": "tpl-events-stem",
         "status": "ok",
         "candidates": 21,
-        "accepted": 19,
+        "accepted": 13,
         "retained": 0
       },
       {
         "sourceId": "tpl-events-coding",
         "status": "ok",
         "candidates": 21,
-        "accepted": 19,
+        "accepted": 13,
         "retained": 0
       },
       {
         "sourceId": "tpl-events-volunteer",
         "status": "ok",
         "candidates": 21,
-        "accepted": 19,
+        "accepted": 13,
         "retained": 0
       },
       {
@@ -107,8 +105,8 @@ export const generatedDiscoverySummary = {
       {
         "sourceId": "vaughan-library-programs",
         "status": "ok",
-        "candidates": 65,
-        "accepted": 65,
+        "candidates": 69,
+        "accepted": 69,
         "retained": 0
       },
       {
@@ -122,7 +120,7 @@ export const generatedDiscoverySummary = {
         "sourceId": "aurora-library-stem",
         "status": "ok",
         "candidates": 21,
-        "accepted": 19,
+        "accepted": 18,
         "retained": 0
       },
       {
@@ -135,8 +133,8 @@ export const generatedDiscoverySummary = {
       {
         "sourceId": "whitby-programs",
         "status": "ok",
-        "candidates": 15,
-        "accepted": 14,
+        "candidates": 13,
+        "accepted": 12,
         "retained": 0
       },
       {
@@ -156,8 +154,8 @@ export const generatedDiscoverySummary = {
       {
         "sourceId": "oshawa-library-stem",
         "status": "ok",
-        "candidates": 18,
-        "accepted": 16,
+        "candidates": 17,
+        "accepted": 15,
         "retained": 0
       },
       {
@@ -218,10 +216,10 @@ export const generatedDiscoverySummary = {
       },
       {
         "sourceId": "trca-youth",
-        "status": "ok",
-        "candidates": 30,
-        "accepted": 30,
-        "retained": 0
+        "status": "failed",
+        "candidates": 0,
+        "accepted": 0,
+        "retained": 11
       },
       {
         "sourceId": "uhn-stem-pathways",
@@ -253,15 +251,15 @@ export const generatedDiscoverySummary = {
       },
       {
         "sourceId": "eventbrite-free-science-tech",
-        "status": "failed",
-        "candidates": 0,
-        "accepted": 0,
+        "status": "ok",
+        "candidates": 28,
+        "accepted": 28,
         "retained": 0
       },
       {
         "sourceId": "eventbrite-free-online-science-tech",
-        "status": "failed",
-        "candidates": 0,
+        "status": "ok",
+        "candidates": 24,
         "accepted": 0,
         "retained": 0
       }
@@ -270,6 +268,105 @@ export const generatedDiscoverySummary = {
 } as const;
 
 export const generatedDiscoveryReviewCandidates = [
+  {
+    "id": "discovered-autism-ontario-index-central-west-mississauga-ba5645d08a7f",
+    "title": "Central West - Mississauga -…",
+    "organization": "Autism Ontario",
+    "description": "An Autism Ontario event is listed. Check its official page for cost, eligibility and availability.",
+    "city": "Mississauga",
+    "region": "Peel",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-03",
+    "startDate": "2026-12-03",
+    "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13347",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Autism Ontario event index",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-autism-ontario-index-central-east-pickering-65df6dce591e",
+    "title": "Central East, Pickering -…",
+    "organization": "Autism Ontario",
+    "description": "An Autism Ontario event is listed. Check its official page for cost, eligibility and availability.",
+    "city": "Pickering",
+    "region": "Durham",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-05",
+    "startDate": "2026-12-05",
+    "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13352",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Autism Ontario event index",
+    "firstSeen": "2026-11-30",
+    "lastChanged": "2026-11-30",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-autism-ontario-index-central-east-richmond-hill-299e68a0e90c",
+    "title": "Central East – Richmond Hill -…",
+    "organization": "Autism Ontario",
+    "description": "An Autism Ontario event is listed. Check its official page for cost, eligibility and availability.",
+    "city": "Richmond Hill",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-05",
+    "startDate": "2026-12-05",
+    "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=12994",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Autism Ontario event index",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
   {
     "id": "discovered-autism-ontario-index-toronto-autistic-adults-liquid-fa2ce96bebaf",
     "title": "Toronto - Autistic Adults: Liquid…",
@@ -287,8 +384,8 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-06",
     "startDate": "2026-12-06",
     "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13216",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -320,8 +417,8 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-06",
     "startDate": "2026-12-06",
     "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13277",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -353,8 +450,8 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-08",
     "startDate": "2026-12-08",
     "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13186",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -386,8 +483,8 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-09",
     "startDate": "2026-12-09",
     "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13078",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -400,7 +497,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Autism Ontario event index",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
-    "changeKind": "new"
+    "changeKind": "unchanged"
   },
   {
     "id": "discovered-autism-ontario-index-central-east-vaughan-legoland-1a63e107ea59",
@@ -419,8 +516,8 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-13",
     "startDate": "2026-12-13",
     "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13223",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -452,8 +549,8 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-13",
     "startDate": "2026-12-13",
     "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13292",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -700,105 +797,6 @@ export const generatedDiscoveryReviewCandidates = [
     "changeKind": "unchanged"
   },
   {
-    "id": "discovered-autism-ontario-index-central-west-mississauga-a3ef5fcaeef3",
-    "title": "Central West - Mississauga -…",
-    "organization": "Autism Ontario",
-    "description": "An Autism Ontario event is listed. Check its official page for cost, eligibility and availability.",
-    "city": "Mississauga",
-    "region": "Peel",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-03",
-    "startDate": "2026-12-03",
-    "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13344",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Autism Ontario event index",
-    "firstSeen": "2026-11-18",
-    "lastChanged": "2026-11-18",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-autism-ontario-index-central-east-pickering-65df6dce591e",
-    "title": "Central East, Pickering -…",
-    "organization": "Autism Ontario",
-    "description": "An Autism Ontario event is listed. Check its official page for cost, eligibility and availability.",
-    "city": "Pickering",
-    "region": "Durham",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-05",
-    "startDate": "2026-12-05",
-    "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13352",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Autism Ontario event index",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "new"
-  },
-  {
-    "id": "discovered-autism-ontario-index-central-east-richmond-hill-bc34e59d94da",
-    "title": "Central East - Richmond Hill -…",
-    "organization": "Autism Ontario",
-    "description": "An Autism Ontario event is listed. Check its official page for cost, eligibility and availability.",
-    "city": "Richmond Hill",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-06",
-    "startDate": "2026-12-06",
-    "sourceUrl": "https://www.autismontario.com/civicrm/event/info?id=13051",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Autism Ontario event index",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "new"
-  },
-  {
     "id": "discovered-autism-ontario-index-central-east-whitby-sensory-b598c0169078",
     "title": "Central East, Whitby - Sensory…",
     "organization": "Autism Ontario",
@@ -931,6 +929,39 @@ export const generatedDiscoveryReviewCandidates = [
     "changeKind": "unchanged"
   },
   {
+    "id": "discovered-ontario-science-centre-events-13d44acd984f1167",
+    "title": "Meet Oscar the Dog",
+    "organization": "Ontario Science Centre",
+    "description": "Meet Oscar the Dog KidSpark at Harbourfront Centre Saturday, December 5 & Sunday, December 6, 2026 Visit the pretend vet clinic in KidSpark to get up close with a larger-than-life plush pup and learn all about pet health.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-06",
+    "startDate": "2026-12-06",
+    "sourceUrl": "https://www.ontariosciencecentre.ca/whats-on/pop-ups-plus-events/meet-oscar-the-dog-2026",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Ontario Science Centre pop-up events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
     "id": "discovered-rom-public-programs-skip-to-main-content-32a4a352c2ad",
     "title": "Skip to main content",
     "organization": "Royal Ontario Museum",
@@ -945,8 +976,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rom.on.ca/whats-on/programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -977,8 +1008,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rom.on.ca/whats-on/programs?page=1",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1009,8 +1040,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rom.on.ca/whats-on/special-programs/youth-cabinet",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -1028,10 +1059,10 @@ export const generatedDiscoveryReviewCandidates = [
     "changeKind": "unchanged"
   },
   {
-    "id": "discovered-tpl-events-stem-baby-time-5a93ebc3c642",
-    "title": "Baby Time",
+    "id": "discovered-tpl-events-stem-winter-solstice-scavenger-hunt-7e930ebc7ffc",
+    "title": "Winter Solstice Scavenger Hunt",
     "organization": "Toronto Public Library",
-    "description": "Join us for bouncing rhymes, songs and stories in this program for babies, birth to 18 months, and their parents or caregivers.",
+    "description": "Join us for our Winter Solstice Scavenger Hunt! Search far and wide on the ground floor of the library to locate all the hidden images. Check them off as you go! Scavenger Hunt sheets are available at the front desk. Obtain a prize while supplies last when you complete your scavenger hunt! Hope to see you there!",
     "city": "Toronto",
     "region": "Toronto",
     "category": "Family Learning",
@@ -1041,12 +1072,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-11-30T10:30:00-04:00",
-    "startDate": "2026-11-30T10:30:00-04:00",
-    "endDate": "2026-11-30T11:00:00-04:00",
+    "deadline": "2026-12-01",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
     "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6a89c44b29a7dd0d6745c19b",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1057,284 +1088,148 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "changed"
-  },
-  {
-    "id": "discovered-tpl-events-stem-toddler-time-ff6162ea5e5d",
-    "title": "Toddler Time",
-    "organization": "Toronto Public Library",
-    "description": "Join us for stories, songs and rhymes in this program for children, 19 months to 3 years, and their parents or caregivers. Toddler Time runs from 10:30 AM to 11:00 AM. Children, parents and caregivers are invited to Stay and Play, from 11:00 AM to 11:30 AM",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:30:00-04:00",
-    "startDate": "2026-11-30T10:30:00-04:00",
-    "endDate": "2026-11-30T11:30:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae89bf09d27a00045550e59",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-mothercraft-drop-in-by-earlyon-b275d618b8c5",
-    "title": "Mothercraft Drop in by EarlyON",
-    "organization": "Toronto Public Library",
-    "description": "Join us for Mothercraft Drop-In, for children aged 0-6 and their caregivers, where participants will engage with early-years professionals, and connect with others in the community. Through a variety of fun activities, books, songs, and play, this program aims to help strengthen adult-child relationships, support parent education, and foster healthy child development.",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:30:00-04:00",
-    "startDate": "2026-11-30T10:30:00-04:00",
-    "endDate": "2026-11-30T12:30:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae64bc5901b02002cc6747a",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-finding-recovery-through-exercise-skills-a-61f55e8cfc78",
-    "title": "Finding Recovery Through Exercise Skills and Hope (FRESH): Mahjong",
-    "organization": "Toronto Public Library",
-    "description": "This program helps people stay active, make friends, learn new skills, and have fun. Meet new folks, build social connections, and tell us about programs and services you would like to see in the neighbourhood! Drop-in. No registration required. Snacks and refreshments are provided for all participants. Ingredient lists will be available at the program. This program is in collaboration with Gerstein Crisis Centre's F.R.E.S.H. initiative .",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:00:00-04:00",
-    "startDate": "2026-11-30T10:00:00-04:00",
-    "endDate": "2026-11-30T12:00:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6abfe43a9dbc2b002c8bcccd",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-branch-art-exhibit-saving-the-moment-by-jo-e6f8b39fd2c2",
-    "title": "Branch Art Exhibit: Saving the Moment by Jon Christopher Embree",
-    "organization": "Toronto Public Library",
-    "description": "Throughout the month of November, the works of Jon Christopher Embree are on display at Morningside branch Jon Christopher Embree showed artistic promise early and started drawing, painting and sculpting from his teens on. With some post-secondary fine arts instruction, he then worked as a graphic artist with a focus on colour theory and retouching. Since retirement, he has worked full-time on visual art using oils, pen and ink, watercolour, acrylic as well as sketching, pencil and charcoal. “I want to move people, showcase something that will highlight the beauty of a moment in nature, or the day-to-day environment, ordinary life activities and special places. I want the viewer to stop, breathe slower and think.” This exhibit is part of TPL's Art Exhibit program . Toronto Public Library p",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-01",
-    "startDate": "2026-11-01",
-    "endDate": "2026-11-30",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6adf51d39dbc2b002c910d86",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-earlyon-music-and-movement-c5fbf63796cc",
-    "title": "EarlyON Music and Movement",
-    "organization": "Toronto Public Library",
-    "description": "Drop in and join EarlyON each Monday from July 6th to August 24th, for a Music & Movement program for families with children ages birth to 6 years old. Enjoy songs, stories, finger rhymes, socialize and more.",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:30:00-04:00",
-    "startDate": "2026-11-30T10:30:00-04:00",
-    "endDate": "2026-11-30T12:30:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae9ebfe9b955d531f7caf6c",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-branch-art-exhibit-works-by-camila-mia-014a6125c3d4",
-    "title": "Branch Art Exhibit: Works by Camila Mia",
-    "organization": "Toronto Public Library",
-    "description": "Camila Mia is a talented young artist from Mimico, Toronto, who has been passionate about painting since she was four. Over the years, her love for art has evolved into a professional pursuit, with Camila officially dedicating herself to her craft about two years ago. Her work showcases a unique blend of creativity and technical skill, with a portfolio that includes serene landscapes, expressive wildlife, and intricate still-life pieces created with watercolour, acrylic, and mixed media. This exhibit is part of TPL's Art Exhibit program. Toronto Public Library provides space for local artists to exhibit their work at locations across the city. These exhibits aim to reflect the diverse cultural interests of the city and its neighbourhoods. The exhibit can be viewed during Richview branch op",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-02",
-    "startDate": "2026-11-02",
-    "endDate": "2026-11-30",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6b00869f95b0491ca00421e7",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-20",
-    "lastChanged": "2026-11-20",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-celebrate-60-years-of-mimico-centennial-li-5ae1b63e0de7",
-    "title": "Celebrate 60 years of Mimico Centennial Library",
-    "organization": "Toronto Public Library",
-    "description": "Throughout November, we're celebrating the 60th anniversary of Mimico Centennial Library ! Take a walk through history with our special historical photo display , featuring images and newspaper articles of the library and surrounding Mimico community through the years. Discover how our neighbourhood has changed and revisit the people, places, and moments that have shaped our community. 60 years of stories. 60 years of memories. 60 years of community.",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-01",
-    "startDate": "2026-11-01",
-    "endDate": "2026-11-30",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae8efdff4d1423e2ce568a4",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-family-time-dc5ef7f868e1",
-    "title": "Family Time",
-    "organization": "Toronto Public Library",
-    "description": "Join us for stories, songs, rhymes and activities in this program for children ages 5 and under and their parents or caregivers. This is a drop-in program. No registration required.",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:30:00-04:00",
-    "startDate": "2026-11-30T10:30:00-04:00",
-    "endDate": "2026-11-30T11:00:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ab7053e31e9a41a0fbc947f",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
     "changeKind": "new"
   },
   {
-    "id": "discovered-tpl-events-stem-40th-anniversary-of-franklin-in-the-dark-8443e53e7199",
+    "id": "discovered-tpl-events-stem-baby-time-e92b09932493",
+    "title": "Baby Time",
+    "organization": "Toronto Public Library",
+    "description": "Bouncing and tickling rhymes, songs, and stories for babies birth to 18 months with their parents or caregivers. Baby Time runs from 10 to 10:30 am. Children, parents and caregivers are invited to Stay and Play , from 10:30 to 11 am. Stay and Play provides a welcoming space for children to play and learn while caregivers connect with each other and library staff. Drop-in. No registration required.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T10:00:00-04:00",
+    "startDate": "2026-12-01T10:00:00-04:00",
+    "endDate": "2026-12-01T11:00:00-04:00",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae89bf09d27a00045550e59",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-winter-wonderland-scavenger-hunt-676a8a53d5f9",
+    "title": "Winter Wonderland Scavenger Hunt",
+    "organization": "Toronto Public Library",
+    "description": "Let it Snow! Stop by the library to find winter related images hidden around the children's area. Find them all and win a fun prize! This program is intended for children aged 4 to 12 years .",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae64bc5901b02002cc6747a",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-scavenger-hunt-tuesdays-52184f068aa1",
+    "title": "Scavenger Hunt Tuesdays",
+    "organization": "Toronto Public Library",
+    "description": "Join us anytime of the day every Tuesday of the month; try your best to find all of the items hidden around the library’s children section each Tuesday. Find them all and win a fun prize! Time: 9:00 – 8:00 PM All Ages, Families Drop in, no registration required. Information Collection Notice: The personal information on this form is collected by the Toronto Public Library under the Public Libraries Act, sections 20(a), 20(c), and 20(d). The information will only be used for event and program registration, delivery, and evaluation. Questions about how the library handles your information can be directed to Answerline staff at answerline@tpl.ca, 416-397-5981, 789 Yonge Street, Toronto ON M4W 2G8.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T09:00:00-04:00",
+    "startDate": "2026-12-01T09:00:00-04:00",
+    "endDate": "2026-12-01T20:00:00-04:00",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6abfe43a9dbc2b002c8bcccd",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-chess-for-life-seniors-social-19a9385502e5",
+    "title": "Chess For Life: Seniors Social",
+    "organization": "Toronto Public Library",
+    "description": "Put your mind in play! Join the Chess Institute of Canada (CIC) for an engaging social chess experience for adults and seniors. Learn the game, build your skills, challenge your thinking and discover new strategies while connecting with fellow players. Whether you're making your first move or planning three moves ahead, there's a place at the board for you! Register for a reminder. Drop-ins are welcome.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T09:30:00-04:00",
+    "startDate": "2026-12-01T09:30:00-04:00",
+    "endDate": "2026-12-01T11:00:00-04:00",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae9ebfe9b955d531f7caf6c",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-40th-anniversary-of-franklin-in-the-dark-59963167edce",
     "title": "40th Anniversary of Franklin in the Dark",
     "organization": "Toronto Public Library",
     "description": "First published in 1986, join us in celebrating 40 years of the beloved Canadian turtle, Franklin. Discover the series’ original drafts by author Paulette Bourgeois and illustrator Brenda Clark, alongside other terrific turtle tales! Visit the Osborne Collection to experience our exhibit.",
@@ -1350,9 +1245,9 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-09-13",
     "startDate": "2026-09-13",
     "endDate": "2027-01-03",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6a873d9b58433600542ab739",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6b0e1ce1bc2a230033523207",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1363,154 +1258,15 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-branch-art-exhibit-storytelling-works-by-a-b3f453f04113",
-    "title": "Branch Art Exhibit: Storytelling -- works by Adira Rotstein",
-    "organization": "Toronto Public Library",
-    "description": "Throughout the month of November, the works of artist Adira Rotstein are on display at Deer Park branch . Adira Rotstein is a Toronto artist, writer and teacher. Her YA novels 'Little Jane Silver' and 'Little Jane and the Nameless Isle' are published by Dundurn. She has experience in sequential art, creating comic books and illustrating stories. She also loves experimenting with the boundaries of stopmotion and hand drawn animation. I am curious about the world in all beauty and absurdity \"Usually, with my artwork I attempt to tell a story. People say I am able to imbue even inanimate objects with a personality, human agency and warmth. People's faces, their motions, their discarded objects at rest tell stories about where they have been, what they have felt and where they are going. Slow ",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-01",
-    "startDate": "2026-11-01",
-    "endDate": "2026-11-30",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ae0b11096ec3a003add406f",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
     "changeKind": "new"
   },
   {
-    "id": "discovered-tpl-events-stem-new-horizons-speaker-series-78b406c48018",
-    "title": "New Horizons Speaker Series",
-    "organization": "Toronto Public Library",
-    "description": "Hillcrest Library has partnered with Bayview Village Association (BVA) to deliver a speaker series on topics ranging from health and wellness, emerging technology, civic engagement, arts and culture, and beyond. This series is funded through Government of Canada's \"New Horizons for Seniors Program\". Here are our upcoming session topics: *SOLD OUT* November 9 – The World of Honeybees and Beekeepers *SOLD OUT* November 16 – An Expert Explains Home and Auto Insurance *SOLD OUT* November 23 – North York General: On Palliative Care *SOLD OUT* November 30 – Steeped in History: The Story of Tea Registration required through the Bayview Village Association. Click here to register.",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "STEM",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:00:00-04:00",
-    "startDate": "2026-11-30T10:00:00-04:00",
-    "endDate": "2026-11-30T12:00:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6aa8152a88820d0031708806",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "stem",
-      "technology"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-creative-connections-activities-for-creati-87d5ed6e5887",
-    "title": "Creative Connections: Activities for Creative & Social Connections",
-    "organization": "Toronto Public Library",
-    "description": "Join us for creative group activities that support mental wellness, social connection and a sense of belonging. Enjoy music, movement, mindfulness and more while connecting with others and engaging with your community. Drop-in, no registration is required. TTC Presto tickets will be provided upon request. Snacks and refreshments are provided for all participants. Ingredient lists will be available at the program. This program is in collaboration with Canadian Mental Health Association Toronto .",
-    "city": "Toronto",
-    "region": "Toronto",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T10:00:00-04:00",
-    "startDate": "2026-11-30T10:00:00-04:00",
-    "endDate": "2026-11-30T11:30:00-04:00",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ad2a47cf34d34366b3d37b4",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Cost-related words appeared near the listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-letters-to-santa-bb44999bab98",
+    "id": "discovered-tpl-events-stem-letters-to-santa-a71733c6ac9d",
     "title": "Letters to Santa!",
     "organization": "Toronto Public Library",
-    "description": "Wanna tell Santa what you want for Christmas? Well you're in luck! This Christmas, Santa's helpers dropped of a mailbox for the kids in Bendale Community so letters can get delivered straight to the big man himself. Come in branch to make your own letter to santa at any time! You can find tempates in branch or make your own at home and drop it off on your next visit! Just make sure to include your address so you don't miss out on some holiday magic! Ages 0 - 17 Drop-in. From now till December 9th, all day during branch hours. *Letters can still be submitted after the 9th but there's no guarentee you'll hear from Santa.",
-    "city": "Toronto",
-    "region": "Toronto",
-    "ageMin": 0,
-    "ageMax": 17,
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "explicit-ages",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-20",
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-09",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6afc90f7e2267c00335cffdc",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "high",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing."
-    ],
-    "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-tpl-events-stem-nocturnal-animals-scavenger-hunt-1c2cd2b11030",
-    "title": "Nocturnal Animals Scavenger Hunt",
-    "organization": "Toronto Public Library",
-    "description": "Welcome to the Night Shift! Stop by the library to find images of nocturnal animals hidden around the children's area. Find them all and win a fun prize! This program is intended for children aged 4 to 12 years .",
+    "description": "Before you check if you're on the Nice List, make sure to take a trip to Parkdale Library for the chance to write a letter to Santa and get a reply from the man himself! Join us for some holiday cheer by getting to write your own letter and dropping it off in our branch mail box before December 9th!",
     "city": "Toronto",
     "region": "Toronto",
     "category": "Family Learning",
@@ -1520,12 +1276,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-11-02",
-    "startDate": "2026-11-02",
-    "endDate": "2026-11-30",
-    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6b01d4026d7b4d002c68200f",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-11-30T08:00:00-04:00",
+    "startDate": "2026-11-30T08:00:00-04:00",
+    "endDate": "2026-12-09T09:00:00-04:00",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6aff970f04009d003389cd34",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1536,8 +1292,110 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Toronto Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-toddler-time-1213cd688dd1",
+    "title": "Toddler Time",
+    "organization": "Toronto Public Library",
+    "description": "Join us for stories, songs and rhymes in this program for children, 19 months to 3 years, and their parents or caregivers. Drop-in. No registration required.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T10:00:00-04:00",
+    "startDate": "2026-12-01T10:00:00-04:00",
+    "endDate": "2026-12-01T10:30:00-04:00",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6b0083598b254c003adab8c1",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-branch-art-exhibit-works-basma-abou-assaf-dcd61a148390",
+    "title": "Branch Art Exhibit: Works Basma Abou Assaf",
+    "organization": "Toronto Public Library",
+    "description": "Throughout the month of December, the works by Basma Abou Assaf are on display at Albion Branch. Basma is a visual artist whose work is inspired by the beauty of landscapes. Her art blends realism, abstraction, and symbolism to capture the harmony of nature across seasons. Through vibrant colors she invites viewers into a world of peace, reflection, and connection. Basma studied at the Faculty of Fine Arts and worked as an art teacher before moving to Canada. She later studied Early Childhood Education and now works in a daycare. \"Landscapes are my inspiration, endless, wonderful, and peaceful scenes. I created an art wort that carries a deep feelin, hoping to reflect a positive reaction to the recipients. Through my work, I hope to spark joy, reflection, and a sense of belonging.\" The exh",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01",
+    "startDate": "2026-12-01",
+    "endDate": "2027-01-31",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6a77592bb3bdcec4a66724f5",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-tpl-events-stem-month-long-scavenger-hunt-christmas-4cb48411bfdc",
+    "title": "Month long Scavenger Hunt: Christmas!",
+    "organization": "Toronto Public Library",
+    "description": "Jones Branch would like to invite you to find all 10 Christmas themed posters hidden around the library! Ask staff for a sheet to begin. Once completed, we will stamp it! For children of all ages and their caregivers. Drop-in.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "sourceUrl": "https://tpl.bibliocommons.com/v2/events/6ad104b8377296003a4c31c3",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Toronto Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
     "changeKind": "new"
   },
   {
@@ -1555,8 +1413,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://bramlib.libnet.info/events?term=STEM",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -1587,8 +1445,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://bramlib.libnet.info/events",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -1605,7 +1463,41 @@ export const generatedDiscoveryReviewCandidates = [
     "changeKind": "unchanged"
   },
   {
-    "id": "discovered-markham-events-stem-earlyon-drop-in-cba8cf7e679b",
+    "id": "discovered-markham-events-stem-storytime-990bb3eef6c4",
+    "title": "Storytime",
+    "organization": "Markham Public Library",
+    "description": "Join us on for an interactive storytime full of books, songs and activities for little ones and their caregivers. Drop-in program.",
+    "city": "Markham",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T11:00:00-04:00",
+    "startDate": "2026-12-01T11:00:00-04:00",
+    "endDate": "2026-12-01T11:30:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6aa09faabf3cbd1d443fe359",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Markham Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-markham-events-stem-earlyon-drop-in-a49e175b3404",
     "title": "EarlyON Drop-in",
     "organization": "Markham Public Library",
     "description": "In partnership with Family Day's EarlyON Child & Family Centres, drop-in for welcoming, supportive and accessible sessions where children (birth to six years of age) and their parents, grandparents, or caregivers can play and learn together. EarlyON Child and Family Centres (familydaycare.com)",
@@ -1618,12 +1510,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-12-01T09:30:00-04:00",
-    "startDate": "2026-12-01T09:30:00-04:00",
-    "endDate": "2026-12-01T11:30:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a1f46c6caf934360060313c",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-12-03T09:30:00-04:00",
+    "startDate": "2026-12-03T09:30:00-04:00",
+    "endDate": "2026-12-03T11:30:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a6367d50d65ac360041e538",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1634,15 +1526,15 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-markham-events-stem-storytime-d50954ac74ec",
-    "title": "Storytime",
+    "id": "discovered-markham-events-stem-meditation-3c460d695ce1",
+    "title": "Meditation",
     "organization": "Markham Public Library",
-    "description": "Join us on for an interactive storytime full of books, songs and activities for little ones and their caregivers. Drop-in program. Please Note For Tuesday Storytimes Only (Starting August 18th!) Join us every Tuesday for a SPECIAL storytime with an interactive focus on phonics (letter identification and letter sounds). Ideal for 2-6 years old. A few things to consider: Do I have to attend every Tuesday?: This is a drop-in program, so you are welcome to come to any session. Will each session progress to the next one like a curriculum?: Not necessarily. Phonics Storytime will be a fun and creative way to engage with the ABCs. It will be more like our regular storytimes where we freely explore concepts and ideas without a formal lesson. Do I need to register?: Registration is recommended but ",
+    "description": "Find a moment of calm from the comfort of home in this virtual guided meditation , where you’ll practise mindfulness and breathing techniques to encourage relaxation, focus, and greater awareness. Led by a graduate of the Markham Yoga Teacher Training program , this beginner-friendly session welcomes all ages and can be enjoyed from a mat, chair, or couch in a comfortable upright position. You will: Practise guided meditation and mindful breathing techniques to encourage relaxation and present-moment awareness. Explore simple mindfulness practices that can support focus and help you create moments of calm in your day. Format: Virtual instructor-led guided meditation suitable for beginners and all ages.",
     "city": "Markham",
     "region": "York",
     "category": "Family Learning",
@@ -1652,12 +1544,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-12-01T18:30:00-04:00",
-    "startDate": "2026-12-01T18:30:00-04:00",
-    "endDate": "2026-12-01T19:00:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/68fbdda72edc686d00f5c817",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-12-02T20:15:00-04:00",
+    "startDate": "2026-12-02T20:15:00-04:00",
+    "endDate": "2026-12-02T20:45:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/68fbdd1b0176055300fe80c0",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1668,33 +1560,34 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-markham-events-stem-reading-to-success-68bc24338b04",
-    "title": "Reading to Success",
+    "id": "discovered-markham-events-stem-steam-drop-in-b5e51f801283",
+    "title": "STEAM Drop-In",
     "organization": "Markham Public Library",
-    "description": "Help your child build confidence and a love of reading through Reading to Success, a weekly literacy program offered by YPAM in partnership with Markham Public Library, where volunteer readers share age-appropriate books with children in Junior Kindergarten, Senior Kindergarten, Grades 1 and 2, and children with IEPs. Through engaging read-aloud sessions and regular participation, your child will strengthen literacy skills while developing positive reading habits in a supportive environment. You will: Build reading comprehension, listening, and literacy skills through grade-specific stories. Develop a consistent reading routine and greater confidence with books. Program format: Weekly volunteer-led read-aloud sessions featuring grade-specific books for young readers. Registration: Visit ht",
+    "description": "Join us anytime between 6:30 - 7:30 PM to explore all things STEAM (Science, Technology, Engineering, Arts, and Math). This drop-in program is designed for families to get curious and creative together!",
     "city": "Markham",
     "region": "York",
-    "category": "Volunteer Hours",
+    "category": "Science & Engineering",
     "cost": "Unknown",
     "costEvidence": "unknown",
     "eligibilityEvidence": "unknown",
     "language": [
       "en"
     ],
-    "deadline": "2026-11-30T18:00:00-04:00",
-    "startDate": "2026-11-30T18:00:00-04:00",
-    "endDate": "2026-11-30T19:30:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/68fbdf2de59a13000d3e1df9",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-12-02T18:30:00-04:00",
+    "startDate": "2026-12-02T18:30:00-04:00",
+    "endDate": "2026-12-02T19:30:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a6a66247b79214226ac36a8",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
-      "volunteer hours"
+      "science & engineering",
+      "steam"
     ],
     "confidence": "medium",
     "reviewReasons": [
@@ -1702,46 +1595,12 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-markham-events-stem-chair-yoga-2f0e98f12a4f",
-    "title": "Chair Yoga",
-    "organization": "Markham Public Library",
-    "description": "Take a gentle approach to movement in this 30-minute Chair Yoga class , where you’ll explore meditation, breathing techniques, and seated stretches for your arms, legs, shoulders, and back. Designed with older adults in mind but open to all ages, this accessible class will help you build body awareness and practise mindful movement at a comfortable pace. You will: Practise chair yoga stretches and breathing techniques that encourage gentle movement, flexibility, and body awareness. Explore meditation and mindful breathing to cultivate greater awareness and presence in your body and mind. Format: 30-minute instructor-led Chair Yoga class featuring meditation, breathing exercises, and gentle seated stretches. This program is facilitated through Zoom. Registrants will receive an email with th",
-    "city": "Markham",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-02T10:00:00-04:00",
-    "startDate": "2026-12-02T10:00:00-04:00",
-    "endDate": "2026-12-02T10:30:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a7ce2b41401fd00606c2b6c",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-markham-events-stem-thornhill-english-conversation-circle-8f7c283cf08f",
+    "id": "discovered-markham-events-stem-thornhill-english-conversation-circle-4d43b1205e22",
     "title": "Thornhill English Conversation Circle",
     "organization": "Markham Public Library",
     "description": "Join this casual English Conversation Circle where small groups will practice speaking English through guided conversations on topics that are organized around real-life themes, such as friendship, communication, daily routines, helping others, family life, community life, work, and personal growth. The goal is to help participants build confidence while discussing practical everyday topics as well as to build community and connection with neighbors. We hope to see you there!",
@@ -1757,9 +1616,9 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-01T18:00:00-04:00",
     "startDate": "2026-12-01T18:00:00-04:00",
     "endDate": "2026-12-01T19:30:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/69954cb98089f23c675c6545",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/68fbdc8bd272945e0068ed6b",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1770,12 +1629,78 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-markham-events-stem-mpl-homepage-2281f0544b85",
+    "title": "MPL Homepage",
+    "organization": "Markham Public Library",
+    "description": "MPL Homepage from Markham Public Library events.",
+    "city": "Markham",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a6108979943bdf31ea0c5a0",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Markham Public Library events",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
     "changeKind": "unchanged"
   },
   {
-    "id": "discovered-markham-events-stem-weaving-together-a6f67d647728",
+    "id": "discovered-markham-events-stem-reading-and-writing-program-grade-4-9d7c13586f16",
+    "title": "Reading and Writing Program: Grade 4",
+    "organization": "Markham Public Library",
+    "description": "Welcome to the S tudentScholars Reading and Writing Program for Grade 4. This program covers reading, writing, grammar, comprehension and spelling . Our program is based on the Ontario English Curriculum. **Please note: If you are interested in joining us, please register for each class (Nov. 25 and Dec 2)",
+    "city": "Markham",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-02T17:00:00-04:00",
+    "startDate": "2026-12-02T17:00:00-04:00",
+    "endDate": "2026-12-02T18:00:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/68fbde97d272945e0068ee9b",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Markham Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-markham-events-stem-weaving-together-714706ecf3f6",
     "title": "Weaving Together",
     "organization": "Markham Public Library",
     "description": "Join us at Thornhill Village to learn the art of weaving while improving your dexterity and enjoying great conversation with fellow community members. At each session, you’ll create a beautiful handmade piece to take home—perfect to treasure or gift to someone special! All materials will be provided. Registration is not required, feel free to drop in even if you did not register beforehand!",
@@ -1791,9 +1716,9 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-01T14:00:00-04:00",
     "startDate": "2026-12-01T14:00:00-04:00",
     "endDate": "2026-12-01T15:30:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6acf92ace06996003a836a92",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a5156baf8c78974036235c8",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1804,82 +1729,12 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-markham-events-stem-coffee-and-vadai-8a3c32971cfc",
-    "title": "Coffee and Vadai",
-    "organization": "Markham Public Library",
-    "description": "Enjoy a warm and welcoming social gathering for older adults where you can connect with others over tea and murukku while playing card games, Ludo, carrom, and other recreational activities. Offered in partnership with the Federation of Tamil Canadians and Boxgrove Wellness Club, this drop-in seniors' program provides a fun opportunity to build friendships, stay socially engaged, and enjoy community-based activities without registration. You will: Connect with other older adults through social games and meaningful community interaction. Explore recreational activities that support social well-being and active aging. Program format: Drop-in social program featuring tea, snacks, games, and group activities; no registration is required.",
-    "city": "Markham",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en",
-      "ta"
-    ],
-    "deadline": "2026-11-30T18:00:00-04:00",
-    "startDate": "2026-11-30T18:00:00-04:00",
-    "endDate": "2026-11-30T20:00:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6aab255b101eb7003f30b502",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Cost-related words appeared near the listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-markham-events-stem-phonics-storytime-bd95716d5e18",
-    "title": "Phonics Storytime",
-    "organization": "Markham Public Library",
-    "description": "Come to Aaniin Branch for Phonics Storytime! Join us every Tuesday for an interactive storytime full of books, songs and activities with a focus on phonics (letter identification and letter sounds). Ideal for 2-6 years old. Do I have to attend every Tuesday?: This is a drop-in program, so you are welcome to come to any session. Will each session progress to the next one like a curriculum?: Not necessarily. Phonics Storytime will be a fun and creative way to engage with the ABCs. It will be more like our regular storytimes where we freely explore concepts and ideas without a formal lesson. Do I need to register?: Registration is recommended but drop-ins are also and always welcome!",
-    "city": "Markham",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-01T18:30:00-04:00",
-    "startDate": "2026-12-01T18:30:00-04:00",
-    "endDate": "2026-12-01T19:00:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a6a66247b79214226ac36a8",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-markham-events-stem-12-triple-p-positive-parenting-program-for-eaeb66aca4e4",
+    "id": "discovered-markham-events-stem-12-triple-p-positive-parenting-program-for-b4bd0ce278f8",
     "title": "12岁以下父母课堂 Triple P: Positive Parenting Program - For Parents of Children Under 12 (Mandarin)",
     "organization": "Markham Public Library",
     "description": "Join our 8-session Positive Parenting Program led by Family Services York Region for parents of children under 12. (Triple P) Positive Parenting Program is a world-leading, evidence-based program with 40+ years of research behind it. It gives parents practical tools to foster healthy relationships, manage behaviors, and prevent problems. Triple P 全稱叫做 Positive Parenting Program. 這套由澳洲昆士蘭大學 (University of Queensland) 研發的課程，之所以在全球廣受推崇，是因為它將複雜的行為心理學轉化為家長在廚房、客廳就能實踐的具體技巧。 Our Chinese Triple P sessions tailor this approach to cultural needs, promoting positive behaviors and stronger family connections. 中文課堂在跨文化育兒中至關重要。透過流利的母語，深度探討中西文化差異對親子關係的影響，協助家長更細膩地處理那些隱含在文化習俗中的情緒與期待 Parents will learn: How to establish a blueprint for positive behavior while your child is young. How to implement structured ",
@@ -1897,9 +1752,9 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-01T10:00:00-04:00",
     "startDate": "2026-12-01T10:00:00-04:00",
     "endDate": "2026-12-01T12:00:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6afb968a04009d0033890214",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6aa0a00ee1fb8f13578c53df",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1910,12 +1765,82 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-markham-events-stem-yoga-for-older-adults-3fe29acba945",
+    "id": "discovered-markham-events-stem-triple-p-positive-parenting-program-for-pa-b7f87020eb96",
+    "title": "陪伴孩子的焦慮成長 Triple P: Positive Parenting Program - For Parents Whose Children Aged 6-14 Are Experiencing Anxiety (Mandarin)",
+    "organization": "Markham Public Library",
+    "description": "Join our 8-session Triple P: Positive Parenting Program for parents whose children aged 6-14 are experiencing anxiety. This program is led by Family Services York Region. What parents will learn: Grounded in Cognitive Behavioral Therapy (CBT), this program provides a clinically-proven roadmap to manage anxiety for both parents and children. This program equips families with an \"Emotional Resilience Toolbox.\" Learn to face fears incrementally, turning overwhelming anxiety into manageable milestones and a higher quality of life. ➢ 基於認知行為療法 (CBT)，這是一套科學驗證能有效應對焦慮的心理學方法，專為那些正為孩子（或自己）的焦慮感到心累的家長所設計的。 ➢ 除了學習辨識孩子的焦慮訊號（如過度擔憂、社交恐懼、厭學），父母還可以學習如何處理自身的育兒壓力，如何回應孩子的情緒和負面想法，避免焦慮在家庭成員間傳遞。 ➢ 協助家長與孩子共同建立「情緒管理工具箱」，及逐步面對恐懼至克服困難的方法。 More information: (Triple P) Positive Parenting Program is a world-leading, evid",
+    "city": "Markham",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en",
+      "zh",
+      "yue"
+    ],
+    "deadline": "2026-12-02T18:30:00-04:00",
+    "startDate": "2026-12-02T18:30:00-04:00",
+    "endDate": "2026-12-02T20:30:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a70da079006f7535314a91a",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Markham Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-markham-events-stem-phonics-storytime-53e7b559dae3",
+    "title": "Phonics Storytime",
+    "organization": "Markham Public Library",
+    "description": "Come to Aaniin Branch for Phonics Storytime! Join us every Tuesday for an interactive storytime full of books, songs and activities with a focus on phonics (letter identification and letter sounds). Ideal for 2-6 years old. Do I have to attend every Tuesday?: This is a drop-in program, so you are welcome to come to any session. Will each session progress to the next one like a curriculum?: Not necessarily. Phonics Storytime will be a fun and creative way to engage with the ABCs. It will be more like our regular storytimes where we freely explore concepts and ideas without a formal lesson. Do I need to register?: Registration is recommended but drop-ins are also and always welcome!",
+    "city": "Markham",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T18:30:00-04:00",
+    "startDate": "2026-12-01T18:30:00-04:00",
+    "endDate": "2026-12-01T19:00:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/692dbdf9d923da4200b317b2",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Markham Public Library events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-markham-events-stem-yoga-for-older-adults-d2b189f3274b",
     "title": "Yoga for Older Adults",
     "organization": "Markham Public Library",
     "description": "Move, breathe, and reconnect in this 30-minute Yoga for Older Adults class , where you’ll explore gentle stretches, meditation, and breathing techniques designed to encourage mindful movement and body awareness. Geared toward older adults but open to all ages , this welcoming class will guide you through gentle movements for the arms, legs, shoulders, and back at a comfortable pace. You will: Practise gentle yoga stretches and breathing techniques to explore flexibility, movement, and body awareness. Learn meditation and mindful breathing practices that encourage awareness and presence in your body and mind. Format: 30-minute instructor-led yoga class featuring meditation, breathing exercises, and gentle stretching. This program is facilitated through Zoom. Registrants will receive an emai",
@@ -1931,9 +1856,9 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-02T10:30:00-04:00",
     "startDate": "2026-12-02T10:30:00-04:00",
     "endDate": "2026-12-02T11:00:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a61080a7b79214226aa68d1",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a6366440d65ac360041e4f7",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1944,15 +1869,15 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-markham-events-stem-ontario-disability-support-program-odsp-dr-d50ba66b627f",
-    "title": "Ontario Disability Support Program (ODSP) - Drop in",
+    "id": "discovered-markham-events-stem-chair-yoga-22e0f5aa5e5a",
+    "title": "Chair Yoga",
     "organization": "Markham Public Library",
-    "description": "Meet with a staff member from ODSP for information about income support, benefits for health costs and other disability supports from the Ontario Disability Support program. ODSP offers: money to help you and your eligible family members with living expenses, including food, and rent health benefits, including prescription drugs and vision care employment support to help you find and keep a job or advance your career Please feel free to stop by if you have any questions about ODSP or need to drop off documents for your Caseworker.",
+    "description": "Take a gentle approach to movement in this 30-minute Chair Yoga class , where you’ll explore meditation, breathing techniques, and seated stretches for your arms, legs, shoulders, and back. Designed with older adults in mind but open to all ages, this accessible class will help you build body awareness and practise mindful movement at a comfortable pace. You will: Practise chair yoga stretches and breathing techniques that encourage gentle movement, flexibility, and body awareness. Explore meditation and mindful breathing to cultivate greater awareness and presence in your body and mind. Format: 30-minute instructor-led Chair Yoga class featuring meditation, breathing exercises, and gentle seated stretches. This program is facilitated through Zoom. Registrants will receive an email with th",
     "city": "Markham",
     "region": "York",
     "category": "Family Learning",
@@ -1962,12 +1887,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-11-30T10:00:00-04:00",
-    "startDate": "2026-11-30T10:00:00-04:00",
-    "endDate": "2026-11-30T16:00:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6adb60a596ec3a003adc67ab",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-12-02T10:00:00-04:00",
+    "startDate": "2026-12-02T10:00:00-04:00",
+    "endDate": "2026-12-02T10:30:00-04:00",
+    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a72559f88e9bf2800358309",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -1978,75 +1903,9 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-markham-events-stem-flex-and-stretch-yoga-2468da280fb2",
-    "title": "Flex and Stretch Yoga",
-    "organization": "Markham Public Library",
-    "description": "Discover greater flexibility and ease in this gentle stretching and yoga class , where you’ll use mindful movement and breathing to release tension and reconnect with your body. Led by a recent graduate of the Markham Yoga Teacher Training program , this welcoming community class gives you an opportunity to move, breathe, and explore simple stretching practices in a supportive environment. You will: Practise gentle stretches and mindful movement to explore flexibility, mobility, and ease. Explore mindful breathing and body awareness as you move through guided stretches. Format: Instructor-led gentle stretching and yoga class featuring mindful movement, breathing, and guided stretches. Registrants will receive a confirmation email upon registration, 24 hours prior to the program, registrant",
-    "city": "Markham",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T19:00:00-04:00",
-    "startDate": "2026-11-30T19:00:00-04:00",
-    "endDate": "2026-11-30T19:30:00-04:00",
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/68fbdc8bd272945e0068ed6b",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-markham-events-stem-mpl-homepage-2281f0544b85",
-    "title": "MPL Homepage",
-    "organization": "Markham Public Library",
-    "description": "MPL Homepage from Markham Public Library events.",
-    "city": "Markham",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://markham.bibliocommons.com/v2/events/6a6108979943bdf31ea0c5a0",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Markham Public Library events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
     "id": "discovered-vaughan-library-programs-programs-events-bb9bb93d52f1",
@@ -2063,8 +1922,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2095,8 +1954,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/index",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2110,326 +1969,6 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Vaughan Public Libraries programs",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-real-talk-bd260caae334",
-    "title": "Real Talk",
-    "organization": "Vaughan Public Libraries",
-    "description": "Real Talk listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/3739",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-teen-programs-83d26ea33179",
-    "title": "Teen Programs",
-    "organization": "Vaughan Public Libraries",
-    "description": "Teen Programs listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/category/2",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-10",
-    "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-makers-with-a-cause-9ba0c7d94789",
-    "title": "Makers With a Cause",
-    "organization": "Vaughan Public Libraries",
-    "description": "Makers With a Cause listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/3299",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-20",
-    "lastChanged": "2026-11-20",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-reading-buddies-en-fran-ais-a06ff0f90223",
-    "title": "Reading Buddies… en français",
-    "organization": "Vaughan Public Libraries",
-    "description": "Reading Buddies… en français listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/4062",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-children-s-programs-d160879203a4",
-    "title": "Children's Programs",
-    "organization": "Vaughan Public Libraries",
-    "description": "Children's Programs listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/category/34",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-10",
-    "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-english-conversation-circle-17ba67cf66b1",
-    "title": "English Conversation Circle",
-    "organization": "Vaughan Public Libraries",
-    "description": "English Conversation Circle listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/2377",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-10",
-    "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-adult-programs-e483d91b812b",
-    "title": "Adult Programs",
-    "organization": "Vaughan Public Libraries",
-    "description": "Adult Programs listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/category/7",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-10",
-    "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-navigating-grief-over-the-holidays-75628e089578",
-    "title": "Navigating Grief Over the Holidays",
-    "organization": "Vaughan Public Libraries",
-    "description": "Navigating Grief Over the Holidays listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/4081",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-vpl-food-drive-9e1a3f3d4eab",
-    "title": "VPL Food Drive",
-    "organization": "Vaughan Public Libraries",
-    "description": "VPL Food Drive listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/2543",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "new"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-special-events-e7b3506893da",
-    "title": "Special Events",
-    "organization": "Vaughan Public Libraries",
-    "description": "Special Events listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/category/36",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
     "changeKind": "unchanged"
   },
   {
@@ -2447,8 +1986,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2865",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2479,8 +2018,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/category/1",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2489,39 +2028,6 @@ export const generatedDiscoveryReviewCandidates = [
     "reviewReasons": [
       "No clear future date found on the crawled page.",
       "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Vaughan Public Libraries programs",
-    "firstSeen": "2026-11-10",
-    "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-vaughan-library-programs-coffee-conversation-9509f6a816d8",
-    "title": "Coffee & Conversation",
-    "organization": "Vaughan Public Libraries",
-    "description": "Coffee & Conversation listed by Vaughan Public Libraries programs.",
-    "city": "Vaughan",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://www.vaughanpl.info/programs/view/3974",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "needs_review",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Cost-related words appeared near the listing.",
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Vaughan Public Libraries programs",
@@ -2544,8 +2050,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2924",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2554,6 +2060,359 @@ export const generatedDiscoveryReviewCandidates = [
     "reviewReasons": [
       "No clear future date found on the crawled page.",
       "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-10",
+    "lastChanged": "2026-11-10",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-real-talk-bd260caae334",
+    "title": "Real Talk",
+    "organization": "Vaughan Public Libraries",
+    "description": "Real Talk listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/3739",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-30",
+    "lastChanged": "2026-11-30",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-teen-programs-83d26ea33179",
+    "title": "Teen Programs",
+    "organization": "Vaughan Public Libraries",
+    "description": "Teen Programs listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/category/2",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-10",
+    "lastChanged": "2026-11-10",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-makers-with-a-cause-9ba0c7d94789",
+    "title": "Makers With a Cause",
+    "organization": "Vaughan Public Libraries",
+    "description": "Makers With a Cause listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/3299",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-20",
+    "lastChanged": "2026-11-20",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-english-conversation-circle-17ba67cf66b1",
+    "title": "English Conversation Circle",
+    "organization": "Vaughan Public Libraries",
+    "description": "English Conversation Circle listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/2377",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-10",
+    "lastChanged": "2026-11-10",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-adult-programs-e483d91b812b",
+    "title": "Adult Programs",
+    "organization": "Vaughan Public Libraries",
+    "description": "Adult Programs listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/category/7",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-10",
+    "lastChanged": "2026-11-10",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-reading-buddies-en-fran-ais-a06ff0f90223",
+    "title": "Reading Buddies… en français",
+    "organization": "Vaughan Public Libraries",
+    "description": "Reading Buddies… en français listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/4062",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-30",
+    "lastChanged": "2026-11-30",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-children-s-programs-d160879203a4",
+    "title": "Children's Programs",
+    "organization": "Vaughan Public Libraries",
+    "description": "Children's Programs listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/category/34",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-10",
+    "lastChanged": "2026-11-10",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-navigating-grief-over-the-holidays-75628e089578",
+    "title": "Navigating Grief Over the Holidays",
+    "organization": "Vaughan Public Libraries",
+    "description": "Navigating Grief Over the Holidays listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/4081",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-30",
+    "lastChanged": "2026-11-30",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-vpl-food-drive-9e1a3f3d4eab",
+    "title": "VPL Food Drive",
+    "organization": "Vaughan Public Libraries",
+    "description": "VPL Food Drive listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/2543",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-30",
+    "lastChanged": "2026-11-30",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-special-events-e7b3506893da",
+    "title": "Special Events",
+    "organization": "Vaughan Public Libraries",
+    "description": "Special Events listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/category/36",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Vaughan Public Libraries programs",
+    "firstSeen": "2026-11-30",
+    "lastChanged": "2026-11-30",
+    "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-vaughan-library-programs-coffee-conversation-9509f6a816d8",
+    "title": "Coffee & Conversation",
+    "organization": "Vaughan Public Libraries",
+    "description": "Coffee & Conversation listed by Vaughan Public Libraries programs.",
+    "city": "Vaughan",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.vaughanpl.info/programs/view/3974",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Cost-related words appeared near the listing.",
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Vaughan Public Libraries programs",
@@ -2576,8 +2435,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/3508",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2608,8 +2467,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/3531",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2640,8 +2499,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/735",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2672,8 +2531,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/category/23",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2704,8 +2563,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/1810",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2736,8 +2595,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/832",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2768,8 +2627,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/3547",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2800,8 +2659,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/3240",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2832,8 +2691,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2494",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "coding & robotics",
@@ -2865,8 +2724,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/category/37",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2898,8 +2757,8 @@ export const generatedDiscoveryReviewCandidates = [
       "fr"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2830",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2930,8 +2789,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2425",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2962,8 +2821,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2829",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -2994,8 +2853,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2484",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -3026,8 +2885,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/4079",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3058,8 +2917,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/3253",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3090,8 +2949,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2528",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3105,7 +2964,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Vaughan Public Libraries programs",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
-    "changeKind": "new"
+    "changeKind": "unchanged"
   },
   {
     "id": "discovered-vaughan-library-programs-happy-hanukkah-celebration-0e42601548f9",
@@ -3122,8 +2981,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/3777",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3137,7 +2996,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Vaughan Public Libraries programs",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
-    "changeKind": "new"
+    "changeKind": "unchanged"
   },
   {
     "id": "discovered-vaughan-library-programs-minecrafters-club-753cd2572320",
@@ -3154,8 +3013,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/2214",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3169,7 +3028,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Vaughan Public Libraries programs",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
-    "changeKind": "new"
+    "changeKind": "unchanged"
   },
   {
     "id": "discovered-vaughan-library-programs-bilingual-b-che-de-no-l-0c062295e466",
@@ -3186,8 +3045,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/view/4086",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3201,7 +3060,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Vaughan Public Libraries programs",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
-    "changeKind": "new"
+    "changeKind": "unchanged"
   },
   {
     "id": "discovered-vaughan-library-programs-culinary-literacy-27a76c976e32",
@@ -3218,8 +3077,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.vaughanpl.info/programs/category/43",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3233,7 +3092,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "Vaughan Public Libraries programs",
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
-    "changeKind": "new"
+    "changeKind": "unchanged"
   },
   {
     "id": "discovered-richmond-hill-library-programs-skip-to-content-6ae9b30acbf4",
@@ -3250,8 +3109,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rhpl.ca/programs-and-events/program-guide",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3282,8 +3141,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rhpl.ca/programs-and-events/program-information/program-guide",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3315,8 +3174,8 @@ export const generatedDiscoveryReviewCandidates = [
       "fr"
     ],
     "sourceUrl": "https://www.rhpl.ca/fr/programmes-et-evenements/informations-sur-le-programme/guide-du-programme",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3347,8 +3206,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rhpl.ca/programs-and-events",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3379,8 +3238,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rhpl.ca/programs-and-events/program-information",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3411,8 +3270,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.rhpl.ca/programs-and-events/exhibits-and-displays",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3446,8 +3305,8 @@ export const generatedDiscoveryReviewCandidates = [
     "startDate": "2026-12-01T16:00:00-04:00",
     "endDate": "2026-12-01T17:00:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/69a451c5491b809c6f1d4a1b",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3463,215 +3322,7 @@ export const generatedDiscoveryReviewCandidates = [
     "changeKind": "unchanged"
   },
   {
-    "id": "discovered-aurora-library-stem-maker-workshop-custom-hat-b608509dc1ec",
-    "title": "Maker Workshop: Custom Hat",
-    "organization": "Aurora Public Library",
-    "description": "Learn how to design and make a custom hat using a sublimation printer and the Cricut Hat Press. All required materials will be provided. Please note that spots will be prioritized for first-time attendees. teen/adult program 13+",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Makerspace & Fabrication",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T18:30:00-04:00",
-    "startDate": "2026-11-30T18:30:00-04:00",
-    "endDate": "2026-11-30T20:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a99d1e657c264087ad60b42",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "makerspace & fabrication",
-      "maker"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-children-s-book-reading-persian-2e0b13b35999",
-    "title": "Children's Book Reading (Persian)",
-    "organization": "Aurora Public Library",
-    "description": "Join Sara Mohajeri from Kidswonder ( شگفتی های کودکانه ) for engaging Farsi book readings and building language and literacy skills in a welcoming and safe space. For kids ages 3-9.",
-    "city": "Aurora",
-    "region": "York",
-    "ageMin": 3,
-    "ageMax": 9,
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "explicit-ages",
-    "language": [
-      "en",
-      "fa"
-    ],
-    "deadline": "2026-11-30T17:30:00-04:00",
-    "startDate": "2026-11-30T17:30:00-04:00",
-    "endDate": "2026-11-30T18:30:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6af1e13496ec3a003ae05484",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "high",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-apl-scrabble-club-e9010434d82a",
-    "title": "APL Scrabble Club",
-    "organization": "Aurora Public Library",
-    "description": "Join other wordsmiths for a fun, friendly game of Scrabble. Drop-in, boards provided or bring your own.",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-02T13:30:00-04:00",
-    "startDate": "2026-12-02T13:30:00-04:00",
-    "endDate": "2026-12-02T16:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a186f5cf6bd012f006af343",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-huayun-aurora-seniors-cultural-wellness-me-febeeb0bb24b",
-    "title": "Huayun Aurora Seniors: Cultural & Wellness Meetup (55+)",
-    "organization": "Aurora Public Library",
-    "description": "Provides cultural, educational, wellness, and recreational activities for seniors and multicultural community members in Mandarin. The program encourages healthy aging, social connection, lifelong learning, and cultural exchange through engaging activities, workshops, and community gatherings. Participants can build friendships and enjoy a welcoming, inclusive environment that celebrates diversity and community well-being. Drop-In! In partnership with Huayun Aurora Multi-Cultural Association.",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en",
-      "zh"
-    ],
-    "deadline": "2026-11-30T10:00:00-04:00",
-    "startDate": "2026-11-30T10:00:00-04:00",
-    "endDate": "2026-11-30T12:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6ab53798ca248a0029181dbe",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-improving-your-listening-and-speaking-5fd557d9478a",
-    "title": "Improving Your Listening and Speaking",
-    "organization": "Aurora Public Library",
-    "description": "In partnership with YCDSB, this course will allow students to explore and develop their language skills through various documentaries, parts of films, current news and talk shows. Students will be given the opportunity to explore ideas, use everyday language and develop their knowledge on real world lingo. New students will need to have a registration/assessment completed. The assessment centre number is 1-855-330-8655.",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-12-01T13:30:00-04:00",
-    "startDate": "2026-12-01T13:30:00-04:00",
-    "endDate": "2026-12-01T15:30:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6aa83ec76059b704112a82f3",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-fall-in-love-with-ya-reading-challenge-1481bc8de3fb",
-    "title": "Fall in Love with YA Reading Challenge",
-    "organization": "Aurora Public Library",
-    "description": "Track the books you read, complete activities, write reviews, and earn digital badges to win prizes. To register, please see the link below: Online Reading Challenge",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-09-01T08:00:00-04:00",
-    "startDate": "2026-09-01T08:00:00-04:00",
-    "endDate": "2026-12-31T09:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6ab5374a08693b0f737446e1",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-community-latin-dance-732a7166d789",
+    "id": "discovered-aurora-library-stem-community-latin-dance-973418907d28",
     "title": "Community Latin Dance",
     "organization": "Aurora Public Library",
     "description": "Join us for a 10-week progressive Latin dance class! Perfect for beginners who want to master the basics of Salsa, Merengue, and Bachata! This fun and dynamic class will help you stay fit, improve your health, and enhance communication skills—all while offering a great opportunity to meet new people. Led by Boris and Kate Rozenberg, a local couple with many years of dance experience, who are eager to share their knowledge and highlight the many benefits of dance! Important Considerations Registration is for the full 10 week period . Please do not register if you cannot commit to all 10 weeks. Registration is for one person. If you want to bring a partner, they will also have to register . Failure to attend the first session without notice will lead to your removal from the program. Wear li",
@@ -3687,9 +3338,9 @@ export const generatedDiscoveryReviewCandidates = [
     "deadline": "2026-12-02T18:30:00-04:00",
     "startDate": "2026-12-02T18:30:00-04:00",
     "endDate": "2026-12-02T20:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a7cc60f9d8416003f694608",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a99d1e657c264087ad60b42",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3700,15 +3351,15 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-aurora-library-stem-reader-recommended-7ddd56ba7aaa",
-    "title": "Reader Recommended",
+    "id": "discovered-aurora-library-stem-stitch-happens-crochet-knit-group-ad7c1a4d89fd",
+    "title": "Stitch Happens (Crochet & Knit Group)",
     "organization": "Aurora Public Library",
-    "description": "Join APL for some 'novel' discussion! Reader Recommended is about coming in to talk the books you want to talk about - what you're reading now, your favourites from the year, you name it! Along the way, you might get recommended your next big read! It's like a book club where you can read whatever you want!",
+    "description": "Wednesdays | 7:00-8:30pm (Drop-in) Join us every Wednesday evening to work on your yarn-based projects! All skill levels are welcome; supplies are available for all participants, but feel free to bring your own as well!",
     "city": "Aurora",
     "region": "York",
     "category": "Family Learning",
@@ -3718,12 +3369,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-12-01T16:00:00-04:00",
-    "startDate": "2026-12-01T16:00:00-04:00",
-    "endDate": "2026-12-01T17:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a9ae69fd94765189bb995b7",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-12-02T19:00:00-04:00",
+    "startDate": "2026-12-02T19:00:00-04:00",
+    "endDate": "2026-12-02T20:30:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6af1e13496ec3a003ae05484",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3734,50 +3385,49 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-aurora-library-stem-diy-snowmen-c105be51acb9",
-    "title": "DIY Snowmen",
+    "id": "discovered-aurora-library-stem-improving-your-listening-and-speaking-58ac1c75d7ca",
+    "title": "Improving Your Listening and Speaking",
     "organization": "Aurora Public Library",
-    "description": "Kids and tweens will be able to get into the holiday spirit and learn hand-sewing with the DIY Snowmen workshop! Suitable for ages 8-13, all materials provided.",
+    "description": "In partnership with YCDSB, this course will allow students to explore and develop their language skills through various documentaries, parts of films, current news and talk shows. Students will be given the opportunity to explore ideas, use everyday language and develop their knowledge on real world lingo. New students will need to have a registration/assessment completed. The assessment centre number is 1-855-330-8655.",
     "city": "Aurora",
     "region": "York",
-    "ageMin": 8,
-    "ageMax": 13,
     "category": "Family Learning",
     "cost": "Unknown",
     "costEvidence": "unknown",
-    "eligibilityEvidence": "explicit-ages",
+    "eligibilityEvidence": "unknown",
     "language": [
       "en"
     ],
-    "deadline": "2026-11-30T16:00:00-04:00",
-    "startDate": "2026-11-30T16:00:00-04:00",
-    "endDate": "2026-11-30T17:00:00-04:00",
+    "deadline": "2026-12-01T13:30:00-04:00",
+    "startDate": "2026-12-01T13:30:00-04:00",
+    "endDate": "2026-12-01T15:30:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a563b5182c03c5c17d7d79f",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
     ],
-    "confidence": "high",
+    "confidence": "medium",
     "reviewReasons": [
-      "Cost is unknown; check the official listing."
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
-    "id": "discovered-aurora-library-stem-healing-hearts-grief-peer-support-group-60b7f23e6452",
-    "title": "Healing Hearts: Grief Peer Support Group",
+    "id": "discovered-aurora-library-stem-entrepreneurship-startup-help-apex-program-9be6adf2a4da",
+    "title": "Entrepreneurship | Startup Help APEX Program",
     "organization": "Aurora Public Library",
-    "description": "Healing Hearts is a grief support group open to everyone who has lost someone and needs an understanding community. Please drop in if you need support. Everyone is welcome.",
+    "description": "Entrepreneurial Incubation & Growth Accelerator Seminar and Workshop Series The Startup Help Apex P rogram is a dynamic, hands-on initiative designed to empower aspiring entrepreneurs with the knowledge, skills, and resources needed to build and scale successful businesses. This comprehensive seminar and workshop series combines expert-led sessions, interactive workshops, and personalized mentorship to provide a structured pathway for business success. A certificate of completion will be issued to participants who fulfill attendance of at least 80% of the program sessions . In partnership with Startup Help. Register at bit.ly/3OaP18C Topic: December 2: Sales Strategy Explores sales techniques, customer acquisition, pricing strategies, and the importance of building strong client relationsh",
     "city": "Aurora",
     "region": "York",
     "category": "Family Learning",
@@ -3787,12 +3437,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-12-01T17:30:00-04:00",
-    "startDate": "2026-12-01T17:30:00-04:00",
-    "endDate": "2026-12-01T19:30:00-04:00",
+    "deadline": "2026-12-02T19:00:00-04:00",
+    "startDate": "2026-12-02T19:00:00-04:00",
+    "endDate": "2026-12-02T20:30:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6933515b94297d36009e7d76",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3803,78 +3453,9 @@ export const generatedDiscoveryReviewCandidates = [
       "Numeric eligibility is unknown; check the official listing."
     ],
     "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-english-conversation-circle-2628f6c7d9af",
-    "title": "English Conversation Circle",
-    "organization": "Aurora Public Library",
-    "description": "Build your confidence in everyday English conversation in a welcoming and supportive environment. Each session explores a different theme, giving you the chance to practice speaking, listening, and connecting with others. All levels of spoken English are welcome. Eligibility: Due to limited space, priority will be given to Permanent Residents and Convention Refugees. Complete your registration through CCSYR: bit.ly/4r041Et or Call: (905) 770-7040. In partnership with Catholic Community Services of York Region through Library Settlement Partnerships.",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-30T13:00:00-04:00",
-    "startDate": "2026-11-30T13:00:00-04:00",
-    "endDate": "2026-11-30T14:30:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a59254cfb418a28009b743a",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-mini-makes-diy-bookmark-105c8da094b5",
-    "title": "Mini Makes: DIY Bookmark",
-    "organization": "Aurora Public Library",
-    "description": "Find out what your kids can create, with Mini Makes! (Children are encouraged to create Mini Makes within the Creative Studio without adult's help) *Please note, Mini Makes are not suitable for children under 5 years of age. *Mini Makes have a limited supply and will only be available while supplies last for the duration of the week.",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2026-11-09",
-    "startDate": "2026-11-09",
-    "endDate": "2026-11-30",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a9874423b6c71003e5d4624",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning",
-      "creative studio"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
     "id": "discovered-aurora-library-stem-korean-seniors-meetup-55-3d7ad20398a7",
@@ -3895,8 +3476,8 @@ export const generatedDiscoveryReviewCandidates = [
     "startDate": "2026-12-02T10:00:00-04:00",
     "endDate": "2026-12-02T12:00:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6b00a5dc3d532329887618e6",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3912,48 +3493,14 @@ export const generatedDiscoveryReviewCandidates = [
     "changeKind": "unchanged"
   },
   {
-    "id": "discovered-aurora-library-stem-apl-s-stuffed-animal-hospital-4385b802a848",
-    "title": "APL's Stuffed Animal Hospital",
+    "id": "discovered-aurora-library-stem-song-and-dance-time-33c22307b7ab",
+    "title": "Song and Dance Time",
     "organization": "Aurora Public Library",
-    "description": "Children's Desk on 2nd Floor | All Day Is your stuffed animal sick or injured? Worry not! APL’s Stuffed Animal Hospital is here to help! Drop off your stuffie needing repairs at the children’s desk on the 2nd floor of the library, then our “doctors” will fix them up and send them home with instructions for YOU to help your stuffies next time! Please drop your stuffie off at the 2nd floor Children's Desk and fill out our stuffie patient intake form!",
-    "city": "Aurora",
-    "region": "York",
-    "category": "Family Learning",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "deadline": "2025-09-18",
-    "startDate": "2025-09-18",
-    "endDate": "2026-12-31",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6ad630c8901b02002cc37d0e",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "family learning"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-aurora-library-stem-tales-for-twos-and-threes-b99ca444c3db",
-    "title": "Tales for Twos and Threes",
-    "organization": "Aurora Public Library",
-    "description": "Join us for books, songs, and playtime! This is a perfect place for kids to start to practice group behaviour. Best for ages 2-4, but all are welcome.",
+    "description": "Join us for preschool music and movement! We’ll sing, dance, learn about rhythm, and have a lot of fun! Best for ages 2-5.",
     "city": "Aurora",
     "region": "York",
     "ageMin": 2,
-    "ageMax": 4,
+    "ageMax": 5,
     "category": "Family Learning",
     "cost": "Unknown",
     "costEvidence": "unknown",
@@ -3961,12 +3508,12 @@ export const generatedDiscoveryReviewCandidates = [
     "language": [
       "en"
     ],
-    "deadline": "2026-11-30T10:30:00-04:00",
-    "startDate": "2026-11-30T10:30:00-04:00",
-    "endDate": "2026-11-30T11:00:00-04:00",
-    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/69f8a684caf934360059a3fc",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "deadline": "2026-12-03T11:00:00-04:00",
+    "startDate": "2026-12-03T11:00:00-04:00",
+    "endDate": "2026-12-03T11:30:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6ad630c8901b02002cc37d0e",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -3976,9 +3523,44 @@ export const generatedDiscoveryReviewCandidates = [
       "Cost is unknown; check the official listing."
     ],
     "sourceName": "Aurora Public Library STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-intro-to-3d-printing-for-tweens-065121ac49f0",
+    "title": "Intro to 3D Printing for Tweens",
+    "organization": "Aurora Public Library",
+    "description": "Are you between 12-14 years old and have an interest in 3D printing? We will show you how to create your very own 3D printed bookmark using the online 3D designing software, Tinkercad. This program is for ages 12+. This is just a reminder that if you are unable to attend any of our programs at APL , to please unregister , or else you will be marked as a \"no-show\", and your ability to register for programs in the future may be impacted, due to high waitlists. Unregistering when you are unable to make it to a program, allows there to be space for others who are on the waitlist to attend. We appreciate your consideration. APL Creative Studio",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-02T18:30:00-04:00",
+    "startDate": "2026-12-02T18:30:00-04:00",
+    "endDate": "2026-12-02T19:30:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/69f8a684caf934360059a3fc",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning",
+      "creative studio"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
     "id": "discovered-aurora-library-stem-baby-and-toddler-storytime-a4686e42bd48",
@@ -3998,8 +3580,8 @@ export const generatedDiscoveryReviewCandidates = [
     "startDate": "2026-12-01T10:30:00-04:00",
     "endDate": "2026-12-01T11:00:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a563c28aa34e23600ef0162",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4032,8 +3614,8 @@ export const generatedDiscoveryReviewCandidates = [
     "startDate": "2026-12-02T10:30:00-04:00",
     "endDate": "2026-12-02T11:00:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/69bd932881b67dfe32adef8f",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4066,8 +3648,8 @@ export const generatedDiscoveryReviewCandidates = [
     "startDate": "2026-12-01T16:30:00-04:00",
     "endDate": "2026-12-01T18:30:00-04:00",
     "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a8774abd4b10d003007ec3c",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4081,6 +3663,244 @@ export const generatedDiscoveryReviewCandidates = [
     "firstSeen": "2026-11-30",
     "lastChanged": "2026-11-30",
     "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-aurora-library-stem-apl-scrabble-club-ea9ccc7f1d3b",
+    "title": "APL Scrabble Club",
+    "organization": "Aurora Public Library",
+    "description": "Join other wordsmiths for a fun, friendly game of Scrabble. Drop-in, boards provided or bring your own.",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-02T13:30:00-04:00",
+    "startDate": "2026-12-02T13:30:00-04:00",
+    "endDate": "2026-12-02T16:00:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6b0c7225d1d542002cca1227",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-financial-empowerment-for-women-da41735e4ab9",
+    "title": "Financial Empowerment for Women",
+    "organization": "Aurora Public Library",
+    "description": "Financial Empowerment is a four-week financial education workshop designed specifically for women. The program takes a comprehensive and practical approach to building financial well-being. WEEK 1 | Nov 19 Discover Your Relationship With Money and Where It Comes From WEEK 2 | Nov 26 Build Your Budget & Expense Tracker WEEK 3 | Dec 3 Trust New Financial Habits WEEK 4 | Dec 10 Align Your Values With Your Financial Decisions For women 18+ living in York Region. In partnership with Women’s Centre of York Region. Please note: Registration is for the full four-week program. Register at wcyr.ca/registration",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-03T10:00:00-04:00",
+    "startDate": "2026-12-03T10:00:00-04:00",
+    "endDate": "2026-12-03T12:00:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/69862e3f377f55c8ec183df8",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-time-for-toddlers-cd3a60abfb50",
+    "title": "Time for Toddlers",
+    "organization": "Aurora Public Library",
+    "description": "Come join us for a fun session of movement, rhythm, and reading that's perfect for little ones.",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-03T10:00:00-04:00",
+    "startDate": "2026-12-03T10:00:00-04:00",
+    "endDate": "2026-12-03T10:30:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a986c1260ccaf01c022e1b7",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-fall-in-love-with-ya-reading-challenge-4f67dcfaaef4",
+    "title": "Fall in Love with YA Reading Challenge",
+    "organization": "Aurora Public Library",
+    "description": "Track the books you read, complete activities, write reviews, and earn digital badges to win prizes. To register, please see the link below: Online Reading Challenge",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-09-01T08:00:00-04:00",
+    "startDate": "2026-09-01T08:00:00-04:00",
+    "endDate": "2026-12-31T09:00:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a563c6cfb418a28009ad687",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-good-food-connects-information-table-fadb560a7b3c",
+    "title": "Good Food Connects | Information Table",
+    "organization": "Aurora Public Library",
+    "description": "Stop by York Region Food Network's table and explore helpful tools, meal-planning resources, food storage tips and creative ways to turn leftovers and pantry staples into nutritious meals. Learn how small changes can help save money, reduce food waste and make good food go further. Thursday, December 3 | 12:00 – 3:00 PM | Living Room Saturday, December 12 | 11:00 AM – 2:00 PM | Living Room Drop-In! No registration required. In partnership with York Region Food Network.",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-03T12:00:00-04:00",
+    "startDate": "2026-12-03T12:00:00-04:00",
+    "endDate": "2026-12-03T15:00:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6aaac94da5dbde002aa5089a",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-apl-s-stuffed-animal-hospital-c3978ef1408f",
+    "title": "APL's Stuffed Animal Hospital",
+    "organization": "Aurora Public Library",
+    "description": "Children's Desk on 2nd Floor | All Day Is your stuffed animal sick or injured? Worry not! APL’s Stuffed Animal Hospital is here to help! Drop off your stuffie needing repairs at the children’s desk on the 2nd floor of the library, then our “doctors” will fix them up and send them home with instructions for YOU to help your stuffies next time! Please drop your stuffie off at the 2nd floor Children's Desk and fill out our stuffie patient intake form!",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2025-09-18",
+    "startDate": "2025-09-18",
+    "endDate": "2026-12-31",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6a563cf5aa34e23600ef0186",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-aurora-library-stem-healing-hearts-grief-peer-support-group-52ebdc25f037",
+    "title": "Healing Hearts: Grief Peer Support Group",
+    "organization": "Aurora Public Library",
+    "description": "Healing Hearts is a grief support group open to everyone who has lost someone and needs an understanding community. Please drop in if you need support. Everyone is welcome.",
+    "city": "Aurora",
+    "region": "York",
+    "category": "Family Learning",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "deadline": "2026-12-01T17:30:00-04:00",
+    "startDate": "2026-12-01T17:30:00-04:00",
+    "endDate": "2026-12-01T19:30:00-04:00",
+    "sourceUrl": "https://aurora.bibliocommons.com/v2/events/6aecdd439dbc2b002c93a071",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "family learning"
+    ],
+    "confidence": "medium",
+    "reviewReasons": [
+      "Cost is unknown; check the official listing.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Aurora Public Library STEM events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   },
   {
     "id": "discovered-aurora-library-volunteers-click-here-45d4b498ca1f",
@@ -4097,8 +3917,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://aurorapl.ca/form-event-volunteer-form",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "volunteer hours"
@@ -4129,8 +3949,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.whitbylibrary.ca/programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4161,8 +3981,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://ajaxlibrary.libnet.info/events?term=STEM",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4193,8 +4013,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://pickeringlibrary.ca/assistive-services/asl-event-interpreter",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "stem"
@@ -4225,8 +4045,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://pickeringlibrary.ca/event-proposal",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "stem"
@@ -4257,8 +4077,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://oshlib.bibliocommons.com/v2/events/6ad635c8fee2d21deb2449e0",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "makerspace & fabrication"
@@ -4289,8 +4109,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://oshlib.bibliocommons.com/v2/events/6ad626cd29c3d6003330ed2a",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4321,40 +4141,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://oshlib.bibliocommons.com/v2/events/6ad63159de300e00451b642f",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
-    "status": "needs_review",
-    "tags": [
-      "science & engineering"
-    ],
-    "confidence": "medium",
-    "reviewReasons": [
-      "No clear future date found on the crawled page.",
-      "Cost is unknown; check the official listing.",
-      "Numeric eligibility is unknown; check the official listing."
-    ],
-    "sourceName": "Oshawa Public Libraries STEM events",
-    "firstSeen": "2026-11-30",
-    "lastChanged": "2026-11-30",
-    "changeKind": "unchanged"
-  },
-  {
-    "id": "discovered-oshawa-library-stem-english-conversation-circle-41f2b21aa158",
-    "title": "English Conversation Circle",
-    "organization": "Oshawa Public Libraries",
-    "description": "English Conversation Circle from Oshawa Public Libraries STEM events.",
-    "city": "Oshawa",
-    "region": "Durham",
-    "category": "Science & Engineering",
-    "cost": "Unknown",
-    "costEvidence": "unknown",
-    "eligibilityEvidence": "unknown",
-    "language": [
-      "en"
-    ],
-    "sourceUrl": "https://oshlib.bibliocommons.com/events/6a68bee7f4e5db3d00c4cf71",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4385,8 +4173,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://oshlib.ca/events/?tribe-bar-search=STEM",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4417,8 +4205,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://oshlib.ca/events/%7B%7Burl%7D%7D",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4449,8 +4237,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://oshlib.ca/events/%7B%7Blink%7D%7D",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4481,8 +4269,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -4514,8 +4302,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/battle-of-the-books",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4546,8 +4334,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/community-resources",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4578,8 +4366,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/curious-communities-discount-program",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4610,8 +4398,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/newsletters",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4642,8 +4430,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/good-neighbours",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4674,8 +4462,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/news-and-press-releases",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4706,8 +4494,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/program-calendar",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4738,8 +4526,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/program-guide",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4770,8 +4558,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/room-bookings",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4802,8 +4590,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/tours-and-group-visits",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4834,8 +4622,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/reading-and-math-buddies",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -4866,8 +4654,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.cplma.ca/programs-services/storywalks",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4898,8 +4686,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.mississauga.ca/library/programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -4991,8 +4779,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://opl.ca/Programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5023,8 +4811,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://opl.ca/Programs-and-Events",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5055,8 +4843,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://opl.ca/Programs-and-Events/Book-Clubs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5087,8 +4875,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://opl.ca/programs-and-events/summer-reading-challenge",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5119,8 +4907,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://opl.ca/Programs-and-Events/Battle-of-the-Books",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5151,8 +4939,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://opl.ca/Programs-and-Events/Programming-FAQ",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5183,8 +4971,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://attend.bpl.on.ca/events?term=STEM",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -5303,8 +5091,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -5336,8 +5124,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs/cultural-programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -5369,8 +5157,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/childrens-programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -5402,8 +5190,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/youth-programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -5435,8 +5223,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/adult-programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning",
@@ -5468,8 +5256,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs/suggest-a-program",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5500,8 +5288,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs/battle-of-the-books",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5532,8 +5320,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs/ealry-literacy",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5564,8 +5352,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs/summer-reading-challenge",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5596,8 +5384,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://www.hhpl.ca/all-programs/halton-hills-lecture-series",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "family learning"
@@ -5643,7 +5431,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-host-an-event-a0b1d26008f8",
@@ -5675,7 +5463,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-weddings-47d188b05138",
@@ -5707,7 +5495,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-recreational-activities-396e33de425b",
@@ -5739,7 +5527,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-cross-country-skiing-opens-january-2-9e88e8eebe35",
@@ -5771,7 +5559,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-19",
     "lastChanged": "2026-11-19",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-on-leash-dog-walking-542f82e8bfde",
@@ -5803,7 +5591,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-19",
     "lastChanged": "2026-11-19",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-community-events-32f975a0ccf8",
@@ -5835,7 +5623,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-community-stewardship-program-99b1d30186d4",
@@ -5867,7 +5655,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-hiking-walking-3bb84c0eebf3",
@@ -5899,7 +5687,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-19",
     "lastChanged": "2026-11-19",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-corporate-functions-459f3d290cf8",
@@ -5931,7 +5719,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-trca-youth-host-a-community-event-80b67e5aa208",
@@ -5963,7 +5751,7 @@ export const generatedDiscoveryReviewCandidates = [
     "sourceName": "TRCA youth volunteer opportunities",
     "firstSeen": "2026-11-10",
     "lastChanged": "2026-11-10",
-    "changeKind": "unchanged"
+    "changeKind": "source_unavailable"
   },
   {
     "id": "discovered-uhn-stem-pathways-program-update-d82e225d9965",
@@ -5980,8 +5768,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://uhnstempathways.ca/program-update",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6012,8 +5800,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://uhnstempathways.ca/request-an-event",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6044,8 +5832,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://uhnstempathways.ca/certificate-of-participation-program",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6076,8 +5864,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://uhnstempathways.ca/programs",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6180,8 +5968,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://engineering.ontariotechu.ca/outreach/elementary-programs/index.php",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6212,8 +6000,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://engineering.ontariotechu.ca/outreach/high-school-programs/index.php",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6244,8 +6032,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://engineering.ontariotechu.ca/outreach/edi-programs/index.php",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6276,8 +6064,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://engineering.ontariotechu.ca/outreach/teacher-programs/index.php",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "science & engineering"
@@ -6308,8 +6096,8 @@ export const generatedDiscoveryReviewCandidates = [
       "en"
     ],
     "sourceUrl": "https://engineering.ontariotechu.ca/outreach/teacher-programs/shsm-experiential-learning.php",
-    "lastChecked": "2026-11-30",
-    "lastSeen": "2026-11-30",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
     "status": "needs_review",
     "tags": [
       "co-op & shsm"
@@ -6324,5 +6112,797 @@ export const generatedDiscoveryReviewCandidates = [
     "firstSeen": "2026-11-19",
     "lastChanged": "2026-11-19",
     "changeKind": "unchanged"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-contact-your-event-organizer-c8b483f3cedf",
+    "title": "Contact your event organizer",
+    "organization": "Eventbrite public event search",
+    "description": "Contact your event organizer listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/help/en-ca/articles/647151/how-to-contact-the-event-organizer",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-find-events-8c7ea0bc86a1",
+    "title": "Find Events",
+    "organization": "Eventbrite public event search",
+    "description": "Find Events listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/local/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-turtle-population-study-insights-event-50c3f53cdc0a",
+    "title": "Turtle Population Study Insights Event",
+    "organization": "Eventbrite public event search",
+    "description": "Turtle Population Study Insights Event listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/e/turtle-population-study-insights-event-tickets-2004587155143?aff=ebdssbdestsearch",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-3-halloween-events-f87994ea66c3",
+    "title": "3 . Halloween events",
+    "organization": "Eventbrite public event search",
+    "description": "3 . Halloween events listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--toronto/halloween-events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-event-marketing-platform-c7db9b264f0f",
+    "title": "Event Marketing Platform",
+    "organization": "Eventbrite public event search",
+    "description": "Event Marketing Platform listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/features/event-marketing-platform",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-performing-arts-ticketing-software-2e16d0f5df12",
+    "title": "Performing Arts Ticketing Software",
+    "organization": "Eventbrite public event search",
+    "description": "Performing Arts Ticketing Software listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/event-industry/performing-arts",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-sell-concert-tickets-online-8609750db0a4",
+    "title": "Sell Concert Tickets Online",
+    "organization": "Eventbrite public event search",
+    "description": "Sell Concert Tickets Online listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/event-type/music-venues",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-event-payment-system-7d090cdec73b",
+    "title": "Event Payment System",
+    "organization": "Eventbrite public event search",
+    "description": "Event Payment System listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/features/event-payment",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-solutions-for-professional-services-9a050450a0cf",
+    "title": "Solutions for Professional Services",
+    "organization": "Eventbrite public event search",
+    "description": "Solutions for Professional Services listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/event-industry/professional-services",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-event-management-software-3d31919cfef8",
+    "title": "Event Management Software",
+    "organization": "Eventbrite public event search",
+    "description": "Event Management Software listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/features/event-management-software",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-halloween-party-planning-9b091ff294ef",
+    "title": "Halloween Party Planning",
+    "organization": "Eventbrite public event search",
+    "description": "Halloween Party Planning listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/event-type/halloween-event",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-virtual-events-platform-995bb9b96f29",
+    "title": "Virtual Events Platform",
+    "organization": "Eventbrite public event search",
+    "description": "Virtual Events Platform listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/event-type/virtual-events-platform",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-qr-codes-for-event-check-in-7fe03025745b",
+    "title": "QR Codes for Event Check-In",
+    "organization": "Eventbrite public event search",
+    "description": "QR Codes for Event Check-In listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/features/how-to-use-qr-codes-for-events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-post-your-event-online-3d0095b0bb38",
+    "title": "Post your event online",
+    "organization": "Eventbrite public event search",
+    "description": "Post your event online listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/organizer/features/post-events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-montreal-health-events-4e466993e62a",
+    "title": "Montreal Health Events",
+    "organization": "Eventbrite public event search",
+    "description": "Montreal Health Events listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--toronto/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-ontario-holiday-events-b8d2d6c115f9",
+    "title": "Ontario Holiday Events",
+    "organization": "Eventbrite public event search",
+    "description": "Ontario Holiday Events listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--vancouver/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-vancouver-music-events-57df4fb3031f",
+    "title": "Vancouver Music Events",
+    "organization": "Eventbrite public event search",
+    "description": "Vancouver Music Events listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--calgary/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-things-to-do-in-ottawa-e87486da6143",
+    "title": "Things to do in Ottawa",
+    "organization": "Eventbrite public event search",
+    "description": "Things to do in Ottawa listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--ottawa/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-things-to-do-in-montreal-9dab4e03dfa1",
+    "title": "Things to do in Montreal",
+    "organization": "Eventbrite public event search",
+    "description": "Things to do in Montreal listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--montreal/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-things-to-do-in-edmonton-5c63b1655b4c",
+    "title": "Things to do in Edmonton",
+    "organization": "Eventbrite public event search",
+    "description": "Things to do in Edmonton listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--edmonton/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-things-to-do-in-london-2937b5535bb9",
+    "title": "Things to do in London",
+    "organization": "Eventbrite public event search",
+    "description": "Things to do in London listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--london/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-things-to-do-in-halifax-59d1a6c7dad8",
+    "title": "Things to do in Halifax",
+    "organization": "Eventbrite public event search",
+    "description": "Things to do in Halifax listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--halifax/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-virtual-events-37845b42057e",
+    "title": "Virtual Events",
+    "organization": "Eventbrite public event search",
+    "description": "Virtual Events listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/online/events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
+  },
+  {
+    "id": "discovered-eventbrite-free-science-tech-privacy-preferences-e717705ad381",
+    "title": "Privacy Preferences",
+    "organization": "Eventbrite public event search",
+    "description": "Privacy Preferences listed by Eventbrite free science and technology events.",
+    "city": "Toronto",
+    "region": "Toronto",
+    "category": "Science & Engineering",
+    "cost": "Unknown",
+    "costEvidence": "unknown",
+    "eligibilityEvidence": "unknown",
+    "language": [
+      "en"
+    ],
+    "sourceUrl": "https://www.eventbrite.ca/d/canada--toronto/free--science-and-tech--events",
+    "lastChecked": "2026-12-01",
+    "lastSeen": "2026-12-01",
+    "status": "needs_review",
+    "tags": [
+      "science & engineering"
+    ],
+    "confidence": "needs_review",
+    "reviewReasons": [
+      "No clear future date found on the crawled page.",
+      "Cost is unknown; check the official listing.",
+      "Source is a broad public event index, so official provider confirmation is needed.",
+      "Numeric eligibility is unknown; check the official listing."
+    ],
+    "sourceName": "Eventbrite free science and technology events",
+    "firstSeen": "2026-12-01",
+    "lastChanged": "2026-12-01",
+    "changeKind": "new"
   }
 ] satisfies DiscoveredOpportunity[];
