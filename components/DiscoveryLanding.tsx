@@ -15,12 +15,12 @@ const browseHref = "/opportunities/#discover";
 const categoryHref = (category: Parameters<typeof translatedCategory>[0]) =>
   `/opportunities/?category=${encodeURIComponent(category)}#discover`;
 
-// Keep the original category IDs. Nature and music are catalogue searches, not fabricated categories.
+// Library art events carry the Library & Community category. Search their titles and descriptions too.
 const topics = [
   { role: "science", href: categoryHref("Science & Engineering") },
   { role: "code", href: categoryHref("Coding & Robotics") },
   { role: "engineering", href: categoryHref("Makerspace & Fabrication") },
-  { role: "art", href: categoryHref("Arts & Media") },
+  { role: "art", href: "/opportunities/?q=art#discover" },
   { role: "nature", href: "/opportunities/?q=nature#discover" },
   { role: "library", href: categoryHref("Library & Community") },
   { role: "music", href: "/opportunities/?q=music#discover" },
