@@ -1,4 +1,5 @@
 import { parseAccessibilitySelection, type AccessibilitySelection } from "./accessibilitySelection";
+import { isAge, MAX_FAMILY_AGES, uniqueAges } from "./familyAges";
 import { categories, cityOptions } from "./filterOptions";
 import type { Filters } from "./types";
 
@@ -38,20 +39,25 @@ function criteriaFrom(value: unknown): Filters {
     || typeof value.region !== "string" || !regions.includes(value.region)
     || typeof value.city !== "string" || (value.city !== "" && !cityOptions.includes(value.city))
     || typeof value.category !== "string" || (value.category !== "All" && !categories.includes(value.category as Filters["category"] & typeof categories[number]))
-    || typeof value.age !== "string" || (value.age !== "" && !/^\d{1,2}(?:\.\d{1,2})?$/.test(value.age))
+    || (value.age !== "" && !isAge(value.age))
+    || (value.otherAges !== undefined && (!Array.isArray(value.otherAges) || !value.otherAges.length
+      || value.otherAges.length >= MAX_FAMILY_AGES || !value.otherAges.every(isAge)))
+    || (value.matchAnyAge !== undefined && (value.matchAnyAge !== true || !value.otherAges))
     || typeof value.distanceKm !== "number" || ![5, 10, 25, 50, 100].includes(value.distanceKm)
     || typeof value.postalCode !== "string" || (value.postalCode !== "" && !/^[A-Z]\d[A-Z](?: ?\d[A-Z]\d)?$/i.test(value.postalCode))
     || value.nearMe !== false || toggles.some(key => typeof value[key] !== "boolean")) return invalid();
   // Explicit fields prevent stored extensions from retaining location coordinates or personal data.
   // Legacy event-language choices must not silently hide programs.
-  return {
+  return uniqueAges({
     query: value.query, region: value.region as Filters["region"], city: value.city,
     category: value.category as Filters["category"], age: value.age,
     language: "all", distanceKm: value.distanceKm, postalCode: value.postalCode.toUpperCase(),
     nearMe: false, blackFocused: value.blackFocused as boolean, girlsFocused: value.girlsFocused as boolean,
     indigenousFocused: value.indigenousFocused as boolean, volunteerHours: value.volunteerHours as boolean,
-    coop: value.coop as boolean, mentorship: value.mentorship as boolean, leadership: value.leadership as boolean
-  };
+    coop: value.coop as boolean, mentorship: value.mentorship as boolean, leadership: value.leadership as boolean,
+    ...(value.otherAges ? { otherAges: [...value.otherAges] } : {}),
+    ...(value.matchAnyAge ? { matchAnyAge: true } : {})
+  });
 }
 function recordFrom(value: unknown): SavedFilter {
   if (!object(value) || typeof value.id !== "string" || !/^[a-zA-Z0-9-]{1,80}$/.test(value.id)

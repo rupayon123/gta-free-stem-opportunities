@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Languages, Menu, Moon, Sun, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { GtaArtwork } from "./GtaArtwork";
-import { StorybookMark } from "./StorybookMark";
+import { ScienceBrandScene } from "./ScienceBrandScene";
 import { LegalFooter } from "./LegalFooter";
 import { DiscoveryLanding } from "./DiscoveryLanding";
 import { languageMeta, t } from "@/lib/i18n";
@@ -22,6 +22,12 @@ const OpportunityExplorer = dynamic(() => import("./OpportunityExplorer").then(m
 });
 
 const HighSchoolHub = dynamic(() => import("./high-school/HighSchoolHub").then(module => module.HighSchoolHub), { loading: () => <p role="status" lang="en">Loading the student hub…</p> });
+
+const homeLabels: Record<LanguageCode, string> = {
+  en: "Home", fr: "Accueil", zh: "首页", yue: "首頁", pa: "ਮੁੱਖ ਪੰਨਾ", ur: "ہوم", ta: "முகப்பு",
+  tl: "Simula", es: "Inicio", ar: "الرئيسية", fa: "خانه", hi: "होम", pt: "Início", gu: "મુખ્ય પૃષ્ઠ",
+  bn: "হোম", ja: "ホーム", ko: "홈", hu: "Kezdőlap"
+};
 
 type Surface = "home" | "opportunities" | "high-school" | "support" | "community-hosts";
 
@@ -118,12 +124,15 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header gta-site-header">
         <div className="header-inner">
-          <a data-science-press className="brand" href="/" aria-label="GTA Free STEM home">
-            <StorybookMark compact ariaHidden />
-            <span className="site-wordmark" lang="en" aria-hidden="true">GTA FREE STEM</span>
-          </a>
+          <div className="gta-masthead">
+            <ScienceBrandScene language={language} />
+            <a data-science-press className="brand" href="/" aria-label={`GTA Free STEM · ${homeLabels[language]}`}>
+              <img className="site-wordmark gta-wordmark-light" src="/artwork/v4/wordmark.svg" width={617} height={72} alt="" />
+              <img className="site-wordmark gta-wordmark-dark" src="/artwork/v4/wordmark-dark.svg" width={617} height={72} alt="" />
+            </a>
+          </div>
           <nav className="desktop-nav" aria-label="Main navigation">
-            <a href="/" aria-current={landing ? "page" : undefined}><GtaArtwork role="home" /><span lang="en">Home</span></a>
+            <a href="/" aria-current={landing ? "page" : undefined}><GtaArtwork role="home" /><span>{homeLabels[language]}</span></a>
             <a href="/opportunities/#discover" aria-current={initialSurface === "opportunities" && !savedOnly ? "page" : undefined}><GtaArtwork role="explore" /><span>{language === "en" ? "Browse" : t(language, "navOpportunities")}</span></a>
             <a href="/high-school/#discover" aria-current={initialSurface === "high-school" ? "page" : undefined}><GtaArtwork role="school" /><span>{t(language, "highSchool")}</span></a>
             <a href="/support/" aria-current={initialSurface === "support" ? "page" : undefined}><GtaArtwork role="support" /><span>{t(language, "navSupport")}</span></a>
@@ -135,9 +144,16 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
             <button data-science-press ref={menuButtonRef} className="icon-button mobile-menu-button" type="button" lang="en" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
           </div>
         </div>
-        {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" onClick={() => setMenuOpen(false)}><a href="/"><GtaArtwork role="home" /><span lang="en">Home</span></a><a href="/opportunities/?saved=1#discover">{c.saved} ({savedCount})</a><a href="/opportunities/#discover">{t(language, "navOpportunities")}</a><a href="/high-school/#discover"><GtaArtwork role="school" /><span>{t(language, "highSchool")}</span></a><a href="/#how-it-works">{c.about}</a><a href="/support/">{t(language, "navSupport")}</a></nav>}
+        {menuOpen && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" onClick={() => setMenuOpen(false)}>
+          <a href="/" aria-current={landing ? "page" : undefined}><GtaArtwork role="home" /><span>{homeLabels[language]}</span></a>
+          <a href="/opportunities/#discover" aria-current={initialSurface === "opportunities" && !savedOnly ? "page" : undefined}><GtaArtwork role="explore" /><span>{language === "en" ? "Browse" : t(language, "navOpportunities")}</span></a>
+          <a href="/high-school/#discover" aria-current={initialSurface === "high-school" ? "page" : undefined}><GtaArtwork role="school" /><span>{t(language, "highSchool")}</span></a>
+          <a href="/opportunities/?saved=1#discover" aria-current={savedOnly ? "page" : undefined}><GtaArtwork role="saved" /><span>{c.saved} ({savedCount})</span></a>
+          <a href="/#how-it-works"><GtaArtwork role="about" /><span>{c.about}</span></a>
+          <a href="/support/" aria-current={initialSurface === "support" ? "page" : undefined}><GtaArtwork role="support" /><span>{t(language, "navSupport")}</span></a>
+        </nav>}
       </header>
-      <main id="main-content">
+      <main id="main-content" className={landing ? "gta-landing" : undefined}>
         <noscript><section className="noscript-note" lang="en"><h2>Explore the library calendars</h2><p>The interactive search and map need JavaScript. You can also browse free programs directly through <a href="https://www.torontopubliclibrary.ca/programs-and-classes/">Toronto Public Library</a> and <a href="https://markham.bibliocommons.com/v2/events">Markham Public Library</a>, or <a href="/support/">get help</a>.</p></section></noscript>
         {landing && <DiscoveryLanding language={language} />}
         {initialSurface === "high-school" && highSchoolMode === "hub" && !ready ? <section className="discovery-section"><h1>High school</h1><p role="status">Loading your student view…</p></section> : initialSurface === "high-school" && highSchoolMode === "hub" && !legacyTeenFilters ? <HighSchoolHub initialPathway={highSchoolPathway} context={highSchoolContext} language={language} /> : landing ? null : browseSurface ? <section className={`discovery-section${landing ? " discovery-landing" : ""}`} id="discover" aria-label="Explore opportunities">

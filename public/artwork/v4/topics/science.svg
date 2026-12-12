@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#122b45" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="rotate(7 29 34)">
+    <path d="M22 13v13L7 50q-5 9 6 9h33q10 0 5-9L36 26V13" fill="#e5f7ff"/>
+    <path d="M32 16v12L47 53H12l2 4h32q8 0 4-6L35 26V16Z" fill="#a4d4ee" stroke="none"/>
+    <path d="M17 34q6-3 12 0t12 0l10 16q5 9-5 9H13Q2 59 7 50Z" fill="#2bd8b5"/>
+    <path d="M9 50q7 6 19 3t17-11l5 9q4 7-5 7H13q-9 0-4-8" fill="#08a8a6" stroke="none"/>
+    <path d="M18 35 8 51q-3 8 5 8h33q10 0 5-9l-9-15"/>
+    <rect x="18" y="9" width="22" height="7" rx="3.5" fill="#91dfff"/>
+    <path d="M22 12h7M25 21v6m-7 15-4 7" stroke="#fff" stroke-width="3.2"/>
+    <circle cx="31" cy="46" r="3" fill="#e2fff2" stroke="none"/>
+    <circle cx="37.5" cy="40.5" r="1.6" fill="#fff" stroke="none"/>
+  </g>
+  <circle cx="48" cy="22" r="4.5" fill="#5be1c6" stroke-width="2.3"/>
+  <circle cx="42" cy="5.5" r="2.8" fill="#86dffe" stroke-width="2"/>
+  <path d="m55 6 1.5 4.1L61 12l-4.5 1.4L55 18l-1.7-4.6L49 12l4.3-1.9Z" fill="#ffca3e" stroke-width="1.9"/>
+</svg>

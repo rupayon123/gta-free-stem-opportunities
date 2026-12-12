@@ -1,113 +1,176 @@
-/* Use the app's illustrated masthead with a single, flat navigation surface. */
-.gta-site-header {
-  border-block-end: 1px solid var(--blue-soft);
+/* The animated mark is its own control. The adjacent wordmark still navigates home. */
+.gta-site-header, .gta-landing {
+  --landing-gutter: clamp(18px, 3.2vw, 32px);
+  --landing-sky: #d9f5fa;
+  --landing-accent: #006b69;
+  --landing-ink: #102e47;
 }
+:root[data-theme="dark"] :is(.gta-site-header, .gta-landing) {
+  --landing-sky: #193d55;
+  --landing-accent: #85ebd8;
+  --landing-ink: #f4f9ff;
+}
+.gta-site-header { border-block-end: 1px solid var(--blue-soft); }
 .gta-site-header .header-inner {
-  max-inline-size: 1320px;
-  min-block-size: 84px;
-  gap: 6px 24px;
+  max-inline-size: 1244px;
+  min-block-size: 80px;
+  gap: 6px 16px;
+  padding-inline: var(--landing-gutter);
 }
-.gta-site-header .brand {
-  gap: 8px;
-}
-.gta-site-header .brand img {
-  inline-size: 62px;
-  block-size: 62px;
-}
-.site-wordmark {
-  font-size: 1rem;
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: .01em;
-}
-.gta-site-header .desktop-nav {
-  gap: 4px;
-  font-size: 1rem;
-}
-.gta-site-header .desktop-nav a {
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 10px;
-}
+.gta-masthead { display: flex; align-items: center; gap: 6px; min-inline-size: 0; }
+.gta-masthead .science-brand-scene { flex: 0 0 62px; margin: 0; }
+.gta-masthead .science-brand-ring { border-width: 1px; }
+.gta-masthead .science-brand-logo { inset: 14%; width: 72%; height: 72%; }
+.gta-masthead .brand { min-height: 44px; flex-shrink: 1; min-inline-size: 0; }
+.gta-masthead .site-wordmark { inline-size: 210px; block-size: auto; display: block; }
+.gta-masthead .gta-wordmark-dark, :root[data-theme="dark"] .gta-masthead .gta-wordmark-light { display: none; }
+:root[data-theme="dark"] .gta-masthead .gta-wordmark-dark { display: block; }
+.gta-site-header .desktop-nav { gap: 4px; justify-content: center; font-size: 1rem; }
+.gta-site-header .desktop-nav a { gap: 6px; padding: 6px 10px; border-radius: 10px; }
 .gta-site-header .desktop-nav a[aria-current] {
-  background: var(--blue-soft);
-  color: var(--ink);
+  background: transparent;
+  color: var(--landing-accent);
   text-decoration: none;
 }
-.gta-site-header .desktop-nav a::after {
-  inset-inline: 10px;
-  inset-block-end: 4px;
-  block-size: 2px;
-  background: var(--accent);
-}
-.gta-site-header .site-tools {
-  gap: 6px;
-}
-.gta-site-header .icon-button {
-  border: 0;
-  background: var(--surface-strong);
-}
-.gta-site-header .icon-button:hover {
-  background: var(--tint);
-}
-.gta-site-header .saved-link {
-  padding-inline: 9px;
-  border: 0;
-  border-radius: 10px;
-}
+.gta-site-header .desktop-nav a::after { inset-inline: 10px; inset-block-end: -2px; background: #ffc436; }
+.gta-site-header .site-tools { gap: 6px; }
+.gta-site-header .icon-button { background: var(--surface-strong); border: none; }
+.gta-site-header .site-tools .icon-button:hover:not(:disabled) { box-shadow: none; }
+.gta-site-header .mobile-nav { padding-inline: var(--landing-gutter); border-color: var(--blue-soft); }
+.gta-site-header .mobile-nav a[aria-current] { color: var(--landing-accent); background: var(--blue-soft); border-radius: 12px; }
+.gta-site-header .icon-button:hover { background: var(--tint); }
+.gta-site-header .saved-link { padding-inline: 9px; border: 0; border-radius: 10px; }
+.gta-site-header .desktop-nav .gta-artwork, .gta-site-header .saved-link .gta-artwork { width: 23px; height: 23px; }
 
+.gta-landing {
+  background: var(--surface);
+  color: var(--landing-ink);
+  padding-block: 24px 1px;
+}
+:root[data-theme="dark"] .gta-landing { background: var(--bg); }
+.gta-landing > :is(.discovery-welcome, .home-quick-filters, .landing-topics, .home-saved-filters, .home-next-steps, .gta-home-how, .community-note) {
+  inline-size: min(1180px, 100% - 2 * var(--landing-gutter));
+  margin-inline: auto;
+}
 .welcome.welcome-simple.discovery-welcome {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  max-inline-size: 1320px;
-  gap: clamp(18px, 5vw, 78px);
-  padding-block: clamp(42px, 6vw, 84px) clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  gap: 0;
+  padding: 0;
+  min-block-size: clamp(305px, 30vw, 383px);
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--landing-sky);
 }
+.discovery-welcome .welcome-copy { padding: 34px 0; padding-inline-start: clamp(24px, 4vw, 54px); }
 .welcome.welcome-simple.discovery-welcome h1 {
-  max-inline-size: 15ch;
-  margin-block-end: 18px;
-  font-size: clamp(2.75rem, 4.9vw, 4.55rem);
-  font-weight: 850;
-  letter-spacing: -.04em;
+  margin-block-end: 22px;
+  font-size: clamp(2rem, 4.16vw, 3.69rem);
+  font-weight: 1000;
+  line-height: 1.03;
+  letter-spacing: -.047em;
+}
+.discovery-welcome .welcome-copy:not(:lang(en)) h1 { font-size: clamp(1.95rem, 3.5vw, 3rem); letter-spacing: normal; line-height: 1.18; }
+.discovery-welcome h1 > span:last-child { color: var(--landing-accent); }
+.discovery-welcome h1 > span:last-child::after {
+  content: "";
+  display: block;
+  inline-size: 62%;
+  margin-inline-start: 16%;
+  border-block-start: .1em solid #ffbf1f;
+  border-radius: 50%;
+  height: .07em;
+  margin-block-end: -.07em;
 }
 .welcome.discovery-welcome .welcome-intro {
-  max-inline-size: 48ch;
+  max-inline-size: 36ch;
   margin-block-end: 0;
-  color: var(--muted);
-  font-size: clamp(1.04rem, 1.8vw, 1.4rem);
-  line-height: 1.5;
+  font-size: clamp(1rem, 1.55vw, 1.155rem);
+  font-weight: 650;
+  line-height: 1.38;
 }
-.discovery-welcome .hero-actions {
-  margin: 22px 0 0;
-}
+.discovery-welcome .hero-actions { margin: 22px 0 0; }
 .discovery-welcome .hero-actions a {
-  min-block-size: 52px;
+  min-block-size: 50px;
   max-inline-size: 100%;
-  border-radius: 14px;
+  padding: 10px 18px;
+  border-radius: 12px;
   box-shadow: none;
+  line-height: 1.32;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
-.discovery-art {
-  display: grid;
-  place-items: center;
-  inline-size: 100%;
-  max-inline-size: 430px;
-  justify-self: end;
-  padding: clamp(4px, 2vw, 24px);
-  border-radius: 28px;
-  background: var(--surface-strong);
-}
-.discovery-art .science-brand-scene {
-  inline-size: min(100%, 310px);
-}
+.discovery-welcome .hero-actions svg { flex: none; }
+.discovery-welcome .hero-actions .primary-button { background: var(--landing-accent); }
+.discovery-welcome .hero-actions .soft-button { color: var(--landing-ink); border-color: var(--control-line); }
+.discovery-welcome .hero-actions .primary-button:hover { background: var(--landing-ink); color: var(--bg); }
+.discovery-welcome .hero-actions .soft-button:hover { background: var(--tint); }
+.discovery-art { display: block; width: 100%; height: auto; align-self: end; }
+:root[dir="rtl"] .discovery-art { scale: -1 1; }
 
-.home-quick-filters,
-.landing-topics,
-section.home-saved-filters,
-.home-next-steps {
-  max-inline-size: 1320px;
-  margin-inline: auto;
-  padding-inline: 32px;
+.home-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-block-end: 16px;
 }
+.home-section-heading h2, .home-saved-filters h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  font-weight: 950;
+  line-height: 1.18;
+}
+.home-section-heading a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--landing-accent);
+  font-weight: 850;
+  text-decoration: none;
+  max-width: 42%;
+  flex: 0 0 auto;
+  overflow-wrap: anywhere;
+}
+.home-section-heading svg { flex-shrink: 0; }
+.home-section-heading a:hover, .home-topic:hover > span:last-child { text-decoration: underline; }
+.landing-topics, .home-quick-filters, section.home-saved-filters, .home-next-steps { padding: 32px 0 0; }
+.home-topic-links { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
+.home-topic {
+  --topic-surface: #deedff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-inline-size: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 1.04rem;
+  font-weight: 850;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.home-topic[data-topic="code"] { --topic-surface: #dedaff; }
+.home-topic[data-topic="engineering"] { --topic-surface: #ffdfac; }
+.home-topic[data-topic="art"] { --topic-surface: #ffdfeb; }
+.home-topic[data-topic="nature"] { --topic-surface: #d9f3ce; }
+.home-topic[data-topic="library"] { --topic-surface: #fff1bc; }
+.home-topic[data-topic="music"] { --topic-surface: #cff4ef; }
+.home-topic[data-topic="school"] { --topic-surface: #d9ecff; }
+.home-topic .gta-artwork {
+  width: min(100%, 96px);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 8%;
+  border-radius: 50%;
+  background: var(--topic-surface);
+}
+.home-topic:hover { color: var(--landing-accent); }
+.home-topic > span:last-child { max-width: 100%; }
+.gta-landing .gta-home-how { padding-inline: 0; }
+.gta-landing .home-saved-filters h2 { margin-bottom: 8px; }
 .home-quick-filter-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .58fr) auto;
@@ -158,70 +221,6 @@ section.home-saved-filters,
 .home-quick-filter-form .soft-button:hover {
   background: var(--tint);
 }
-
-.landing-topics,
-section.home-saved-filters,
-.home-next-steps {
-  padding-block: clamp(28px, 4vw, 52px) 0;
-}
-.home-section-heading {
-  margin-block-end: 16px;
-}
-.home-section-heading h2,
-.home-saved-filters h2 {
-  margin: 0 0 8px;
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  font-weight: 850;
-}
-.home-topic-links {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
-}
-.home-topic {
-  --topic-surface: var(--chapter-blue);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: space-between;
-  align-items: end;
-  gap: 8px;
-  min-inline-size: 0;
-  min-block-size: 140px;
-  padding: 16px;
-  border-radius: 17px;
-  background: var(--topic-surface);
-  color: var(--ink);
-  font-size: 1.04rem;
-  font-weight: 800;
-  line-height: 1.3;
-  text-decoration: none;
-}
-.home-topic[data-topic="engineering"],
-.home-topic[data-topic="library"] {
-  --topic-surface: var(--chapter-mint);
-}
-.home-topic[data-topic="ideas"] {
-  --topic-surface: var(--chapter-sun);
-}
-.home-topic[data-topic="art"] {
-  --topic-surface: var(--chapter-peach);
-}
-.home-topic .gta-artwork {
-  grid-column: 1 / -1;
-  inline-size: 54px;
-  block-size: 54px;
-}
-.home-topic > span:not(.gta-artwork) {
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-}
-.home-topic:hover {
-  box-shadow: inset 0 0 0 1px var(--accent);
-  color: var(--ink);
-}
-.home-topic > svg {
-  align-self: end;
-}
 .home-saved-filters > p {
   margin-block-end: 12px;
 }
@@ -240,7 +239,7 @@ section.home-saved-filters,
 }
 .home-next-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .home-next-step {
@@ -257,6 +256,7 @@ section.home-saved-filters,
   background: var(--surface-strong);
   color: var(--ink);
 }
+.home-next-step .gta-topic-art { background: #d9ecff; border-radius: 50%; padding: 5px; }
 .home-next-step .gta-artwork {
   inline-size: 54px;
   block-size: 54px;
@@ -282,7 +282,7 @@ section.home-saved-filters,
 .gta-home-how .how-steps li:last-child {
   padding-block-end: 0;
 }
-:root[dir="rtl"] :is(.discovery-welcome .primary-button, .home-quick-filter-form button, .home-topic) > svg {
+:root[dir="rtl"] :is(.discovery-welcome .primary-button, .home-quick-filter-form button, .home-section-heading a, .home-saved-filter-links a) > svg {
   scale: -1 1;
 }
 
@@ -294,90 +294,59 @@ section.home-saved-filters,
     translate: 0 -2px;
   }
 }
-@media (max-width: 1080px) {
-  .home-topic-links {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (min-width: 901px) and (max-width: 1150px) {
-  .gta-site-header .header-inner .desktop-nav {
-    border-block-start: 1px solid var(--blue-soft);
-    padding-block: 4px;
-  }
+@media (max-width: 1020px) {
+  .home-topic-links { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 20px; }
+  .home-topic .gta-artwork { padding: 9px; }
+  .home-next-steps { grid-template-columns: minmax(0, 1fr); }
+  .home-quick-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; }
+  .home-quick-filter-form :is(h2, button) { grid-column: 1 / -1; }
+  .welcome.welcome-simple.discovery-welcome { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+  .discovery-welcome .hero-actions a { padding-inline: 10px; gap: 7px; font-size: .95rem; }
 }
 @media (max-width: 760px) {
-  .gta-site-header .header-inner {
-    min-block-size: 64px;
-    gap: 6px;
-  }
-  .gta-site-header .brand img {
-    inline-size: 48px;
-    block-size: 48px;
-  }
-  .gta-site-header .brand {
-    gap: 4px;
-  }
-  .site-wordmark {
-    max-inline-size: 10ch;
-    font-size: clamp(.71rem, 2.6vw, .97rem);
-  }
-  .gta-site-header .site-tools {
-    gap: 3px;
-  }
+  .gta-site-header .header-inner { min-block-size: 64px; gap: 6px; padding: 6px 12px; }
+  .gta-masthead .science-brand-scene { flex-basis: 48px; }
+  .gta-masthead { flex: 1 1 auto; gap: 4px; }
+  .gta-masthead .site-wordmark { inline-size: 178px; }
+  .gta-site-header .site-tools { gap: 3px; flex: 0 0 auto; }
+  .gta-site-header .site-tools .saved-link { display: none; }
+  .gta-landing { padding-block-start: 12px; }
   .welcome.welcome-simple.discovery-welcome {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 28px 18px 18px;
+    gap: 6px;
+    min-block-size: 0;
+    border-radius: 20px;
+    text-align: center;
   }
+  .discovery-welcome .welcome-copy { padding: 20px 14px 0; }
   .welcome.welcome-simple.discovery-welcome h1 {
+    margin: 0 auto 11px;
     max-inline-size: 18ch;
-    font-size: clamp(2.05rem, 8.6vw, 3.25rem);
+    font-size: clamp(1.75rem, 8.2vw, 2.7rem);
     line-height: 1.08;
   }
-  .discovery-welcome .hero-actions {
-    margin-block-start: 16px;
-  }
-  .discovery-welcome .hero-actions a {
-    flex: 1;
-  }
-  .discovery-art {
-    justify-self: center;
-    max-inline-size: 144px;
-    padding: 0;
-    background: none;
-  }
-  .home-quick-filters,
-  .landing-topics,
-  section.home-saved-filters,
-  .home-next-steps {
-    padding-inline: 18px;
-  }
-  .home-quick-filter-form {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    gap: 10px;
-    padding: 14px;
-  }
-  .home-quick-filter-form :is(h2, button) {
-    grid-column: 1 / -1;
-  }
-  .home-topic-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .home-topic {
-    min-block-size: 120px;
-    padding: 12px;
-    font-size: .96rem;
-  }
-  .home-topic .gta-artwork {
-    inline-size: 46px;
-    block-size: 46px;
-  }
-  .home-topic > svg {
-    inline-size: 16px;
-  }
-  .home-next-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
+  .discovery-welcome h1 > span:last-child::after { inline-size: 48%; margin-inline: auto; }
+  .discovery-welcome .welcome-copy:not(:lang(en)) h1 > span:last-child::after { margin-block-start: .15em; }
+  .welcome.discovery-welcome .welcome-intro { margin-inline: auto; line-height: 1.3; }
+  .discovery-welcome .hero-actions { margin-top: 14px; gap: 9px; justify-content: center; }
+  .discovery-welcome .hero-actions a { min-block-size: 45px; padding-inline: 12px; font-size: .97rem; gap: 7px; }
+  .landing-topics, .home-quick-filters, section.home-saved-filters, .home-next-steps { padding-block-start: 20px; }
+  .home-section-heading { margin-block-end: 8px; }
+  .home-section-heading a { font-size: .94rem; }
+  .home-topic-links { gap: 16px 6px; }
+  .home-topic { font-size: .94rem; gap: 5px; }
+  .home-topic .gta-artwork { width: min(90%, 72px); padding: 7px; }
+}
+@media (max-width: 550px) {
+  .gta-site-header .language-tool { position: relative; display: grid; width: 44px; min-height: 44px; place-items: center; }
+  .gta-site-header .language-tool > svg { display: block; width: 21px; height: 21px; }
+  .gta-site-header .language-tool select { position: absolute; inset: 0; width: 100%; opacity: 0; }
+  .gta-site-header .language-tool:focus-within { outline: 3px solid var(--accent); border-radius: 12px; }
+}
+@media (max-width: 370px) {
+  .gta-site-header .header-inner { padding-inline: 8px; }
+  .gta-masthead .science-brand-scene { flex-basis: 44px; }
+  .discovery-welcome .welcome-copy { padding-inline: 10px; }
+  .discovery-welcome .hero-actions a { gap: 4px; padding-inline: 8px; font-size: .875rem; }
+  .home-topic { font-size: .86rem; }
 }

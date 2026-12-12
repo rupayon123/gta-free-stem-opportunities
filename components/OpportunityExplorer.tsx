@@ -13,6 +13,8 @@ import { coordinatesFromPostal, createCalendarFile, filterOpportunities, formatD
 import { GtaArtwork } from "./GtaArtwork";
 import { ExplorerMap } from "./ExplorerMap";
 import { emptyAccessibilitySelection, matchesOpportunityAccessibility } from "@/lib/accessibilitySelection";
+import { FamilyAgeFilter, ageSummary } from "./FamilyAgeFilter";
+import { ageLink, withAges } from "@/lib/familyAges";
 import { AccessibilityFilter } from "./AccessibilityFilter";
 import { ListingUpdates } from "./ListingUpdates";
 import { hasUnresolvedProximityQuery } from "@/lib/search";
@@ -109,7 +111,7 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
 
   useEffect(() => {
     const readUrl = () => {
-      let next = filtersFromUrl(JSON.parse(initialKey), window.location.search);
+      let next = filtersFromUrl(JSON.parse(initialKey), window.location.search, window.location.hash);
       setSelectedFilterId(""); setFilterName(""); setSupport(emptyAccessibilitySelection());
       try {
         const records = readSavedFilters(window.localStorage);
@@ -129,10 +131,12 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   useEffect(() => {
     if (!urlReady) return;
     const url = new URL(window.location.href);
+    const family = ageLink(filters, url.hash);
+    url.hash = family.hash;
     const values: Record<string, string> = {
       q: filters.query, category: filters.category === "All" ? "" : filters.category,
       region: filters.region === "All" ? "" : filters.region, city: filters.city,
-      age: filters.age, programLanguage: "",
+      age: family.age, programLanguage: "",
       postal: filters.postalCode, distance: locationDistanceParameter(filters)
     };
     Object.entries(URL_TOGGLES).forEach(([param, key]) => { values[param] = filters[key] ? "1" : ""; });
@@ -330,21 +334,26 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
   if (filters.category !== "All") chips.push({ key: "category", label: translatedCategory(filters.category, language), reset: () => updateFilter("category", "All") });
   if (filters.region !== "All") chips.push({ key: "region", label: filters.region, reset: () => updateFilter("region", "All") });
   if (filters.city) chips.push({ key: "city", label: filters.city, reset: () => updateFilter("city", "") });
-  if (filters.age) chips.push({ key: "age", label: `${t(language, "age")} ${filters.age}`, reset: () => updateFilter("age", "") });
+  const ageLabel = ageSummary(filters, language);
+  if (ageLabel) chips.push({ key: "age", label: ageLabel, reset: () => {
+    setFilterNotice("");
+    setFilters(current => withAges(current, "", []));
+  } });
   if (location) chips.push({ key: "distanceKm", label: `${filters.distanceKm} km · ${location.label ?? "your area"}`, reset: () => setFilters((current) => ({ ...current, nearMe: false, postalCode: "" })) });
   const toggles: [ToggleFilter, "black" | "girls" | "indigenous" | "volunteerHours" | "coop" | "mentorship" | "leadership"][] = [["blackFocused", "black"], ["girlsFocused", "girls"], ["indigenousFocused", "indigenous"], ["volunteerHours", "volunteerHours"], ["coop", "coop"], ["mentorship", "mentorship"], ["leadership", "leadership"]];
   toggles.forEach(([key, label]) => { if (filters[key]) chips.push({ key, label: t(language, label), reset: () => updateFilter(key, false) }); });
   if (support.categories.length) chips.push({ key: "support", label: t(language, "access"), reset: () => setSupport(emptyAccessibilitySelection()) });
   const browseParams = new URLSearchParams();
+  const browseAge = ageLink(filters);
   const browseValues = {
     q: filters.query, category: filters.category === "All" ? "" : filters.category,
     region: filters.region === "All" ? "" : filters.region, city: filters.city,
-    age: filters.age,
+    age: browseAge.age,
     postal: filters.postalCode, distance: locationDistanceParameter(filters)
   };
   Object.entries(browseValues).forEach(([key, value]) => { if (value) browseParams.set(key, value); });
   Object.entries(URL_TOGGLES).forEach(([param, key]) => { if (filters[key]) browseParams.set(param, "1"); });
-  const browseHref = `/opportunities/${browseParams.size ? `?${browseParams}` : ""}`;
+  const browseHref = `/opportunities/${browseParams.size ? `?${browseParams}` : ""}${browseAge.hash}`;
   const primaryInterests = ["Coding & Robotics", "Science & Engineering"] as const;
 
   return (
@@ -398,7 +407,10 @@ export function OpportunityExplorer({ language, initialFilters = {}, highSchool 
           <div className="oe-field"><label htmlFor="oe-category">{t(language, "category")}</label><select id="oe-category" value={filters.category} onChange={(event) => updateFilter("category", event.target.value as Filters["category"])}><option value="All">{t(language, "allCategories")}</option>{categories.map((category) => <option key={category} value={category}>{translatedCategory(category, language)}</option>)}</select></div>
           <div className="oe-field"><label htmlFor="oe-region">{t(language, "region")}</label><select id="oe-region" value={filters.region} onChange={(event) => { setFilters((current) => ({ ...current, region: event.target.value as Filters["region"], city: "" })); }}><option value="All">{t(language, "allGta")}</option>{regions.map((region) => <option key={region}>{region}</option>)}</select></div>
           <div className="oe-field"><label htmlFor="oe-city">{t(language, "city")}</label><select id="oe-city" value={filters.city} onChange={(event) => updateFilter("city", event.target.value)}><option value="">{t(language, "allCities")}</option>{cityOptions.map((city) => <option key={city}>{city}</option>)}</select></div>
-          <div className="oe-field"><label htmlFor="oe-age">{t(language, "age")}</label><input id="oe-age" type="number" min="0" max="99" step="any" inputMode="decimal" aria-describedby="oe-age-help" value={filters.age} onChange={(event) => updateFilter("age", event.target.value)} placeholder={t(language, "any")} /><p className="oe-hint" id="oe-age-help" lang="en">Age in years; 0.5 means 6 months.</p></div>
+          <FamilyAgeFilter filters={filters} language={language} onChange={next => {
+            setFilterNotice("");
+            setFilters(next);
+          }} />
           <AccessibilityFilter value={support} onChange={setSupport} />
           <fieldset className="oe-community-filters">
             <legend>{t(language, "equity")}</legend>

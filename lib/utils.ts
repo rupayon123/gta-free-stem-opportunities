@@ -1,3 +1,4 @@
+import { selectedAges } from "./familyAges";
 import type { Filters, LanguageCode, Opportunity } from "./types";
 import { gtaFsaCentres } from "./data";
 import { publicOpportunities } from "./opportunityStatus";
@@ -118,16 +119,24 @@ export function filterOpportunities(
   location: Coordinates | null,
   options: { includeNonPublic?: boolean; searchLanguage?: LanguageCode; proximityResolved?: boolean } = {}
 ) {
-  const age = Number(filters.age);
+  const ages = selectedAges(filters);
   const candidates = options.includeNonPublic ? opportunities : publicOpportunities(opportunities);
   const eligible = candidates
     .filter((opportunity) => {
       if (filters.region !== "All" && opportunity.region !== filters.region) return false;
       if (filters.city && opportunity.city !== filters.city) return false;
       if (filters.category !== "All" && !opportunity.categories.includes(filters.category)) return false;
-      if (!Number.isNaN(age) && filters.age) {
-        const max = opportunity.ages.max ?? 99;
-        if (age < opportunity.ages.min || age > max) return false;
+      if (ages.length) {
+        if (!opportunity.ages) return false;
+        const { min, max } = opportunity.ages;
+        if (!Number.isFinite(min) || min < 0 || (max !== undefined && (!Number.isFinite(max) || max < min))) return false;
+        // The library classifier also emits 0+ when it cannot determine a range.
+        // Only offer that ambiguous range to multiple ages with an all-ages audience marker.
+        if (ages.length > 1 && min === 0 && max === undefined &&
+          ![...opportunity.tags, ...opportunity.grades, opportunity.ageLabel ?? ""].some(label => /^all[ -]ages$/i.test(label.trim()))) return false;
+        const fits = (age: number) => age >= min && (max === undefined || age <= max);
+        const matches = filters.matchAnyAge ? ages.some(fits) : ages.every(fits);
+        if (!matches) return false;
       }
       // Legacy program-language selections are neutral: feed language codes
       // are source defaults, not verified provider delivery-language metadata.
