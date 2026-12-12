@@ -7,7 +7,7 @@ import { cityOptions } from "@/lib/filterOptions";
 import { t, translatedCategory } from "@/lib/i18n";
 import { websiteCopy } from "@/lib/websiteCopy";
 import type { LanguageCode } from "@/lib/types";
-import { ScienceReveal } from "./ScienceMotion";
+import { ScienceBrandScene } from "./ScienceBrandScene";
 import { GtaArtwork } from "./GtaArtwork";
 import "./DiscoveryLanding.css";
 
@@ -65,15 +65,15 @@ export function DiscoveryLanding({ language }: { language: LanguageCode }) {
   const labels = topicLabels[language];
   return <>
     <section className="welcome welcome-simple discovery-welcome" aria-labelledby="welcome-title">
-      <ScienceReveal className="welcome-copy" lang={language}>
+      <div className="welcome-copy" lang={language}>
         <h1 id="welcome-title">{title.split("\n").map(line => <span key={line}>{line}</span>)}</h1>
         <p className="welcome-intro">{language === "en" ? "Science workshops, library events and more for every age." : c.intro}</p>
         <div className="hero-actions">
           <a className="primary-button" data-science-press href={browseHref}>{language === "en" ? "Explore activities" : c.browse}<ArrowRight size={20} aria-hidden="true" /></a>
           <a className="soft-button" data-science-press href="#home-quick-filters"><SlidersHorizontal size={18} aria-hidden="true" />{t(language, "filters")}</a>
         </div>
-      </ScienceReveal>
-      <img className="discovery-art" src="/artwork/v4/raccoon-city.svg" width={840} height={390} fetchPriority="high" alt="" />
+      </div>
+      <div className="discovery-art"><ScienceBrandScene language={language} /></div>
     </section>
     <section className="landing-topics" aria-labelledby="topics-title" lang={language}>
       <div className="home-section-heading">
@@ -113,8 +113,9 @@ export function DiscoveryLanding({ language }: { language: LanguageCode }) {
       </div>
     </section>
     <section className="home-next-steps" aria-label="More ways to explore" lang="en">
-      <a className="home-next-step" href="/high-school/#discover" data-science-press><GtaArtwork role="school" illustration /><div><h2 lang={language}>{t(language, "highSchool")}</h2><p>Browse volunteering, mentorship and teen programs.</p></div><ArrowRight size={20} aria-hidden="true" /></a>
-      <a className="home-next-step" href={categoryHref("AI & Digital Media")} data-science-press><GtaArtwork role="ideas" illustration /><div><h2 lang={language}>{translatedCategory("AI & Digital Media", language)}</h2></div><ArrowRight size={20} aria-hidden="true" /></a>
+      <a className="home-next-step" href="/high-school/#discover" data-science-press><GtaArtwork role="school" illustration /><div><h2 lang={language}>{t(language, "highSchool")}</h2><p>Find teen programs, mentors and scholarships.</p></div><ArrowRight size={20} aria-hidden="true" /></a>
+      <a className="home-next-step" href="/volunteer-hours/" data-science-press><GtaArtwork role="volunteer" illustration /><div><h2 lang={language}>{t(language, "volunteerHours")}</h2><p>Explore roles and track your community hours.</p></div><ArrowRight size={20} aria-hidden="true" /></a>
+      <a className="home-next-step" href={categoryHref("AI & Digital Media")} data-science-press><GtaArtwork role="ideas" illustration /><div><h2 lang={language}>{translatedCategory("AI & Digital Media", language)}</h2><p>Try a digital art or technology workshop.</p></div><ArrowRight size={20} aria-hidden="true" /></a>
       <a className="home-next-step" href="/support/" data-science-press><GtaArtwork role="support" illustration /><div><h2>Get help</h2><p>Learn how to find and save activities.</p></div><ArrowRight size={20} aria-hidden="true" /></a>
     </section>
   </>;

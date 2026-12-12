@@ -1,65 +1,106 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { evaluateYouthListing, type Pathway, type YouthListing } from "@/lib/highSchool/model";
-import { GtaArtwork } from "../GtaArtwork";
+import { ArrowUpRight, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
+import type { Pathway, YouthListing } from "@/lib/highSchool/model";
+import { blankStudentFilters, studentRegions, studentResults, type StudentFilters } from "@/lib/highSchool/studentResults";
 import { YouthListingDetail } from "./YouthListingDetail";
 
-const regions = ["Toronto", "York", "Peel", "Durham", "Halton"];
+function location(row: YouthListing) {
+  const place = row.regions?.length === studentRegions.length ? "Across the GTA" : row.regions?.join(", ");
+  const format = row.delivery === "virtual" ? "Online" : row.delivery === "in-person" ? "In person" : row.delivery === "hybrid" ? "Online & in person" : "";
+  return [place, format].filter(Boolean).join(" · ");
+}
+
 export function HighSchoolDiscovery({ listings, pathway, now, catalogueState }: { listings: YouthListing[]; pathway: Pathway; now: string; catalogueState: "preparing" | "ready" | "error" }) {
-  const [age, setAge] = useState("");
-  const [grade, setGrade] = useState("");
-  const [region, setRegion] = useState("");
-  const [delivery, setDelivery] = useState("");
+  const [filters, setFilters] = useState(blankStudentFilters);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selected, setSelected] = useState<YouthListing | null>(null);
-  const openerId = useRef<string | null>(null);
   const resultButtons = useRef(new Map<string, HTMLButtonElement>());
-  const validAge = age === "" || (/^\d{1,2}$/.test(age) && Number(age) >= 0 && Number(age) <= 99);
-  const evaluated = useMemo(() => validAge ? listings.filter(row => row.pathway === pathway).map(row => ({ row, decision: evaluateYouthListing(row, { now, selectedAge: age ? Number(age) : undefined, selectedGrade: grade ? Number(grade) : undefined }) })).filter(({ row }) => (!region || row.regions?.includes(region)) && (!delivery || row.delivery === delivery || (row.delivery === "hybrid" && (delivery === "virtual" || delivery === "in-person")))) : [], [listings, pathway, now, age, grade, region, delivery, validAge]);
-  const available = evaluated.filter(({ decision }) => decision.verifiedFreeRoles || decision.verifiedFreePrograms);
-  const roles = available.filter(({ decision }) => decision.verifiedFreeRoles);
-  const programmes = available.filter(({ decision }) => decision.verifiedFreePrograms);
-  const upcoming = evaluated.filter(({ decision }) => decision.freeBadge && decision.effectiveStatus === "upcoming");
-  const directories = evaluated.filter(({ decision }) => decision.directorySection && decision.teenHub);
-  const programmesToCheck = evaluated.filter(({ row, decision }) => row.listingKind === "program" && decision.teenHub && !decision.freeBadge);
-  const resources = evaluated.filter(({ row, decision }) => row.listingKind === "resource" && decision.teenHub);
-  const otherRoles = evaluated.filter(({ row, decision }) => row.listingKind === "role" && decision.teenHub && !decision.freeBadge);
-  const stale = evaluated.some(({ row, decision }) => row.reviewStatus === "approved" && !decision.evidenceCurrent);
-  if (selected) return <YouthListingDetail listing={selected} now={now} onBack={() => { setSelected(null); requestAnimationFrame(() => { if (openerId.current) resultButtons.current.get(openerId.current)?.focus(); }); }} />;
-  const groupsCount = available.length + upcoming.length + directories.length + programmesToCheck.length + resources.length + otherRoles.length;
-  const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-  const summary = [roles.length ? count(roles.length, "confirmed individual role", "confirmed individual roles") : "", programmes.length ? count(programmes.length, "programme accepting applications", "programmes accepting applications") : "", upcoming.length ? count(upcoming.length, "upcoming programme", "upcoming programmes") : "", programmesToCheck.length ? count(programmesToCheck.length, "programme to ask about", "programmes to ask about") : "", directories.length ? count(directories.length, "provider directory", "provider directories") : "", resources.length ? count(resources.length, "guidance resource", "guidance resources") : "", otherRoles.length ? count(otherRoles.length, "role needing confirmation", "roles needing confirmation") : ""].filter(Boolean).join(" · ");
-  function group(title: string, rows: typeof evaluated) {
+  const results = useRef<HTMLDivElement>(null);
+  const isVolunteer = pathway === "volunteer";
+  const { validAge, matches, previous } = useMemo(() => studentResults(listings, pathway, now, filters), [listings, pathway, now, filters]);
+  const update = (patch: Partial<StudentFilters>) => setFilters(old => ({ ...old, ...patch }));
+  const count = matches.length;
+  const active = Object.entries(filters).filter(([key, value]) => key !== "query" && value).length;
+  const reset = () => { setFilters(blankStudentFilters); document.getElementById("hs-query")?.focus(); };
+  const goToResults = () => { setFiltersOpen(false); requestAnimationFrame(() => results.current?.focus()); };
+  if (selected) return <YouthListingDetail listing={selected} now={now} onBack={() => {
+    setSelected(null);
+    requestAnimationFrame(() => (resultButtons.current.get(selected.id) ?? results.current)?.focus());
+  }} />;
+
+  const upcoming = matches.filter(({ decision }) => decision.freeBadge && decision.effectiveStatus === "upcoming");
+  const grouping = matches.filter(item => !upcoming.includes(item));
+  const roles = grouping.filter(({row}) => row.listingKind === "role");
+  const programs = grouping.filter(({row}) => row.listingKind === "program" || row.listingKind === "event");
+  const references = grouping.filter(({row}) => row.listingKind === "resource" || row.listingKind === "provider-directory");
+  const noFee = programs.filter(({decision}) => decision.verifiedFreePrograms);
+  function group(title: string, rows: typeof matches) {
     if (!rows.length) return null;
-    return <section className="hs-result-group" aria-label={title}><h3>{title}</h3>{<ul className="hs-result-list">{rows.map(({ row, decision }) => <li key={row.id}><GtaArtwork role={row.listingKind === "provider-directory" ? "explore" : pathway === "volunteer" ? "volunteer" : pathway === "learning" ? "library" : "ideas"} /><div><p className="hs-provider">{row.provider}</p><h4><button type="button" ref={element => { if (element) resultButtons.current.set(row.id, element); else resultButtons.current.delete(row.id); }} onClick={() => { openerId.current = row.id; setSelected(row); }}>{row.title}</button></h4><p>{row.audience.original}</p><p className="hs-result-meta">{row.listingKind === "provider-directory" ? "Provider directory · requirements and openings vary" : row.listingKind === "resource" ? "Information resource · not a placement or award" : `${decision.statusLabel} · ${decision.costLabel === "No fee evidenced" ? "Provider lists it as free" : decision.costLabel === "Cost unknown" ? "Check costs with provider" : "Required cost"}`}</p>{row.commitmentOriginal && <p>{row.commitmentOriginal}</p>}</div></li>)}</ul>}</section>;
+    return <section className="hs-result-group" aria-label={title}>
+      <h3>{title} <span>({rows.length})</span></h3>
+      <ul className="hs-result-list">{rows.map(({ row, decision }) => {
+        const resource = row.listingKind === "resource" || row.listingKind === "provider-directory";
+        const cost = decision.costLabel === "Required cost" ? "Cost required" :
+          decision.costLabel === "Cost unknown" ? "Check costs" : "Free";
+        const place = location(row);
+        const status = decision.effectiveStatus === "open" ? (isVolunteer ? "Accepting applications" : "Open") :
+          decision.effectiveStatus === "upcoming" ? decision.statusLabel : "Check availability";
+        return <li key={row.id} data-listing-id={row.id}>
+          <p className="hs-provider">{row.provider}</p>
+          <h4><button type="button" ref={element => { if (element) resultButtons.current.set(row.id, element); else resultButtons.current.delete(row.id); }}
+            onClick={() => setSelected(row)}>{row.title}<ChevronRight aria-hidden="true" size={21} /></button></h4>
+          {!resource && <p className="hs-result-meta">{place}{place && " · "}{status} · {cost}</p>}
+          <p>{row.audience.original}</p>
+          {row.commitmentOriginal && <p>{row.commitmentOriginal}</p>}
+          {row.hours.status === "provider-stated" && <p className="hs-hours-note">{row.hours.original}</p>}
+        </li>;
+      })}</ul>
+    </section>;
   }
   return <div className="hs-discovery" lang="en">
-    <button type="button" className="soft-button hs-filter-toggle" aria-expanded={filtersOpen} aria-controls="hs-filters" onClick={() => setFiltersOpen(value => !value)}><GtaArtwork role="filters" />Filter these opportunities</button>
+    <div className="hs-search-row">
+      <label className="hs-search"><Search size={19} aria-hidden="true" />
+        <span className="sr-only">Search this section</span>
+        <input id="hs-query" type="search" value={filters.query} onChange={event => update({query:event.target.value})}
+          placeholder={isVolunteer ? "Find a role" : "Search"} />
+      </label>
+      <button type="button" className="soft-button hs-filter-toggle" aria-expanded={filtersOpen}
+        aria-controls="hs-filters" onClick={() => setFiltersOpen(value => !value)}><SlidersHorizontal size={18} aria-hidden="true" />Filters{active ? " (" + active + ")" : ""}</button>
+    </div>
     <div className="hs-discovery-layout">
-      <aside id="hs-filters" className={`hs-filters${filtersOpen ? " hs-filters-open" : ""}`} aria-label="Student opportunity filters">
-        <h3>Make it relevant to you</h3>
-        <label htmlFor="hs-age">Age (optional)</label><input id="hs-age" type="number" min="0" max="99" step="1" inputMode="numeric" value={age} onChange={e => setAge(e.target.value)} aria-invalid={!validAge} aria-describedby="hs-age-help" /><p id="hs-age-help">{validAge ? "Age and grade are separate. We never guess one from the other." : "Enter a whole age from 0 to 99, or leave it blank."}</p>
-        <label htmlFor="hs-grade">Grade (optional)</label><select id="hs-grade" value={grade} onChange={e => setGrade(e.target.value)}><option value="">Any grade</option>{[7, 8, 9, 10, 11, 12].map(g => <option key={g} value={g}>Grade {g}</option>)}</select>
-        <label htmlFor="hs-region">Available for your region</label><select id="hs-region" value={region} onChange={e => setRegion(e.target.value)}><option value="">All regions</option>{regions.map(r => <option key={r}>{r}</option>)}</select>
-        <label htmlFor="hs-delivery">Delivery information</label><select id="hs-delivery" value={delivery} onChange={e => setDelivery(e.target.value)}><option value="">Any delivery</option><option value="in-person">Includes in-person activity</option><option value="virtual">Includes online activity</option><option value="hybrid">Mixed delivery — check format</option></select>
-        <p>Mixed delivery may include required attendance or different format options. Confirm the exact arrangement with the provider.</p>
-        <button type="button" className="soft-button" onClick={() => { setAge(""); setGrade(""); setRegion(""); setDelivery(""); }}>Clear these filters</button>
-        <p>Check the full requirements before applying. Missing eligibility information means it still needs confirmation.</p>
+      <aside id="hs-filters" className={filtersOpen ? "hs-filters hs-filters-open" : "hs-filters"} aria-label="Student opportunity filters">
+        <h3>Filters</h3>
+        <div className="hs-age-grade">
+          <label>Age <span className="sr-only">(optional)</span><input id="hs-age" placeholder="Any" type="number" min="0" max="99" step="1" inputMode="numeric" value={filters.age} onChange={e => update({age:e.target.value})} aria-invalid={!validAge} aria-describedby="hs-age-help" /></label>
+          <label>Grade <span className="sr-only">(optional)</span><select id="hs-grade" value={filters.grade} onChange={e => update({grade:e.target.value})}><option value="">Any</option>{[7, 8, 9, 10, 11, 12].map(g => <option key={g} value={g}>Grade {g}</option>)}</select></label>
+        </div>
+        <p id="hs-age-help">{validAge ? "If a listing gives no age or grade, we keep it in view. Check before applying." : "Enter a whole age from 0 to 99."}</p>
+        <label>Region<select id="hs-region" value={filters.region} onChange={e => update({region:e.target.value})}><option value="">All regions</option>{studentRegions.map(r => <option key={r}>{r}</option>)}</select></label>
+        <label>Where<select id="hs-delivery" value={filters.delivery} onChange={e => update({delivery:e.target.value})}><option value="">Any format</option><option value="in-person">In person</option><option value="virtual">Online</option></select></label>
+        {filters.delivery && <p>Some options combine online and in-person work.</p>}
+        {isVolunteer && <label className="hs-check"><input type="checkbox" id="hs-hours-only" checked={filters.hoursOnly} onChange={e => update({hoursOnly:e.target.checked})} />Mentions volunteer hours</label>}
+        <label className="hs-check"><input type="checkbox" id="hs-free-only" checked={filters.freeOnly} onChange={e => update({freeOnly:e.target.checked})} />Confirmed free only</label>
+        <button type="button" className="primary-button hs-show" onClick={goToResults}>Show {count} {count === 1 ? "result" : "results"}</button>
+        <button type="button" className="hs-clear" disabled={!active && !filters.query} onClick={reset}>Clear all filters</button>
       </aside>
-      <div className="hs-results">
-        {catalogueState === "preparing" && <p className="hs-notice" role="status">Reviewed student opportunities are being prepared. No current openings are claimed here yet.</p>}
-        {catalogueState === "error" && <p className="hs-notice" role="alert">Student opportunities could not be loaded. We cannot confirm openings. You can still use the hours notebook and school guidance.</p>}
-        {stale && <p className="hs-notice">Some source reviews need refreshing. They are excluded from confirmed openings.</p>}
-        {catalogueState === "ready" && <p role="status" className={!groupsCount ? "hs-empty" : undefined}>{summary || "No reviewed matches. Try clearing a filter or choose another pathway."}</p>}
-        {pathway === "volunteer" && !roles.length && groupsCount > 0 && <p className="hs-notice">Individual roles are still being reviewed. Start with a programme or provider directory below.</p>}
-        {pathway === "volunteer" && group("Individual volunteer roles", roles)}
-        {group("Programmes accepting applications", programmes)}
-        {!!upcoming.length && group("Upcoming applications", upcoming)}
-        {group("Places to look", directories)}
-        {!!programmesToCheck.length && group("Programmes to ask about", programmesToCheck)}
-        {!!resources.length && group("Guidance and resources", resources)}
-        {!!otherRoles.length && <details><summary>Roles needing confirmation</summary>{group("Not confirmed as open and no-mandatory-fee", otherRoles)}</details>}
+      <div className="hs-results" tabIndex={-1} ref={results}>
+        {catalogueState === "preparing" && <p role="status">Loading student opportunities…</p>}
+        {catalogueState === "error" && <p className="hs-notice" role="alert">We couldn’t load the listings. You can still use your hours notebook and school guidance.</p>}
+        {catalogueState === "ready" && <div className={count && !active && !filters.query ? "hs-summary sr-only" : "hs-summary"}>
+          <p role="status" aria-atomic="true">{!validAge ? "Check your age filter." : count ? count + (count === 1 ? " result" : " results") + (upcoming.length ? " · " + upcoming.length + (upcoming.length === 1 ? " upcoming programme" : " upcoming programmes") : "") : active || filters.query ? "No matches. Try a different search or remove a filter." : "No current listings in this section."}</p>
+          {!!(active || filters.query) && <button type="button" className="hs-clear" onClick={reset}>Reset</button>}
+        </div>}
+        {group("Volunteer roles", roles)}
+        {group(isVolunteer ? "Volunteer programs" : "Free programs & events", noFee)}
+        {group("Upcoming applications", upcoming)}
+        {group(isVolunteer ? "Programs to check" : "Check dates or costs", programs.filter(item => !noFee.includes(item)))}
+        {group("Guides & directories", references)}
+        {!!previous.length && <details className="hs-previous" open={!count}><summary>Past organizer contacts ({previous.length})</summary>
+          <p>These sources need a fresh review. Ask the organizer about dates, costs and eligibility.</p>
+          <ul>{previous.map(([url, label]) => <li key={url}><a href={url}>{label} <ArrowUpRight aria-hidden="true" size={15} /></a></li>)}</ul>
+        </details>}
       </div>
     </div>
   </div>;

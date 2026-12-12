@@ -8,16 +8,13 @@ This repository contains the public website, search tools and source collectors.
 
 ## The web experience
 
-Home starts with the original animated science logo, illustrated topics and quick city and age filters. Browse opens on a citywide map with a List switch, saved filters and optional new-event summaries. The screenshots below show the November 29 static release preview.
+Home starts with the original animated science logo, illustrated topics and quick city and age filters. Browse opens on a citywide map with a List switch, saved filters and optional new-event summaries. [Volunteer hours](https://gta-free-stem.pages.dev/volunteer-hours/) opens the student guide directly.
 
-<table>
-<tr><th width="50%">Home — light</th><th width="50%">Browse — dark</th></tr>
-<tr><td align="center"><a href="docs/showcase/2026-11-29-web/desktop-home.png"><img src="docs/showcase/2026-11-29-web/desktop-home.png" alt="Desktop Home with the animated science logo, topics, and city and age filters" width="440"></a></td><td align="center"><a href="docs/showcase/2026-11-29-web/desktop-browse-dark.png"><img src="docs/showcase/2026-11-29-web/desktop-browse-dark.png" alt="Dark Browse with named filters, event updates, and the citywide map" width="440"></a></td></tr>
-</table>
+| Home | Student opportunities | Hours notebook |
+| --- | --- | --- |
+| ![Original animated logo, topics and quick filters](docs/showcase/2026-12-12-web/home.png) | ![Volunteer roles and student filters](docs/showcase/2026-12-12-web/students.png) | ![Personal volunteering notebook](docs/showcase/2026-12-12-web/notebook.png) |
 
-[Mobile preview and capture details](docs/showcase/2026-11-29-web/README.md). Earlier public captures remain dated history: [October 29 city-map release](docs/showcase/2026-10-29-city-map-live/README.md) and [October 27 site](docs/showcase/README.md). Result counts change with accepted source refreshes.
-
-The October 30 [High School pathway polish](docs/showcase/2026-10-30-high-school/card-polish/README.md) gives the four pathways distinct responsive cards and removes the redundant English banner. It also corrects age filtering for provider directories. The High School guide distinguishes volunteer roles, provider intakes and directories. Browse accessibility filters use recent provider evidence.
+These phone screenshots show the December 12, 2026 website in Chrome at 390 pixels wide. [Desktop view](docs/showcase/2026-12-12-web/desktop.png) · [Earlier screenshots](docs/showcase/2026-11-29-web/README.md)
 
 ## What you can do
 
@@ -94,9 +91,9 @@ Generated translations are browsing summaries, not fully reviewed translations o
 
 ## High School guide and volunteer hours
 
-[See the current interface and checked scope](docs/showcase/2026-10-30-high-school/README.md).
+[Explore the High School page](https://gta-free-stem.pages.dev/high-school/) or [read how listings are checked](docs/HIGH_SCHOOL_UI.md).
 
-The English student guide distinguishes actual roles, programme intakes, directories and guidance. Nine initial reviewed records include zero confirmed individual roles, one evidenced free programme intake and two directories. Costs, eligibility and availability stay explicit; unknown details are not treated as free or open. This is an initial collection, with broader role coverage still needed.
+Search for roles such as helping at a food market, teaching chess or helping seniors use technology. Filter by age, grade, region, format, cost or whether the organizer mentions volunteer hours. The December 12 review covers 20 roles and 20 other student listings, including programs and guidance. Availability changes. Check with the organizer before travelling.
 
 The hours notebook stores actual minutes in this browser's IndexedDB, supports explicit edits and deletion, protects against conflicting tab edits, and exports personal CSV records. It has no account or cross-device sync and does not award or certify community hours. Confirm activities with your school before starting. Save or export errors stay visible, with drafts retained. The new web guide does not imply the same feature has shipped in the native apps.
 

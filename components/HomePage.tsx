@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Languages, Menu, Moon, Sun, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { GtaArtwork } from "./GtaArtwork";
-import { ScienceBrandScene } from "./ScienceBrandScene";
 import { LegalFooter } from "./LegalFooter";
 import { DiscoveryLanding } from "./DiscoveryLanding";
 import { languageMeta, t } from "@/lib/i18n";
@@ -125,7 +124,6 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
       <header className="site-header gta-site-header">
         <div className="header-inner">
           <div className="gta-masthead">
-            <ScienceBrandScene language={language} />
             <a data-science-press className="brand" href="/" aria-label={`GTA Free STEM · ${homeLabels[language]}`}>
               <img className="site-wordmark gta-wordmark-light" src="/artwork/v4/wordmark.svg" width={617} height={72} alt="" />
               <img className="site-wordmark gta-wordmark-dark" src="/artwork/v4/wordmark-dark.svg" width={617} height={72} alt="" />
@@ -157,7 +155,7 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
         <noscript><section className="noscript-note" lang="en"><h2>Explore the library calendars</h2><p>The interactive search and map need JavaScript. You can also browse free programs directly through <a href="https://www.torontopubliclibrary.ca/programs-and-classes/">Toronto Public Library</a> and <a href="https://markham.bibliocommons.com/v2/events">Markham Public Library</a>, or <a href="/support/">get help</a>.</p></section></noscript>
         {landing && <DiscoveryLanding language={language} />}
         {initialSurface === "high-school" && highSchoolMode === "hub" && !ready ? <section className="discovery-section"><h1>High school</h1><p role="status">Loading your student view…</p></section> : initialSurface === "high-school" && highSchoolMode === "hub" && !legacyTeenFilters ? <HighSchoolHub initialPathway={highSchoolPathway} context={highSchoolContext} language={language} /> : landing ? null : browseSurface ? <section className={`discovery-section${landing ? " discovery-landing" : ""}`} id="discover" aria-label="Explore opportunities">
-          {!landing && <div className="section-heading"><div><p className="eyebrow" lang="en">{initialSurface === "high-school" ? "YOUR NEXT CHAPTER" : "EXPLORE YOUR CURIOSITY"}</p><DiscoveryHeading lang={teenActivityView ? "en" : undefined}>{savedOnly ? c.saved : teenActivityView ? "Teen activities" : t(language, "navOpportunities")}</DiscoveryHeading></div><p lang="en">{savedOnly ? "Your shortlist, kept in this browser." : teenActivityView ? "Browse free activities by age. Attendance is not automatically volunteering or school credit." : "Find something that makes you want to learn more."}</p></div>}
+          {!landing && <div className="section-heading"><div><DiscoveryHeading lang={teenActivityView ? "en" : undefined}>{savedOnly ? c.saved : teenActivityView ? "Teen activities" : t(language, "navOpportunities")}</DiscoveryHeading></div>{(savedOnly || teenActivityView) && <p lang="en">{savedOnly ? "Your shortlist, kept in this browser." : "Attending a teen activity does not automatically count for school hours."}</p>}</div>}
           <SaveSpark><OpportunityExplorer language={language} landing={landing} highSchool={initialSurface === "high-school"} initialFilters={initialFilterOverrides} savedOnly={savedOnly} onSavedCountChange={setSavedCount} /></SaveSpark>
         </section> : <section className="information-section" lang="en"><p className="eyebrow">GTA FREE STEM</p><h1>{initialSurface === "support" ? "A little help getting started." : "Bring more learning into the community."}</h1><p>{initialSurface === "support" ? "Browse without an account. Use the search and filters to find a program, then check the full details and registration on the provider’s website." : "Know a free program we should include? Share a public provider link through the project’s support tracker. Suggestions are reviewed before they appear."}</p><div className="hero-actions"><a data-science-press className="primary-button" href="/opportunities/#discover">Browse opportunities <ArrowRight size={18} /></a><a data-science-press className="soft-button" href="/support/">Get support</a></div><p className="quiet-note">Support tickets are public. Please keep personal information and children’s details out of them.</p><a href={legalConfig.supportIssueUrl}>Suggest a program or report a problem <ArrowRight size={16} /></a></section>}
         {initialSurface === "home" && <section className="how-section gta-home-how" lang="en" id="how-it-works" aria-labelledby="how-heading">

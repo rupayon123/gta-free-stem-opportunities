@@ -1,14 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Download, Plus, RefreshCw } from "lucide-react";
 import { deleteHoursEntry, exportHoursCsv, formatRecordedMinutes, loadHoursNotebook, recordedMinutes, saveHoursEntry, type HoursArchive, type HoursEntry, type NotebookError } from "@/lib/highSchool/notebook";
 import { browserNotebookStorage } from "@/lib/highSchool/browserNotebookStorage";
 import { HoursEntryForm, todayLocal } from "./HoursEntryForm";
+import "./HoursProgress.css";
+
+const ONTARIO_REFERENCE_MINUTES = 40 * 60;
 
 const errors: Record<NotebookError, string> = {
-  "read-failed": "The notebook could not load in this browser. Saved data has not been replaced; any open draft is still here.",
+  "read-failed": "The notebook could not load in this browser. Saved data and any open draft are unchanged.",
   "invalid-archive": "The notebook data could not be read safely. It has been kept unchanged. Do not clear site data if you need to recover it.",
-  "invalid-entry": "This entry could not be saved. Check the date and actual minutes; recorded time cannot exceed 24 hours on one day.",
+  "invalid-entry": "This entry could not be saved. Check the date and minutes. You can record up to 24 hours in one day.",
   "write-failed": "The changes could not be saved. Your draft is still here. Check browser storage and try again.",
   "conflict": "The notebook changed in another tab. Keep or copy your draft, cancel editing, then reload and reopen the latest entry. Reloading alone does not update this draft’s revision.",
   "not-found": "This entry is no longer in the notebook. Reload saved entries to review what is available."
@@ -34,7 +38,7 @@ export function HoursNotebook({ onDirtyChange, onBusyChange }: { onDirtyChange: 
   const senderId = useRef(`${Date.now()}-${Math.random()}`);
   useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
   const refresh = useCallback(async () => {
-    setLoading(true);
+    setLoading(true); setNotice("");
     const result = await loadHoursNotebook(browserNotebookStorage, todayLocal());
     if (result.ok) { setArchive(result.value); setError(""); setChangedElsewhere(false); }
     else setError(errors[result.error]);
@@ -86,21 +90,70 @@ export function HoursNotebook({ onDirtyChange, onBusyChange }: { onDirtyChange: 
     } catch { setError("The CSV could not be prepared. Your notebook has not changed."); }
     finally { busyRef.current = false; setBusy(false); }
   }
-  let total: string | null = null;
-  try { if (archive) total = durationText(recordedMinutes(archive, todayLocal())); } catch { /* Retain existing data if the device date makes totals invalid. */ }
+  function startEntry() {
+    try {
+      setEditor({ id: crypto.randomUUID(), createdAt: new Date().toISOString() });
+      setNotice("");
+      setDeleteTarget(null);
+    } catch {
+      setError("This browser cannot start a notebook entry. Your saved data has not changed.");
+    }
+  }
+
+  // Never count a draft, or present a stale tab's total as the current saved time.
+  const stale = changedElsewhere || error === errors["read-failed"] || error === errors["invalid-archive"];
+  let minutes: number | null = null;
+  if (archive && !loading && !stale) {
+    try { minutes = recordedMinutes(archive, todayLocal()); }
+    catch { /* A changed device date can invalidate a saved date. Keep the archive intact. */ }
+  }
   return <section className="hs-notebook" aria-labelledby="hours-notebook-title" lang="en">
-    <h2 id="hours-notebook-title" ref={heading} tabIndex={-1}>Your hours notebook</h2>
-    <p>A personal record of volunteering you have completed. Saved only in this browser, with no account or cross-device sync. Clearing site data can remove it; keep your own exports.</p>
-    <p className="hs-notice">Recorded time is not school-approved time. Follow your school’s approval and submission process. This notebook does not award credit or collect signatures.</p>
-    {loading && <p role="status">Loading saved entries…</p>}
+    <div className="hs-time-summary">
+      <div className="hs-time-meter">
+        <h3 id="hours-notebook-title" ref={heading} tabIndex={-1}>Recorded time</h3>
+        {loading && <p role="status">Loading saved entries…</p>}
+        {minutes !== null ? <>
+          <p className="hs-recorded-total">
+            <strong>{durationText(minutes)}</strong>
+            <span>{minutes > ONTARIO_REFERENCE_MINUTES ? "Over the 40-hour mark" : "of 40 hours"}</span>
+          </p>
+          <progress
+            aria-label="Time recorded in this browser"
+            aria-describedby="hours-school-note"
+            aria-valuetext={durationText(minutes) + " recorded. Ontario reference is 40 hours."}
+            max={ONTARIO_REFERENCE_MINUTES}
+            value={Math.min(minutes, ONTARIO_REFERENCE_MINUTES)}
+          />
+        </> : archive && !loading && <p>{stale
+          ? "Reload saved entries to see the current total."
+          : "Could not confirm total. Check your device date and reload saved entries."}</p>}
+      </div>
+      {archive && !editor && <button ref={addButton} className="primary-button" type="button"
+        disabled={busy || loading} onClick={startEntry}>
+        <Plus size={20} aria-hidden="true" /> Record completed volunteering
+      </button>}
+    </div>
+    <p className="hs-time-guidance" id="hours-school-note">
+      Your school decides which hours count. Check <a href="https://www.ontario.ca/page/get-your-high-school-volunteer-hours"
+        target="_blank" rel="noopener noreferrer">Ontario’s 40-hour requirement<span className="sr-only"> (opens in a new tab)</span></a> before you start.
+    </p>
     {error && <p className="hs-notice" role="alert">{error}</p>}
     {notice && <p role="status">{notice}</p>}
     {changedElsewhere && <p className="hs-notice" role="status">Another tab changed this notebook. Reload saved entries before editing or deleting.</p>}
-    <div className="hs-actions"><button type="button" className="soft-button" disabled={loading || busy} onClick={refresh}>Reload saved entries</button><button type="button" className="soft-button" disabled={!archive || !archive.entries.length || busy || loading || changedElsewhere || !!error} onClick={exportCsv}>Export saved CSV</button></div>
-    {archive && <><p className="hs-recorded-total"><strong>Recorded time:</strong> {total ?? "Could not confirm total. Check your device date and reload saved entries."}</p>
-      {!editor && <button ref={addButton} className="primary-button" type="button" disabled={busy || loading} onClick={() => { try { setEditor({ id: crypto.randomUUID(), createdAt: new Date().toISOString() }); setNotice(""); setDeleteTarget(null); } catch { setError("This browser cannot start a notebook entry. Your saved data has not changed."); } }}>Record completed volunteering</button>}
-      {editor && <HoursEntryForm key={`${editor.id}-${editor.entry?.revision ?? "new"}`} entry={editor.entry} draftId={editor.id} createdAt={editor.createdAt} busy={busy} onSave={save} onCancel={closeEditor} onDirtyChange={onDirtyChange} needsReview={needsReview} />}
-      {!archive.entries.length && <p className="hs-empty">No recorded activities yet. Add actual completed time when you are ready.</p>}
+    {editor && <HoursEntryForm key={`${editor.id}-${editor.entry?.revision ?? "new"}`} entry={editor.entry} draftId={editor.id} createdAt={editor.createdAt} busy={busy} onSave={save} onCancel={closeEditor} onDirtyChange={onDirtyChange} needsReview={needsReview} />}
+    <div className="hs-time-tools">
+      <p>Saved only in this browser. Export a copy before clearing site data or switching devices.</p>
+      <div className="hs-actions">
+        <button type="button" className="soft-button" disabled={!archive || !archive.entries.length || busy || loading || changedElsewhere || !!error} onClick={exportCsv}>
+          <Download size={18} aria-hidden="true" /> Export saved CSV
+        </button>
+        <button type="button" className="soft-button" disabled={loading || busy} onClick={refresh}>
+          <RefreshCw size={18} aria-hidden="true" /> Reload saved entries
+        </button>
+      </div>
+    </div>
+    {archive && <>
+      {!archive.entries.length && !editor && !stale && !loading && <p className="hs-empty">No recorded activities yet. Add your first entry after you volunteer.</p>}
       <ul className="hs-hours-list">{archive.entries.map(entry => { const time = durationText(entry.actualMinutes); return <li key={entry.id}><div><h3>{entry.role}</h3><p>{entry.provider}</p><p><time dateTime={entry.activityLocalDate}>{entry.activityLocalDate}</time> · {time} · Self-recorded</p>{entry.notes && <p className="hs-entry-notes">{entry.notes}</p>}</div><div className="hs-actions"><button className="soft-button" type="button" disabled={busy || loading || !!editor} onClick={() => { setEditor({ entry, id: entry.id, createdAt: entry.createdAt }); setNotice(""); setDeleteTarget(null); }}>Edit<span className="sr-only"> {entry.role}</span></button><button className="soft-button" type="button" disabled={busy || loading || !!editor} onClick={() => setDeleteTarget(entry)}>Delete<span className="sr-only"> {entry.role}</span></button></div>{deleteTarget?.id === entry.id && <div className="hs-notice" role="group" aria-label={`Delete ${entry.role}`}><p>Delete only this recorded activity? It cannot be restored from the notebook.</p><div className="hs-actions"><button className="soft-button" type="button" disabled={busy} onClick={() => deleteTarget && remove(deleteTarget)}>{busy ? "Deleting…" : "Delete this entry"}</button><button className="soft-button" type="button" disabled={busy} onClick={() => setDeleteTarget(null)}>Keep entry</button></div></div>}</li>; })}</ul>
     </>}
   </section>;

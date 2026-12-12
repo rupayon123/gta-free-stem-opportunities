@@ -12,12 +12,12 @@ const { chromium } = require(process.env.GTA_PLAYWRIGHT_MODULE || "playwright-co
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     // The reviewed catalogue is current at this clock. This is not live intake evidence.
-    await context.clock.install({ time: new Date("2026-10-30T12:00:00Z") });
+    await context.clock.install({ time: new Date("2026-12-12T12:00:00Z") });
     const page = await context.newPage();
     await page.goto(new URL("/high-school/", base).href);
     const directory = page.getByRole("button", { name: "Explore Markham Public Library volunteering", exact: true });
     await directory.waitFor({ state: "visible" });
-    await page.getByRole("button", { name: "Filter these opportunities", exact: true }).click();
+    await page.getByRole("button", { name: "Filters", exact: true }).click();
     await page.getByLabel("Age (optional)", { exact: true }).fill("12");
     await directory.waitFor({ state: "detached" });
     assert.equal(await directory.count(), 0, "Age 12 must not show the provider's 14+ directory");
@@ -26,7 +26,7 @@ const { chromium } = require(process.env.GTA_PLAYWRIGHT_MODULE || "playwright-co
     await page.getByLabel("Age (optional)", { exact: true }).fill("");
     await directory.waitFor({ state: "visible" });
     assert.equal(await directory.count(), 1, "Unspecified age must keep a reviewed directory discoverable");
-    console.log(JSON.stringify({ passed: true, cases: ["age12-excluded", "age14-included", "unknown-age-included"], clock: "2026-10-30T12:00:00Z" }));
+    console.log(JSON.stringify({ passed: true, cases: ["age12-excluded", "age14-included", "unknown-age-included"], clock: "2026-12-12T12:00:00Z" }));
   } finally {
     await browser.close();
   }

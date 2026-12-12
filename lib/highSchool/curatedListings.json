@@ -1,22 +1,883 @@
 [
   {
     "schemaVersion": 1,
-    "id": "yres-volunteer-success-program",
-    "listingKind": "program",
+    "id": "toronto-cares-market",
+    "listingKind": "role",
     "pathway": "volunteer",
-    "title": "Volunteer Success Program — a 120-hour commitment",
-    "provider": "York Region Educational Services",
-    "sourceUrl": "https://www.yorkeducation.org/volunteer",
-    "checkedAt": "2026-10-30T04:15:49Z",
+    "title": "Help at a Friday food market",
+    "provider": "Toronto Cares Initiative",
+    "sourceUrl": "https://toronto-cares.ca/volunteer-opportunities",
+    "checkedAt": "2026-12-12T06:44:59Z",
     "reviewStatus": "approved",
     "audience": {
       "context": "teen",
-      "original": "Ages 12–30. Since October 1, 2026, volunteers must commit to completing at least 120 hours.",
+      "original": "Ages 13+ to come alone. Under 18? You need a parent’s consent.",
+      "ageMin": 13,
+      "restrictions": [
+        "A parent must agree to the full waiver for volunteers under 18, including confidentiality and photo consent. Review it together before signing up."
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "No participation fee. You cover your own transportation to Fairbank Memorial Community Centre.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Complete the volunteer intake form. The organizer emails a sign-up sheet when shifts are available. Confirm your place before travelling.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Bring a printed school form for a signature after each shift."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Help shoppers from 4 to 8 pm at Fairbank Memorial Community Centre. Sorting shifts run 9:30 am–12:30 pm and 12:30–4:30 pm."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mississauga-warehouse-food-sorter",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Sort food donations in the warehouse",
+    "provider": "Food Banks Mississauga",
+    "sourceUrl": "https://www.foodbanksmississauga.ca/volunteer/warehouse/",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 14 and up can sort on their own. Ages 9–13 need an adult.",
+      "restrictions": [
+        "Choose fresh or frozen food, or sort shelf-stable items. Cardboard handling is restricted to ages 18 and up.",
+        "Wear closed shoes such as running shoes. Expect exposure to food allergens and lifting of 20–40 lb. Ask for help if needed."
+      ],
+      "ageMin": 9
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The food bank confirms individuals can volunteer without a donation. Bring suitable shoes and arrange travel.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Applications are open for shifts starting in January. Create a My Impact account, wait for approval by email and choose a shift. Shifts depend on donations.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Peel"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "2 to 2½ hours a shift, up to twice a week. Go to 4544 Eastgate Parkway, Mississauga. Ask the organizer about your school form."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "daily-bread-tap-food-drive",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Organize a neighbourhood food drive",
+    "provider": "Daily Bread Food Bank",
+    "sourceUrl": "https://www.dailybread.ca/get-involved/hosting-and-fundraising/faq/",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "The Take Action Project is for high school students.",
+      "restrictions": [
+        "Register before you collect food and select the high school volunteer option. Check your email for delivery and hours instructions.",
+        "Ask your school whether it accepts a donation-based calculation before you start."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Collect donated food from others. The organizer does not specify a participation fee. Confirm any collection or transport expenses.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The organizer links directly to food drive registration in its high school FAQ. No deadline is listed.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Daily Bread offers one volunteer hour per 25 non-perishable items collected for donation. School acceptance is separate."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Plan your own collection in Toronto. Keep count of donated non-perishable items and follow the instructions sent after registration."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ofah-virtual-conservation-session-a-2027",
+    "listingKind": "program",
+    "pathway": "volunteer",
+    "title": "Track invasive species and biodiversity online",
+    "provider": "OFAH Foundation",
+    "sourceUrl": "https://www.ofahfoundation.org/learn/hs-virtual-volunteer/",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Ontario high school students aged 14 or older who will return to high school next year. Grade 12 students are excluded from Session A.",
+      "restrictions": [
+        "Grade 12 students can only join Session B. This listing covers Session A.",
+        "Complete a permission form, attend a live online introduction, then submit projects through the online classroom. Internet access is needed."
+      ],
+      "ageMin": 14,
+      "residency": "For students attending high school in Ontario.",
+      "grades": [
+        9,
+        10,
+        11
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The foundation says membership is optional. It does not explicitly confirm that participation and project supplies are free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Session A registration opened December 9, 2026. The organizer lists registration as open and provides the form on this page.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-08-31"
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The foundation documents completed volunteer hours after the program deadline. No fixed total is promised."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "February 10 to August 31, 2027. Complete online modules at your own pace and take part in community projects."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "durham-outlook-meal-service",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Serve community meals in Oshawa",
+    "provider": "Durham Outlook for the Needy",
+    "sourceUrl": "https://durhamoutlook.com/volunteer/volunteer-application",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "High school students can apply year-round. Those under 16 need a parent with them and must upload signed consent.",
+      "restrictions": [
+        "Choose meal service on the application. Under 16, arrange parent supervision and transport. At 16–17, confirm whether the consent form is needed.",
+        "Wear closed-toe shoes and a shirt that covers your shoulders."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "No participation price is specified. Confirm costs before accepting a shift and arrange travel and suitable clothing.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The organization welcomes student applications throughout the year. Staff assign shifts. An application does not reserve a place.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Durham"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Choose a weekly or on-call shift at 227 Simcoe Street South, Oshawa. Service shifts run weekdays 3:30–6:30 pm or Sundays 11:30 am–2:30 pm. Ask about school paperwork."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "seva-mississauga-food-bank-helper",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Stock shelves and pack food for delivery",
+    "provider": "Seva Food Bank",
+    "sourceUrl": "https://sevafoodbank.com/individual-volunteer/",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Individual volunteers must be at least 14. Students can ask for a record of approved hours.",
+      "restrictions": [
+        "Create a volunteer account, complete the training modules and wait for approval before picking a shift.",
+        "Choose Malton at 2832 Slough Street or 3413 Wolfedale Road in Mississauga."
+      ],
+      "ageMin": 14
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer describes its training and approval steps without confirming a fee policy. Check any costs and plan your travel.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Applications are invited. The food bank warns of a wait for approval because of high demand.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Students can print their approved hours from their volunteer account."
+    },
+    "regions": [
+      "Peel"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "No minimum commitment. Posted hours are Wednesday and Thursday 3–8 pm and Friday 9 am–3 pm. Choose available shifts after approval."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "mississauga-school-group-sort",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Sort donated food with your school group",
+    "provider": "Food Banks Mississauga",
+    "sourceUrl": "https://www.foodbanksmississauga.ca/volunteer/community-group-volunteering/",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "School or community groups of up to 20. Ages 9–13 need an adult. Ages 14 and up can participate independently.",
+      "restrictions": [
+        "A teacher or group organizer must arrange the visit and create a Hunger Warrior fundraising page. Individual friends should use the warehouse application.",
+        "Wear closed-toe shoes. Tasks involve lifting 20–40 lb. Ask for help if needed. Expect exposure to food allergens."
+      ],
+      "ageMin": 9
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The food bank confirms no donation is required for community groups. Creating a fundraising page is required. Corporate bookings have separate costs.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The organizer is taking group bookings for January 2027. Plan two to three months ahead and wait for written shift confirmation. Food supply can affect shifts.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Peel"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "One two-hour weekday shift, morning or afternoon, at 4544 Eastgate Parkway in Mississauga. Confirm school paperwork with the group organizer."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-recreation-helper",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help with swimming or camp programs",
+    "provider": "City of Toronto",
+    "sourceUrl": "https://www.toronto.ca/community-people/get-involved/volunteer-with-the-city/community-recreation-volunteer/",
+    "checkedAt": "2026-12-12T06:36:34Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Applicants must be at least 14 years old.",
+      "restrictions": [
+        "Ask a local recreation centre about vacancies before submitting an intake form. Orientation is required.",
+        "Bring government identification. Under 18, a student card can satisfy the photo requirement. Some placements need a vulnerable sector check."
+      ],
+      "ageMin": 14
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "If a check is needed, the City covers screening for Toronto residents. Others may have to pay local police fees without reimbursement. Confirm costs with the centre.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "The City lists program support roles. Each centre decides what is available, and some offer no placements.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The City identifies these opportunities as eligible for school hours. You must keep records and submit your school forms."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Ask the centre about the weekly commitment. Screening can take several months."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "trca-kortright-community-events",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help run festivals and workshops at Kortright",
+    "provider": "Toronto and Region Conservation Authority",
+    "sourceUrl": "https://app.betterimpact.com/PublicEnterprise/EnterpriseGvi?enterpriseGuid=e69f508e-0325-412d-868b-08b10c910121&gviGuid=5f4227f4-b494-48c8-a160-d321ed09afcd&searchUrl=https%253a%252f%252fapp.betterimpact.com%252fPublicEnterprise%252fEnterpriseSearch%253fEnterpriseGuid%253de69f508e-0325-412d-868b-08b10c910121%2526SearchId%253d37916%2526SearchType%253dOrganization",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Volunteers aged 14 and up can apply for this outdoor role.",
+      "ageMin": 14,
+      "restrictions": [
+        "Enjoy being outside, talking with visitors and learning about local wildlife and plants.",
+        "TRCA offers accommodations during selection on request."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "TRCA may require a vulnerable sector check at your expense. Ask if it applies before accepting.",
+      "requiredCosts": [
+        {
+          "description": "Vulnerable sector screening if requested by TRCA. Ask about the cost first.",
+          "mandatory": false
+        }
+      ]
+    },
+    "availability": {
+      "status": "open",
+      "original": "The role page invites applications. TRCA contacts selected applicants for interviews. Shifts vary.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "TRCA lists variable hours. Ask which shifts count at your school."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Help set up, greet visitors and run hands-on activities at the Kortright Centre. TRCA provides activity training. Ask about the next shift and how to record your time."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "trca-york-nature-collaborative",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Guide family nature activities at Kortright",
+    "provider": "Toronto and Region Conservation Authority",
+    "sourceUrl": "https://app.betterimpact.com/PublicEnterprise/EnterpriseGvi?enterpriseGuid=e69f508e-0325-412d-868b-08b10c910121&gviGuid=ad756f81-8c98-40d9-9768-414754d1297c&searchUrl=https%253a%252f%252fapp.betterimpact.com%252fPublicEnterprise%252fEnterpriseSearch%253fEnterpriseGuid%253de69f508e-0325-412d-868b-08b10c910121%2526SearchId%253d37916%2526SearchType%253dOrganization",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Volunteers aged 14 and up can apply for this outdoor role.",
+      "ageMin": 14,
+      "restrictions": [
+        "Be comfortable outdoors and interested in helping children explore nature. Experience with children is helpful.",
+        "TRCA offers accommodations during selection on request."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "TRCA may require a vulnerable sector check at your expense. Ask if it applies before accepting.",
+      "requiredCosts": [
+        {
+          "description": "Vulnerable sector screening if requested by TRCA. Ask about the cost first.",
+          "mandatory": false
+        }
+      ]
+    },
+    "availability": {
+      "status": "open",
+      "original": "The role page invites applications. TRCA contacts selected applicants for interviews. Shifts vary.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "TRCA lists variable hours. Ask which shifts count at your school."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Support York Region Nature Collaborative walks and events for families and educators. Set up equipment, check people in and help with activities. Confirm shift times and how to record them."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "newmarket-chess-mentor",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Teach chess to kids",
+    "provider": "Newmarket Library",
+    "sourceUrl": "https://www.newmarketpl.ca/community/volunteering",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "grades": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "original": "Students in Grades 7–12 can help run the children’s chess program.",
+      "restrictions": [
+        "Know how to play chess and be comfortable guiding children.",
+        "Complete the library orientation before starting."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The library does not specify volunteer fees. Confirm any costs and transportation before joining.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Teen applications are open for 2026–27. Applications stay on file for up to six months. A place depends on an opening.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library offers community involvement hours. Confirm the hours it will document for this role."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "At least two hours per shift, twice a month. Set up the room, demonstrate strategies and help tidy up."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "newmarket-reading-mentor",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Read one-on-one with a child",
+    "provider": "Newmarket Library",
+    "sourceUrl": "https://www.newmarketpl.ca/community/volunteering",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "The library welcomes teens and adults as reading mentors.",
+      "restrictions": [
+        "Be comfortable listening to children and explaining activities.",
+        "Complete the library orientation before starting."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The library does not specify volunteer fees. Confirm any costs and transportation before joining.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Teen applications are open for 2026–27. Applications stay on file for up to six months. A place depends on an opening.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library offers community involvement hours. Confirm the hours it will document for this role."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "At least two hours a week for ten weeks. Use games and reading activities to build a child’s confidence."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "newmarket-pride-peer-leader",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Co-host the YA Pride Club",
+    "provider": "Newmarket Library",
+    "sourceUrl": "https://www.newmarketpl.ca/community/volunteering",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Listed under teen opportunities. The club members are 13–20. Ask about volunteer age requirements.",
+      "restrictions": [
+        "For LGBTQ2S+ teens or informed allies. Respect privacy and be ready to lead group activities.",
+        "Complete the library orientation before starting."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The library does not specify volunteer fees. Confirm any costs and transportation before joining.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Teen applications are open for 2026–27. Applications stay on file for up to six months. A place depends on an opening.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library offers community involvement hours. Confirm the hours it will document for this role."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Meet every second Tuesday from 6 to 7 pm. Help lead games, crafts and discussions at the library."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "aurora-reading-math-buddy",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help a child practise reading or math",
+    "provider": "Aurora Public Library",
+    "sourceUrl": "https://aurorapl.ca/volunteers/",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "original": "Students in Grades 9–12 can mentor children at the library.",
+      "restrictions": [
+        "Choose Reading Buddies or Math Buddies and apply once. A librarian arranges orientation and matching.",
+        "Coordinate meetings with the child’s parent. The library supplies worksheets and asks volunteers to put devices away during sessions."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The library offers the program free to children. Ask if volunteers have any costs.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The library is recruiting teen buddies. Staff decide on placement.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library documents completed hours with one signature. Its FAQ describes ten scheduled hours per match. Ask before counting extra meetings."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Meet at the library once a week for ten weeks. Each visit lasts an hour."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "yrffl-student-creator",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Make art or a video about student nutrition",
+    "provider": "York Region Food for Learning",
+    "sourceUrl": "https://www.foodforlearning.com/volunteer",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "The organizer invites high school students to create work about school nutrition.",
+      "restrictions": [
+        "Ask for submission instructions and how your work will be shared before you start."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not list a fee or say whether it supplies materials. Confirm before buying anything.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The organizer invites student artwork, videos and social posts through its contact page.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The organizer says time spent creating the piece can earn volunteer hours. Ask how it will confirm your time."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Create and send an original piece about what school nutrition means to you. Agree on a task and timeline first."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "hhpl-childrens-program-support",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help children with crafts on school breaks",
+    "provider": "Halton Hills Public Library",
+    "sourceUrl": "https://www.hhpl.ca/using-the-library/getinvolved/volunteer",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "ageMin": 14,
+      "original": "The library lists this youth role for volunteers aged 14 and up.",
+      "restrictions": [
+        "Use a valid Halton Hills Public Library card. Choose the Acton or Georgetown branch on the application."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "A Halton Hills library card is required. It is free if you live, study or work in Halton Hills or meet another eligibility rule. Otherwise it costs $32 a year.",
+      "requiredCosts": [
+        {
+          "description": "Annual library membership if you do not qualify for a free card.",
+          "mandatory": false,
+          "amount": 32,
+          "currency": "CAD"
+        }
+      ]
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "The library accepts general applications. Ask which children’s sessions need helpers.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library offers high school community hours. Ask how to document your shift."
+    },
+    "regions": [
+      "Halton"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Help staff set up, guide children through crafts and clear the room. Programs run on school breaks and PA days. Confirm your shift."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "euec-academic-tutor",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Tutor a newcomer student online",
+    "provider": "EmpoweredUth, EduConnect",
+    "sourceUrl": "https://www.empoweredutheduconnect.org/volunteer",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "original": "High school students in Grades 9–12 with good academic standing.",
+      "restrictions": [
+        "You need a reliable internet connection and access to Zoom or Google Meet."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Lessons are free for children. The volunteer page does not confirm tutor expenses. You need internet access.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The organizer invites applications for 2026–27. Read the volunteer information package before applying. Confirm your assignment with the organizer.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The organizer verifies service hours based on participation. Ask how to submit your school form."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "At least one hour each week. Help a child in Grades 1–8 with English, math, science or Mandarin, individually or in a small group."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "euec-event-helper",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help run workshops and community events for newcomer families",
+    "provider": "EmpoweredUth, EduConnect",
+    "sourceUrl": "https://www.empoweredutheduconnect.org/volunteer",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "original": "High school students in Grades 9–12 can help in person or online.",
+      "residency": "For in-person events, live in or near the GTA.",
+      "restrictions": [
+        "Online volunteers need reliable internet. Ask which events are in Oakville or elsewhere in the GTA."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Ask about travel and event costs. Some optional fundraisers charge attendees. The organizer does not specify a volunteer fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The organizer invites applications for 2026–27. Read the volunteer information package before applying. Confirm your assignment with the organizer.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The organizer verifies service hours based on participation. Ask how to submit your school form."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Choose scheduled events that fit your availability. Welcome families, lead activities, help with setup or moderate online workshop chats."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tpl-seniors-e-connect",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help seniors use phones and tablets",
+    "provider": "Toronto Public Library",
+    "sourceUrl": "https://tpl.ca/support-us/volunteering/seniors-e-connect/",
+    "checkedAt": "2026-12-12T06:39:55Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 13–17. Speak English fluently and be comfortable with devices.",
+      "restrictions": [
+        "Help older adults with basic technology questions. Training is required after selection."
+      ],
+      "ageMin": 13,
+      "ageMax": 17
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Volunteer costs are not specified. Check with the branch before committing.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Call or visit a participating branch to get an application. Selected volunteers receive an interview.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Ask the library for written confirmation of completed hours."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Up to two hours per session. Ask the branch about its schedule."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tpl-leading-to-reading",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Read with a younger student",
+    "provider": "Toronto Public Library",
+    "sourceUrl": "https://tpl.ca/support-us/volunteering/leading-to-reading/",
+    "checkedAt": "2026-12-12T06:39:55Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "High school students who read, write and speak English fluently.",
+      "restrictions": [
+        "Support one child in Grades 1–6 with literacy games. Keep session notes and share progress with staff."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Volunteer costs are not specified. Check with the branch before committing.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Check for a branch taking applications and submit the form in person or by email. Interviews depend on openings.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library can confirm your time on request. Ask your school about eligibility."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "One hour each week for at least six months."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tpl-teen-council",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Join a Teen Council",
+    "provider": "Toronto Public Library",
+    "sourceUrl": "https://tpl.ca/support-us/volunteering/teen-councils/",
+    "checkedAt": "2026-12-12T06:39:55Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Teens interested in shaping their local library.",
+      "restrictions": [
+        "Attend regular meetings and work with staff on projects for other teens."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Volunteer costs are not specified. Check with the branch before committing.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Visit a branch on the council list and ask staff whether they need new members.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library can confirm community service hours and provide references."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Two meetings a month, about two to four hours in total."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "yres-volunteer-success-program",
+    "listingKind": "program",
+    "pathway": "volunteer",
+    "title": "Volunteer Success Program",
+    "provider": "York Region Educational Services",
+    "sourceUrl": "https://www.yorkeducation.org/volunteer",
+    "checkedAt": "2026-12-12T06:39:55Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 12–30. You must live in Canada while volunteering.",
       "ageMin": 12,
       "ageMax": 30,
       "restrictions": [
         "Placement is arranged by the provider; joining is not a guaranteed role.",
-        "A minimum 120-hour commitment is required, exceeding the standard Ontario school requirement.",
+        "You must commit to at least 120 hours, even if you need fewer for school.",
         "Access to a computer and internet is required by the provider.",
         "Virtual volunteering requires at least 10 hours each month, alongside the overall 120-hour commitment.",
         "Camp counsellor-in-training roles require age 14 or older; general programme age does not establish role eligibility."
@@ -30,14 +891,15 @@
     },
     "availability": {
       "status": "open",
-      "original": "Current page invites intake applications and states it is accepting volunteers who can commit to at least 120 hours.",
+      "original": "Apply online. A youth advisor helps match you to a placement. Selection and shift times depend on the provider.",
       "conflicting": false
     },
     "hours": {
-      "status": "not-stated"
+      "status": "provider-stated",
+      "original": "YRES can sign your school form after your placement. Ask your school which activities count before you start."
     },
     "delivery": "hybrid",
-    "commitmentOriginal": "At least 120 hours overall; the virtual programme also states a minimum 10 hours per month. Confirm tasks, schedule, placement-specific conditions and school eligibility before committing. Provider selection is required; availability is not a shift confirmation.",
+    "commitmentOriginal": "At least 120 hours in total. Remote volunteers also commit to 10 hours each month. Ask about event support, photography or tech help.",
     "regions": [
       "Toronto",
       "York",
@@ -45,234 +907,6 @@
       "Durham",
       "Halton"
     ]
-  },
-  {
-    "schemaVersion": 1,
-    "id": "ymca-youth-entrepreneurship",
-    "listingKind": "program",
-    "pathway": "leadership-careers",
-    "title": "Youth for Entrepreneurship",
-    "provider": "YMCA of Greater Toronto",
-    "sourceUrl": "https://www.ymcagta.org/youth-programs",
-    "checkedAt": "2026-10-30T04:15:49Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "teen",
-      "original": "Youth ages 15–24. Virtual across Canada; in-person programming in Ontario and Newfoundland and Labrador.",
-      "ageMin": 15,
-      "ageMax": 24
-    },
-    "cost": {
-      "status": "no-fee-evidence",
-      "original": "The provider states the programme is free.",
-      "requiredCosts": []
-    },
-    "availability": {
-      "status": "unknown",
-      "original": "Programme is described, but this page does not establish a current session date or available place. Ask the provider.",
-      "conflicting": false
-    },
-    "hours": {
-      "status": "not-stated"
-    },
-    "delivery": "hybrid",
-    "commitmentOriginal": "Workshops and mentorship about starting projects and businesses. Confirm the next session and local arrangements.",
-    "regions": [
-      "Toronto",
-      "York",
-      "Peel",
-      "Durham",
-      "Halton"
-    ]
-  },
-  {
-    "schemaVersion": 1,
-    "id": "ymca-black-achievers",
-    "listingKind": "program",
-    "pathway": "leadership-careers",
-    "title": "Black Achievers Mentorship Program",
-    "provider": "YMCA of Greater Toronto",
-    "sourceUrl": "https://www.ymcagta.org/youth-programs",
-    "checkedAt": "2026-10-30T04:15:49Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "high-school",
-      "original": "Black youth in high school in the Greater Toronto Area.",
-      "residency": "Greater Toronto Area",
-      "restrictions": [
-        "For Black high-school students. GTA does not infer a visitor's identity."
-      ]
-    },
-    "cost": {
-      "status": "no-fee-evidence",
-      "original": "The provider states the programme is free.",
-      "requiredCosts": []
-    },
-    "availability": {
-      "status": "unknown",
-      "original": "Current intake dates and places are not established on this programme overview. Confirm with the provider.",
-      "conflicting": false
-    },
-    "hours": {
-      "status": "not-stated"
-    },
-    "delivery": "hybrid",
-    "commitmentOriginal": "Mentoring and workshops for school and career planning.",
-    "regions": [
-      "Toronto",
-      "York",
-      "Peel",
-      "Durham",
-      "Halton"
-    ]
-  },
-  {
-    "schemaVersion": 1,
-    "id": "ymca-newcomer-youth-leadership",
-    "listingKind": "program",
-    "pathway": "leadership-careers",
-    "title": "Newcomer Youth Leadership Development",
-    "provider": "YMCA of Greater Toronto",
-    "sourceUrl": "https://www.ymcagta.org/youth-programs",
-    "checkedAt": "2026-10-30T04:15:49Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "teen",
-      "original": "Newcomer youth ages 13–24 living in the Greater Toronto Area.",
-      "ageMin": 13,
-      "ageMax": 24,
-      "residency": "Greater Toronto Area",
-      "restrictions": [
-        "For newcomer youth; confirm the provider's eligibility conditions."
-      ]
-    },
-    "cost": {
-      "status": "no-fee-evidence",
-      "original": "The provider states the programme is free.",
-      "requiredCosts": []
-    },
-    "availability": {
-      "status": "unknown",
-      "original": "Programme overview does not establish current session availability. Confirm with the provider.",
-      "conflicting": false
-    },
-    "hours": {
-      "status": "not-stated"
-    },
-    "delivery": "in-person",
-    "commitmentOriginal": "Group activities developing leadership and community connections. Attending is not automatically a volunteer role or school credit.",
-    "regions": [
-      "Toronto",
-      "York",
-      "Peel",
-      "Durham",
-      "Halton"
-    ]
-  },
-  {
-    "schemaVersion": 1,
-    "id": "uoft-blueprint-2027",
-    "listingKind": "program",
-    "pathway": "learning",
-    "title": "Blueprint 2027 — engineering enrichment",
-    "provider": "University of Toronto Engineering Outreach",
-    "sourceUrl": "https://outreach.engineering.utoronto.ca/blueprint/",
-    "checkedAt": "2026-10-30T04:15:49Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "high-school",
-      "original": "Canadian citizens or permanent residents who identify as Black and are in Grades 10 or 11 in the 2026–2027 academic year.",
-      "grades": [
-        10,
-        11
-      ],
-      "residency": "Canadian citizenship or permanent residency required",
-      "restrictions": [
-        "For students who identify as Black; GTA does not infer identity.",
-        "Full four-week attendance is required."
-      ]
-    },
-    "cost": {
-      "status": "unknown",
-      "original": "Tuition is free. Travel, accommodation and lunches/snacks are not included. Bring your own lunch or buy it; confirm necessary expenses and possible travel support.",
-      "requiredCosts": [
-        {
-          "description": "Travel to the in-person programme and accommodation if needed. Lunches/snacks are not supplied; bring your own or buy them. Necessary costs depend on circumstances.",
-          "mandatory": true
-        }
-      ]
-    },
-    "availability": {
-      "status": "upcoming",
-      "original": "Applications open November 2, 2026 at 9:00am. Summer programme runs July 5–30, 2027, followed by school-year engagement. Application deadline: March 29, 2027; no exact closing time is stated.",
-      "conflicting": false,
-      "opensAt": "2026-11-02T09:00:00-05:00"
-    },
-    "hours": {
-      "status": "not-stated"
-    },
-    "regions": [
-      "Toronto"
-    ],
-    "delivery": "in-person",
-    "commitmentOriginal": "Four summer weeks plus later school-year engagement. This is learning, not a volunteer placement; no school volunteer hours are promised."
-  },
-  {
-    "schemaVersion": 1,
-    "id": "ontario-postsecondary-funding-guide",
-    "listingKind": "resource",
-    "pathway": "funding",
-    "title": "Plan for scholarships, bursaries and student aid",
-    "provider": "Government of Ontario",
-    "sourceUrl": "https://www.ontario.ca/page/student-loans-grants-scholarships-and-bursaries",
-    "checkedAt": "2026-10-30T04:15:49Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "high-school",
-      "original": "Planning to study at college, university or an apprenticeship after high school. Each funding programme has its own eligibility."
-    },
-    "cost": {
-      "status": "unknown",
-      "original": "Official information resource, not a particular award or a promise of funding.",
-      "requiredCosts": []
-    },
-    "availability": {
-      "status": "unknown",
-      "original": "This is guidance, not an open scholarship listing. Check each award's own conditions and dates.",
-      "conflicting": false
-    },
-    "hours": {
-      "status": "not-stated"
-    },
-    "commitmentOriginal": "Compare scholarships and bursaries with repayable loans. Ask your school or chosen institution about its awards; GTA does not assess financial-aid eligibility."
-  },
-  {
-    "schemaVersion": 1,
-    "id": "volunteer-toronto-youth-directory",
-    "listingKind": "provider-directory",
-    "pathway": "volunteer",
-    "title": "Find youth-suitable roles with Volunteer Toronto",
-    "provider": "Volunteer Toronto",
-    "sourceUrl": "https://www.volunteertoronto.ca/page/HighSchoolVolunteers",
-    "checkedAt": "2026-10-30T04:17:12.191Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "high-school",
-      "original": "Guidance for high-school volunteers, with links to its opportunity search. Each role has its own age and school requirements."
-    },
-    "cost": {
-      "status": "unknown",
-      "original": "Directory only. Check costs and requirements for the individual role; no free opening is asserted.",
-      "requiredCosts": []
-    },
-    "availability": {
-      "status": "unknown",
-      "original": "This page is a place to look, not a confirmed vacancy.",
-      "conflicting": false
-    },
-    "hours": {
-      "status": "not-stated"
-    }
   },
   {
     "schemaVersion": 1,
@@ -282,11 +916,11 @@
     "title": "Explore Markham Public Library volunteering",
     "provider": "Markham Public Library",
     "sourceUrl": "https://markhampubliclibrary.ca/volunteering/",
-    "checkedAt": "2026-10-30T04:17:12.191Z",
+    "checkedAt": "2026-12-12T06:39:55Z",
     "reviewStatus": "approved",
     "audience": {
       "context": "high-school",
-      "original": "Library volunteering information, including youth participation from age 14. Intake, selection and role requirements must be checked with the library.",
+      "original": "Ages 14 and up. Volunteers need an account, interview, screening and orientation.",
       "ageMin": 14,
       "restrictions": [
         "Provider requires an account, interview, vulnerable-sector check and orientation. Confirm age-specific check arrangements before applying."
@@ -294,10 +928,10 @@
     },
     "cost": {
       "status": "unknown",
-      "original": "The page lists a $35 vulnerable-sector-check charge in its adult guidance. Confirm the check cost and any age-specific conditions with the library; this is not a verified zero-cost role.",
+      "original": "Check whether police screening fees apply to your age and location.",
       "requiredCosts": [
         {
-          "description": "Required vulnerable-sector check; page lists a $35 charge in adult guidance. Confirm the fee applicable to you.",
+          "description": "Vulnerable sector check. Confirm the cost with the library before applying.",
           "mandatory": true
         }
       ]
@@ -309,17 +943,20 @@
     },
     "hours": {
       "status": "not-stated"
-    }
+    },
+    "regions": [
+      "York"
+    ]
   },
   {
     "schemaVersion": 1,
     "id": "ontario-high-school-hours-guidance",
     "listingKind": "resource",
     "pathway": "volunteer",
-    "title": "Understand your school community-involvement requirements",
+    "title": "What counts toward your 40 hours?",
     "provider": "Government of Ontario",
     "sourceUrl": "https://www.ontario.ca/page/get-your-high-school-volunteer-hours",
-    "checkedAt": "2026-10-30T04:17:12.191Z",
+    "checkedAt": "2026-12-12T06:39:55Z",
     "reviewStatus": "approved",
     "audience": {
       "context": "high-school",
@@ -338,6 +975,685 @@
     "hours": {
       "status": "not-stated"
     },
-    "commitmentOriginal": "Ontario generally requires 40 community-involvement hours for the diploma. Students can start in the summer before Grade 9. Get school confirmation before starting; keep the required school record and any required parent or guardian sign-off. Paid work, course requirements and ordinary chores do not automatically qualify. GTA only records actual completed time and cannot certify school credit."
+    "commitmentOriginal": "Ask your school before you start. Keep a signed record of completed hours. If you are under 18, a parent or guardian must also sign.",
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "uhn-investigating-disease-2026-12-15",
+    "listingKind": "event",
+    "pathway": "learning",
+    "title": "Investigating Disease through Data",
+    "provider": "UHN STEM Pathways",
+    "sourceUrl": "https://uhnstempathways.ca/upcoming/investigatingdisease",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Students in Grades 7–12, college or university undergraduate programs.",
+      "grades": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "UHN offers this online session at no charge.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Register through the event page for the Zoom session. Check for available places.",
+      "conflicting": false,
+      "seasonEndsOn": "2026-12-15",
+      "closesAt": "2026-12-15T17:00:00-05:00"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "December 15, 2026, 5–6 pm. See how hospital researchers use data to understand disease."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "technovation-girls-2027",
+    "listingKind": "program",
+    "pathway": "learning",
+    "title": "Technovation Girls 2027",
+    "provider": "Technovation",
+    "sourceUrl": "https://technovationchallenge.org/get-involved/students/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 8–18 on August 1, 2027. Girls and nonbinary, gender-fluid and transgender students who want to join a girls’ program are welcome.",
+      "ageMin": 8,
+      "ageMax": 18,
+      "restrictions": [
+        "Review the parent consent form. Students under 16 on August 1 need parental approval before entering personal details."
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "The competition and online lessons are free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Register by March 11, 2027 at 6:59 pm Toronto time. The project is due May 5 at 8 pm Toronto time.",
+      "conflicting": false,
+      "closesAt": "2027-03-11T23:59:00Z"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Build an app or AI project to solve a problem in your community. Register by March 11."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tvo-mathify-ontario",
+    "listingKind": "program",
+    "pathway": "learning",
+    "title": "One-to-one math help",
+    "provider": "TVO Learn Mathify",
+    "sourceUrl": "https://mathify.tvolearn.com/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Ontario students in Grades 4–12 with an Ontario Education Number (OEN).",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "residency": "Ontario student"
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "TVO provides free online tutoring.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Create a student account on the TVO site and check when tutors are available.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Bring a math question. Work through it with an Ontario teacher by voice or text chat."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "uoft-blueprint-2027",
+    "listingKind": "program",
+    "pathway": "learning",
+    "title": "Blueprint 2027 engineering program",
+    "provider": "University of Toronto Engineering Outreach",
+    "sourceUrl": "https://outreach.engineering.utoronto.ca/blueprint/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Black students in Grades 10 or 11 in 2026–27 who are Canadian citizens or permanent residents.",
+      "grades": [
+        10,
+        11
+      ],
+      "residency": "Canadian citizen or permanent resident",
+      "restrictions": [
+        "Applicants must identify as Black.",
+        "Submit report cards or transcripts and a short statement of interest. Selection includes an interview."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Tuition is free. You cover travel, meals and any accommodation. Some students can get help with travel costs.",
+      "requiredCosts": [
+        {
+          "description": "Plan your travel to campus and bring or buy lunch. Costs vary.",
+          "mandatory": true
+        }
+      ]
+    },
+    "availability": {
+      "status": "open",
+      "original": "Applications opened November 2, 2026. Apply by March 29, 2027. The university gives no closing time.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-03-29"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Apply by March 29. Attend all four weeks at St. George campus, July 5–30, then take part in sessions from October 2027 to February 2028."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "waterloo-computer-science-circles",
+    "listingKind": "resource",
+    "pathway": "learning",
+    "title": "Learn Python with Computer Science Circles",
+    "provider": "University of Waterloo",
+    "sourceUrl": "https://cscircles.cemc.uwaterloo.ca/using-this-website/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "High school students and other beginners can use these free coding lessons."
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "Anyone can use the website for free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Start with the first lesson and work at your own pace.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Write small Python programs and try exercises in your browser."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "uhn-neuroscience-2027-01-13",
+    "listingKind": "event",
+    "pathway": "leadership-careers",
+    "title": "Meet neuroscience professionals",
+    "provider": "UHN STEM Pathways",
+    "sourceUrl": "https://uhnstempathways.ca/upcoming/neuroscience27",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Students in Grades 7–12, college or university undergraduate programs.",
+      "grades": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "UHN offers this online career talk for free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the registration link on the event page. Check for available places.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-01-13",
+      "closesAt": "2027-01-13T17:00:00-05:00"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "January 13, 2027, 5–6 pm. Ask neuroscience professionals how they got into their careers."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ymca-teen-night",
+    "listingKind": "program",
+    "pathway": "leadership-careers",
+    "title": "Teen Night",
+    "provider": "YMCA of Greater Toronto",
+    "sourceUrl": "https://www.ymcagta.org/youth-programs/teen-nights",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "GTA teens, usually ages 13–18. Check the age rules at your local centre.",
+      "residency": "Greater Toronto Area"
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "Free evening access. YMCA membership is optional.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Check the local Teen Night schedule before going. Bring photo ID for your free access card.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Try art, music or sport and help choose activities with other teens. Bring photo ID."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ymca-youth-entrepreneurship",
+    "listingKind": "program",
+    "pathway": "leadership-careers",
+    "title": "Youth for Entrepreneurship",
+    "provider": "YMCA of Greater Toronto",
+    "sourceUrl": "https://www.ymcagta.org/youth-programs/y4e",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 15–24 in Ontario or Newfoundland and Labrador.",
+      "ageMin": 15,
+      "ageMax": 24
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "The YMCA offers the workshops for free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Use the contact link to ask for a workshop or a consultation. The separate media contest is only for ages 18–24.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Turn an idea into a business plan and learn about marketing, money and grants."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ymca-black-achievers",
+    "listingKind": "program",
+    "pathway": "leadership-careers",
+    "title": "Black Achievers Mentorship Program",
+    "provider": "YMCA of Greater Toronto",
+    "sourceUrl": "https://www.ymcagta.org/youth-programs/Black-Achievers-Mentorship-Program",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Black high school students in the Greater Toronto Area.",
+      "residency": "Greater Toronto Area"
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "The YMCA lists this mentorship program as free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Ask the program team about the next group and available mentors.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Meet a mentor to talk about school and career choices. Join online workshops and in-person events."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ymca-newcomer-youth-leadership",
+    "listingKind": "program",
+    "pathway": "leadership-careers",
+    "title": "Newcomer Youth Leadership Development",
+    "provider": "YMCA of Greater Toronto",
+    "sourceUrl": "https://www.ymcagta.org/immigrant-services/newcomer-youth-leadership-development-program",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Newcomers ages 13–30 on the main program page. The YMCA youth guide lists ages 13–24.",
+      "residency": "Greater Toronto Area",
+      "restrictions": [
+        "Some groups are for permanent residents or Convention refugees. Confirm with your local contact."
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "The YMCA offers free settlement and leadership activities.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Ask the YMCA team about immigration status requirements, the age limit at your location and current openings.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Meet other newcomers after school, practise English and help plan community events."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ymca-personal-finance",
+    "listingKind": "program",
+    "pathway": "leadership-careers",
+    "title": "Personal Finance: I’m in Charge",
+    "provider": "YMCA of Greater Toronto",
+    "sourceUrl": "https://www.ymcagta.org/youth-programs",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "GTA youth ages 14–24. Beginners are welcome.",
+      "ageMin": 14,
+      "ageMax": 24,
+      "residency": "Greater Toronto Area"
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "The YMCA lists these workshops as free.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Look for Personal Finance in the YMCA youth programs and ask about the next session.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Build a budget, set a savings goal and learn how credit works."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "horizon-essay-free-entry-2027",
+    "listingKind": "program",
+    "pathway": "funding",
+    "title": "Horizon Academic Essay Prize 2027",
+    "provider": "Horizon Academic",
+    "sourceUrl": "https://horizoninspires.com/essay-prize/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Students anywhere who will be in high school on February 1, 2027.",
+      "restrictions": [
+        "Use MLA citations. Any scholarship portion is for Horizon’s own research program."
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "Register by January 17 at 11:59 pm Toronto time for free entry. Late registration costs $5.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "The free window ends January 17, 2027. Registered students must submit by January 24 at 11:59 pm Toronto time.",
+      "conflicting": false,
+      "closesAt": "2027-01-17T23:59:00-05:00"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Register free by January 17. Write an English essay of up to 1,000 words. The top cash prize is US$1,000."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "schulich-leader-nomination-2027",
+    "listingKind": "program",
+    "pathway": "funding",
+    "title": "Schulich Leader Scholarships 2027",
+    "provider": "Schulich Leader Scholarships",
+    "sourceUrl": "https://schulichleaders.com/apply/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Canadian citizens graduating in Canada in 2026–27 who plan to enter an eligible STEM degree.",
+      "grades": [
+        12
+      ],
+      "residency": "Canadian citizen",
+      "restrictions": [
+        "A school nomination and an eligible program at a partner university are required.",
+        "Check the career criteria. Medical practice, medical research, academia, theoretical research and activism-focused paths are excluded."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not state an application fee. University costs are separate.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Schools nominate students by January 27. Nominees must submit their application and two references by February 17, 2027.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-02-17"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Ask your guidance counsellor about nomination before January 27. Awards are $120,000 for engineering or $100,000 for science and math."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "tmu-entrance-scholarships-2027",
+    "listingKind": "resource",
+    "pathway": "funding",
+    "title": "How to qualify for a TMU entrance scholarship",
+    "provider": "Toronto Metropolitan University",
+    "sourceUrl": "https://www.torontomu.ca/admissions/undergraduate/fees-funding/scholarships-awards/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Full-time students at a Canadian high school entering postsecondary education for the first time.",
+      "grades": [
+        12
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "This covers scholarship criteria. Applying to university and attending classes can involve fees.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "For 2027–28 admission, check program deadlines, full-time study requirements and eligible Grade 12 courses.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-09-01"
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Compare your final average with TMU’s thresholds. First-year awards range from $750 to $3,000 for eligible averages of 86% and higher."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "horatio-alger-application-guide",
+    "listingKind": "resource",
+    "pathway": "funding",
+    "title": "Applying for a Horatio Alger scholarship",
+    "provider": "Horatio Alger Association of Canada",
+    "sourceUrl": "https://horatioalger.ca/undergraduate-applicant-faq/",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Grade 11 students facing financial hardship who plan to continue their education in Canada.",
+      "grades": [
+        11
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "There is no fee to apply for these scholarships.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Check the current year’s eligibility and deadlines before applying. Allow time for school and support forms.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Learn which documents you need and how to submit your application online at no cost."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ontario-postsecondary-funding-guide",
+    "listingKind": "resource",
+    "pathway": "funding",
+    "title": "Grants, scholarships and student loans",
+    "provider": "Government of Ontario",
+    "sourceUrl": "https://www.ontario.ca/page/student-loans-grants-scholarships-and-bursaries",
+    "checkedAt": "2026-12-12T01:37:07-05:00",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Ontario high school students planning for college or university."
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The guide describes student aid and repayment rules.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Use the official guide to check the rules and dates for each type of aid.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Compare money you may need to repay with grants and awards. Ask your future school about bursaries."
   }
 ]

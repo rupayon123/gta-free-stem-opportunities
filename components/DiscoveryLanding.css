@@ -1,4 +1,4 @@
-/* The animated mark is its own control. The adjacent wordmark still navigates home. */
+/* The masthead links home. The interactive science orbit belongs to the welcome section. */
 .gta-site-header, .gta-landing {
   --landing-gutter: clamp(18px, 3.2vw, 32px);
   --landing-sky: #d9f5fa;
@@ -17,10 +17,7 @@
   gap: 6px 16px;
   padding-inline: var(--landing-gutter);
 }
-.gta-masthead { display: flex; align-items: center; gap: 6px; min-inline-size: 0; }
-.gta-masthead .science-brand-scene { flex: 0 0 62px; margin: 0; }
-.gta-masthead .science-brand-ring { border-width: 1px; }
-.gta-masthead .science-brand-logo { inset: 14%; width: 72%; height: 72%; }
+.gta-masthead { display: flex; align-items: center; min-inline-size: 0; }
 .gta-masthead .brand { min-height: 44px; flex-shrink: 1; min-inline-size: 0; }
 .gta-masthead .site-wordmark { inline-size: 210px; block-size: auto; display: block; }
 .gta-masthead .gta-wordmark-dark, :root[data-theme="dark"] .gta-masthead .gta-wordmark-light { display: none; }
@@ -54,15 +51,12 @@
 }
 .welcome.welcome-simple.discovery-welcome {
   display: grid;
-  grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
-  gap: 0;
-  padding: 0;
-  min-block-size: clamp(305px, 30vw, 383px);
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  column-gap: clamp(16px, 3vw, 42px);
+  padding: 24px clamp(28px, 6vw, 80px);
   border-radius: 26px;
-  overflow: hidden;
   background: var(--landing-sky);
 }
-.discovery-welcome .welcome-copy { padding: 34px 0; padding-inline-start: clamp(24px, 4vw, 54px); }
 .welcome.welcome-simple.discovery-welcome h1 {
   margin-block-end: 22px;
   font-size: clamp(2rem, 4.16vw, 3.69rem);
@@ -105,8 +99,8 @@
 .discovery-welcome .hero-actions .soft-button { color: var(--landing-ink); border-color: var(--control-line); }
 .discovery-welcome .hero-actions .primary-button:hover { background: var(--landing-ink); color: var(--bg); }
 .discovery-welcome .hero-actions .soft-button:hover { background: var(--tint); }
-.discovery-art { display: block; width: 100%; height: auto; align-self: end; }
-:root[dir="rtl"] .discovery-art { scale: -1 1; }
+.discovery-art { min-inline-size: 0; }
+.discovery-art .science-brand-scene { inline-size: min(100%, clamp(240px, 26vw, 320px)); }
 
 .home-section-heading {
   display: flex;
@@ -239,8 +233,8 @@
 }
 .home-next-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
 }
 .home-next-step {
   display: flex;
@@ -297,39 +291,40 @@
 @media (max-width: 1020px) {
   .home-topic-links { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 20px; }
   .home-topic .gta-artwork { padding: 9px; }
-  .home-next-steps { grid-template-columns: minmax(0, 1fr); }
   .home-quick-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; }
   .home-quick-filter-form :is(h2, button) { grid-column: 1 / -1; }
-  .welcome.welcome-simple.discovery-welcome { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
   .discovery-welcome .hero-actions a { padding-inline: 10px; gap: 7px; font-size: .95rem; }
 }
 @media (max-width: 760px) {
   .gta-site-header .header-inner { min-block-size: 64px; gap: 6px; padding: 6px 12px; }
-  .gta-masthead .science-brand-scene { flex-basis: 48px; }
-  .gta-masthead { flex: 1 1 auto; gap: 4px; }
+  .gta-masthead { flex: 1 1 auto; }
   .gta-masthead .site-wordmark { inline-size: 178px; }
   .gta-site-header .site-tools { gap: 3px; flex: 0 0 auto; }
   .gta-site-header .site-tools .saved-link { display: none; }
   .gta-landing { padding-block-start: 12px; }
   .welcome.welcome-simple.discovery-welcome {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    min-block-size: 0;
+    grid-template-columns: minmax(0, 1fr) clamp(84px, 28vw, 172px);
+    gap: 10px 8px;
+    padding: 14px clamp(14px, 4vw, 30px) 20px;
     border-radius: 20px;
-    text-align: center;
   }
-  .discovery-welcome .welcome-copy { padding: 20px 14px 0; }
+  /* Keep the original mark beside the title and let the actions use the whole row. */
+  .discovery-welcome .welcome-copy { display: contents; }
+  .discovery-welcome .discovery-art { grid-column: 2; grid-row: 1; }
+  .discovery-welcome :is(.welcome-intro, .hero-actions) { grid-column: 1 / -1; }
   .welcome.welcome-simple.discovery-welcome h1 {
-    margin: 0 auto 11px;
-    max-inline-size: 18ch;
-    font-size: clamp(1.75rem, 8.2vw, 2.7rem);
+    margin: 0;
+    font-size: clamp(1.3rem, 6.8vw, 2.7rem);
     line-height: 1.08;
   }
-  .discovery-welcome h1 > span:last-child::after { inline-size: 48%; margin-inline: auto; }
+  .discovery-welcome .welcome-copy:not(:lang(en)) h1 { font-size: clamp(1.15rem, 5.6vw, 2.25rem); }
+  .discovery-welcome h1 > span:last-child::after { inline-size: 58%; }
   .discovery-welcome .welcome-copy:not(:lang(en)) h1 > span:last-child::after { margin-block-start: .15em; }
-  .welcome.discovery-welcome .welcome-intro { margin-inline: auto; line-height: 1.3; }
-  .discovery-welcome .hero-actions { margin-top: 14px; gap: 9px; justify-content: center; }
+  .welcome.discovery-welcome .welcome-intro { max-inline-size: 44ch; line-height: 1.3; }
+  .discovery-welcome .hero-actions { margin-top: 4px; gap: 9px; }
   .discovery-welcome .hero-actions a { min-block-size: 45px; padding-inline: 12px; font-size: .97rem; gap: 7px; }
+  .home-next-steps { grid-template-columns: minmax(0, 1fr); }
+  .home-next-step { gap: 12px; padding: 12px 4px; }
   .landing-topics, .home-quick-filters, section.home-saved-filters, .home-next-steps { padding-block-start: 20px; }
   .home-section-heading { margin-block-end: 8px; }
   .home-section-heading a { font-size: .94rem; }
@@ -345,8 +340,7 @@
 }
 @media (max-width: 370px) {
   .gta-site-header .header-inner { padding-inline: 8px; }
-  .gta-masthead .science-brand-scene { flex-basis: 44px; }
-  .discovery-welcome .welcome-copy { padding-inline: 10px; }
+  .welcome.welcome-simple.discovery-welcome { padding-inline: 10px; }
   .discovery-welcome .hero-actions a { gap: 4px; padding-inline: 8px; font-size: .875rem; }
   .home-topic { font-size: .86rem; }
 }

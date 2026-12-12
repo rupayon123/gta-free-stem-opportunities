@@ -21,7 +21,7 @@ const pages = {
   },
   highSchool: {
     path: "/high-school/",
-    title: "High School Programmes, Volunteering Guidance and Support",
+    title: "High School Volunteering, Programs and Scholarships in the GTA",
     description: "Explore reviewed student programmes, provider directories, school-hours guidance and a personal hours notebook. Check each provider’s eligibility, costs and availability.",
     heading: "A student guide to your next step",
     intro: "Explore volunteering, learning, leadership, careers and funding guidance. A programme intake or directory is not a guaranteed role or placement.",
@@ -39,8 +39,8 @@ const pages = {
   },
   volunteerHours: {
     path: "/volunteer-hours/",
-    title: "Student Volunteering Guidance and Personal Hours Notebook",
-    description: "Review volunteering programme requirements and places to look, read school-hours guidance, and record actual completed minutes in a personal local notebook. GTA does not approve school credit.",
+    title: "High School Volunteer Opportunities and Hours in the GTA",
+    description: "Find student volunteer roles by age, region and time commitment. Check school requirements and track completed hours in a private notebook on this browser.",
     heading: "Plan and record your volunteering",
     intro: "Understand provider requirements and your school’s process. Programme applications and directories do not guarantee a placement.",
     points: ["Distinguish actual roles, programme intakes and provider directories.", "Confirm age, costs and commitment before agreeing.", "Record completed time and export a personal CSV, separate from school approval."],

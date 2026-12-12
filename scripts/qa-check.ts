@@ -1,3 +1,4 @@
+import { getCuratedYouthCatalogue } from "../lib/highSchool/curatedCatalogue";
 import { readFileSync, readdirSync } from "node:fs";
 import { isLegacyNativeSource } from "./native-feed-projection";
 import {
@@ -920,3 +921,15 @@ console.log(`Nearby L5B results: ${nearbyResults.length}`);
 console.log(`Exported original title/description coverage: ${originalTitleCoverage}/${exportedListings.length}, ${originalDescriptionCoverage}/${exportedListings.length}`);
 console.log(`Exported verified category/cost coverage: ${originalCategoryCoverage}/${exportedListings.length}, ${originalCostCoverage}/${exportedListings.length}`);
 console.log(`Native UTF-8 feed bytes: ${Buffer.byteLength(exportedFeedText, "utf8")}/10000000`);
+
+// The student catalogue has its own evidence clock. Surface ageing sources in
+// the existing publication run without taking the unrelated live feed offline.
+const studentCatalogue = getCuratedYouthCatalogue();
+if (studentCatalogue.state !== "ready") throw new Error("Invalid student catalogue");
+const dueStudentReviews = studentCatalogue.listings.filter(row => row.reviewStatus === "approved" &&
+  Date.now() - Date.parse(row.checkedAt) >= 21 * 86_400_000);
+if (dueStudentReviews.length) {
+  const prefix = process.env.GITHUB_ACTIONS ? "::warning file=lib/highSchool/curatedListings.json::" : "";
+  console.warn(prefix + "Recheck student organizer dates, costs and eligibility before day 30. " +
+    dueStudentReviews.map(row => row.id).join(", "));
+}

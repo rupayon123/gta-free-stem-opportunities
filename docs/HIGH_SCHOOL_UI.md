@@ -1,13 +1,17 @@
-# High School website slice
+# High school and volunteering on the website
 
-This UI consumes the separately reviewed youth model and a nine-record curated source packet. It does not alter the ordinary library feed or publish synthetic fixtures.
+The [student page](https://gta-free-stem.pages.dev/high-school/) opens with four sections. [Volunteer hours](https://gta-free-stem.pages.dev/volunteer-hours/) goes straight to the volunteer section. Students can also [browse teen events](https://gta-free-stem.pages.dev/high-school/activities/) on the map. Attending an event does not automatically earn school hours.
 
-- Four student pathways: Volunteer; Learn & create; Leadership & careers; Scholarships & support. Approved Nunito, original GTA artwork, opaque light/dark tokens and the existing shell remain.
-- Individual roles, programme intakes, programmes to ask about, provider directories and guidance are separate. The initial packet has zero confirmed individual roles, one no-mandatory-fee programme intake and two directories. Source age and availability are evaluated against the clock; these are not permanent opening counts.
-- YRES is a programme, not a guaranteed role. Its overall 120-hour requirement and monthly virtual commitment remain visible. YMCA next intakes are unknown. Blueprint has necessary-expense uncertainty and is not a verified-free programme. Funding guidance is not an award.
-- Region means source-backed availability for students in that region, not an invented venue. Mixed delivery may mean options or required mixed attendance; confirm the source format. No new map pins, cause/commitment filters or unread counts are supplied.
-- `/high-school/activities/` preserves age-based activity Browse. Existing teen query and named-filter links still enter the legacy explorer without redirect or rewriting saved archives. New youth criteria are not silently added to the old saved-filter schema.
-- English guide/notebook copy is labelled visibly. Curated provider requirements are author-written factual summaries, not verbatim quotations. Original full descriptions for ordinary library events remain unchanged.
+## How listings work
+
+The December 12, 2026 review covers 20 individual roles, two volunteer programs, one directory and one school guide. There are five learning options, six leadership and career options and five scholarship and funding resources. These are counts at review time. Organizers can change dates and availability.
+
+- Use the search box on a section to find words such as “chess”, “food” or “tutoring”. Age and grade are independent. If the organizer gives no limit, the results keep the listing so students can check.
+- “Mentions volunteer hours” applies to entries with a statement about hours from the organizer. “Confirmed free only” requires reviewed evidence of no required fee and open or upcoming status. An invitation to apply does not guarantee a shift, school credit or zero expenses.
+- The [Toronto Cares FAQ](https://toronto-cares.ca/faqs) documents expenses and signatures for the [Friday market](https://toronto-cares.ca/volunteer-opportunities). The [Ontario guide](https://www.ontario.ca/page/get-your-high-school-volunteer-hours) explains school requirements. Check eligibility and get the required forms before you start.
+- Each row in [the student catalogue](../lib/highSchool/curatedListings.json) includes an organizer link and review date. The existing publisher warns maintainers after 21 days. At 30 days the availability review expires. Previously approved organizer contacts can remain in their own section without opportunity claims. Closed, conflicting, held and future-dated records are withheld.
+- When rechecking a source, review the age and grade range, prerequisites, region, format, cost, commitment, deadlines and school-hours wording before changing the review date. An HTTP success alone cannot renew a record.
+- English is currently used for the student content. The regular catalogue and saved teen activity filters are separate.
 
 ## Personal hours notebook
 
@@ -21,4 +25,4 @@ Per-entry revisions and archive CAS prevent stale edits/deletes. Conflicting dra
 
 `npm run qa:high-school` runs the model/notebook/curated and legacy-link cases. `npm run qa:high-school:browser -- <outside-export-directory>` bundles a purpose-built, button-operated test harness outside `out/`. It is restricted to dedicated localhost port8793 and must never be published. It uses real IndexedDB transactions, a separate same-origin realm for concurrent CAS, deliberate native transaction aborts, and explicit disposable-data controls for corrupt/version-mismatch UI checks. Browser automation operates its UI; it does not inject state through read-only evaluation.
 
-Production build, search-indexing, provider-body integrity, live browser storage/keyboard/phone/light/dark/RTL checks and root review remain required before publication. Source and pure-test checks alone do not establish those results. New teen-preset persistence, broader verified-role coverage, native High School parity and full guide translation are separate work.
+Use `qa/student-opportunities.cjs`, `qa/high-school-pathways.cjs` and `qa/high-school-directory-eligibility.cjs` against an isolated website export. Set `GTA_QA_BASE_URL`, `GTA_QA_BROWSER` and `GTA_PLAYWRIGHT_MODULE` for a local export, browser executable and Playwright module. Keep personal notebook data out of captures.

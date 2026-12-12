@@ -1,8 +1,6 @@
 # High School model preparation
 
-This dependency-free model is separate from the dated opportunity feed. It is not
-imported by the app, collector, exporter, route, or release process. No reviewed
-provider content is shipped in this patch. The JSON fixtures are synthetic.
+The website evaluates reviewed student listings separately from dated library events. The model test fixtures use synthetic records. See the [student guide](HIGH_SCHOOL_UI.md) for the current catalogue and review process.
 
 ## Curated listing contract
 

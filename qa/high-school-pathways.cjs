@@ -20,7 +20,7 @@ const { chromium } = require(process.env.GTA_PLAYWRIGHT_MODULE || "playwright-co
     const layouts = [];
     for (const theme of ["light", "dark"]) {
       if (theme === "dark") await page.getByRole("button", { name: "Switch to dark theme", exact: true }).click();
-      for (const [width, columns] of [[320, 1], [390, 1], [768, 2], [1440, 4]]) {
+      for (const [width, columns] of [[320, 2], [390, 2], [768, 2], [1440, 4]]) {
         await page.setViewportSize({ width, height: 1000 });
         const layout = await cards.evaluateAll(elements => {
           const boxes = elements.map(element => {

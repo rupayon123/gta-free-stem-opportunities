@@ -1,0 +1,80 @@
+.hs-notebook .hs-time-summary,
+.hs-notebook .hs-time-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+.hs-notebook .hs-time-meter { flex: 1 1 22rem; min-width: 0; }
+.hs-notebook .hs-time-meter h3 {
+  color: var(--muted);
+  font-size: 1rem;
+  margin: 0 0 .25rem;
+  scroll-margin-top: 6rem;
+}
+.hs-notebook .hs-recorded-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .65rem;
+  margin: 0 0 .65rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.hs-notebook .hs-recorded-total strong {
+  color: var(--ink);
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.hs-notebook .hs-time-meter progress {
+  display: block;
+  width: 100%;
+  height: .875rem;
+  accent-color: var(--accent);
+  color: var(--accent);
+}
+@media (forced-colors: none) {
+  .hs-notebook .hs-time-meter progress {
+    appearance: none;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    background: var(--tint);
+  }
+  .hs-notebook .hs-time-meter progress::-webkit-progress-bar { background: var(--tint); }
+  .hs-notebook .hs-time-meter progress::-webkit-progress-value { background: var(--accent); }
+  .hs-notebook .hs-time-meter progress::-moz-progress-bar { background: var(--accent); }
+}
+.hs-notebook .hs-time-guidance { margin: 1rem 0; line-height: 1.55; }
+.hs-notebook .hs-time-guidance a {
+  color: var(--accent);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.hs-notebook .hs-time-tools {
+  border-block-start: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.hs-notebook .hs-time-tools p {
+  flex: 1 1 19rem;
+  margin: 0;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.hs-notebook .hs-time-summary button,
+.hs-notebook .hs-time-tools button { min-width: 0; max-width: 100%; white-space: normal; }
+.hs-notebook .hs-time-summary button svg,
+.hs-notebook .hs-time-tools button svg { flex-shrink: 0; }
+.hs-notebook .hs-hours-list > li { overflow-wrap: anywhere; }
+@media (max-width: 45rem) {
+  .hs-notebook .hs-time-summary > button,
+  .hs-notebook .hs-time-tools .hs-actions { width: 100%; }
+  .hs-notebook .hs-time-tools .hs-actions { gap: .625rem; }
+  .hs-notebook .hs-time-tools .hs-actions > button {
+    flex: 1 1 9.5rem;
+    padding-inline: .625rem;
+  }
+}
