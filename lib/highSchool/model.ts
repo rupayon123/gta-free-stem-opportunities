@@ -3,7 +3,13 @@ export type ListingKind = "event" | "role" | "program" | "provider-directory" | 
 export type Pathway = "volunteer" | "learning" | "leadership-careers" | "funding";
 export type Availability = "open" | "closed" | "upcoming" | "unknown" | "conflicting";
 export type CostStatus = "no-fee-evidence" | "required-cost" | "unknown";
+export const volunteerInterests = [
+  "Technology", "Art & media", "Tutoring", "Nature & animals", "Sports & recreation",
+  "Community care", "Food support", "Leadership"
+] as const;
+export type VolunteerInterest = typeof volunteerInterests[number];
 export interface YouthListing {
+  interests?: VolunteerInterest[];
   schemaVersion: 1;
   id: string;
   listingKind: ListingKind;
@@ -103,6 +109,9 @@ export function parseYouthListing(input: unknown): YouthListing {
   requireValue(x.hours.status !== "not-stated" || x.hours.minutes === undefined, "unknown hours");
   requireValue(x.regions === undefined || (Array.isArray(x.regions) && x.regions.length <= 5 && x.regions.every(r => ["Toronto", "York", "Peel", "Durham", "Halton"].includes(r))), "regions");
   requireValue(x.delivery === undefined || ["in-person", "virtual", "hybrid", "unknown"].includes(x.delivery), "delivery");
+  requireValue(x.interests === undefined || (x.pathway === "volunteer" &&
+    Array.isArray(x.interests) && x.interests.length > 0 && x.interests.length <= volunteerInterests.length &&
+    new Set(x.interests).size === x.interests.length && x.interests.every(topic => volunteerInterests.includes(topic))), "interests");
   requireValue(optionalText(x.commitmentOriginal), "commitment");
   return JSON.parse(JSON.stringify(x)) as YouthListing;
 }

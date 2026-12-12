@@ -1,6 +1,226 @@
 [
   {
     "schemaVersion": 1,
+    "id": "earth-rangers-teen-community-science",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Track plants and animals in your neighbourhood",
+    "provider": "Earth Rangers",
+    "sourceUrl": "https://earthrangers.org/volunteering-for-teens/",
+    "checkedAt": "2026-12-12T07:09:37Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 13–18 in Canada.",
+      "restrictions": [
+        "The community science guide uses a camera, internet access, field notes and an iNaturalist account."
+      ],
+      "ageMin": 13,
+      "ageMax": 18
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "Earth Rangers says the teen volunteer program is free. Check that you have the equipment before you start.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Choose “Join ER Teens” and ask for the community science guide. You can start this project in any season.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The guide estimates 4–8 volunteer hours. Send your log, photos, field notes and summary to Earth Rangers for sign-off."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Observe wildlife near home or school. Record at least ten species over four or more visits of at least 30 minutes each. Share your observations online.",
+    "interests": [
+      "Nature & animals"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "uplus-web-accessibility",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Improve a website for families",
+    "provider": "U+ Community",
+    "sourceUrl": "https://www.upluscommunity.org/volunteer/technology-research",
+    "checkedAt": "2026-12-12T07:09:37Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Youth Volunteer Connect is open to ages 12–30.",
+      "restrictions": [
+        "The program includes an in-person orientation and online training. Confirm the meeting location and schedule with your advisor."
+      ],
+      "ageMin": 12,
+      "ageMax": 30
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "U+ describes Youth Volunteer Connect and its training as free. Check travel arrangements for orientation.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the 2026–27 signup form. Ask your advisor about the Web Development role. Placements depend on a supervisor match. Use the same form for all U+ roles.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "U+ lists Ontario high school volunteer hours. Ask your advisor how to document your placement."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Test website changes and improve accessibility so families can find program information. The team offers virtual or hybrid work.",
+    "interests": [
+      "Technology"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "cyber-seniors-online-mentor",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help older adults learn to use technology",
+    "provider": "Cyber-Seniors",
+    "sourceUrl": "https://cyberseniors.org/volunteer/",
+    "checkedAt": "2026-12-12T07:09:37Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Teenagers and students are welcome.",
+      "restrictions": [
+        "Complete eight videos and quizzes online. Training takes about two hours."
+      ]
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "Cyber-Seniors offers free individual student signup and mentor training. You need an internet connection.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Choose “Get Started” to register. After training, request a session and wait for the confirmation email.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Download a signed volunteer hours report from your dashboard to submit with your school form."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Answer questions in a Zoom workshop or help one person by phone. Choose sessions that fit your week. There is no minimum time commitment.",
+    "interests": [
+      "Technology",
+      "Tutoring",
+      "Community care"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "uplus-media",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Make short videos about youth programs",
+    "provider": "U+ Community",
+    "sourceUrl": "https://www.upluscommunity.org/volunteer/marketing-media-communications",
+    "checkedAt": "2026-12-12T07:09:37Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Youth Volunteer Connect is open to ages 12–30.",
+      "restrictions": [
+        "The program includes an in-person orientation and online training. Confirm the meeting location and schedule with your advisor."
+      ],
+      "ageMin": 12,
+      "ageMax": 30
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "U+ describes Youth Volunteer Connect and its training as free. Check travel arrangements for orientation.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the 2026–27 signup form. Ask your advisor about the Social Media role. Placements depend on a supervisor match. Use the same form for all U+ roles.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "U+ lists Ontario high school volunteer hours. Ask your advisor how to document your placement."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Help plan posts, make short videos and cover events for young people and families. The work can be virtual or hybrid.",
+    "interests": [
+      "Art & media"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "uplus-program-activities",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help lead science and art activities",
+    "provider": "U+ Community",
+    "sourceUrl": "https://www.upluscommunity.org/volunteer/camp-recreation-events",
+    "checkedAt": "2026-12-12T07:09:37Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Youth Volunteer Connect is open to ages 12–30.",
+      "restrictions": [
+        "The program includes an in-person orientation and online training. Confirm the meeting location and schedule with your advisor."
+      ],
+      "ageMin": 12,
+      "ageMax": 30
+    },
+    "cost": {
+      "status": "no-fee-evidence",
+      "original": "U+ describes Youth Volunteer Connect and its training as free. Check travel arrangements for orientation.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the 2026–27 signup form. Ask your advisor about the Program Activity Volunteer role. Placements depend on a supervisor match. Use the same form for all U+ roles.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "U+ lists Ontario high school volunteer hours. Ask your advisor how to document your placement."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Work alongside staff at in-person activities. Ask about science, technology, arts or recreation sessions that fit your interests.",
+    "interests": [
+      "Technology",
+      "Art & media",
+      "Sports & recreation"
+    ]
+  },
+  {
+    "schemaVersion": 1,
     "id": "toronto-cares-market",
     "listingKind": "role",
     "pathway": "volunteer",
@@ -35,7 +255,995 @@
       "Toronto"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Help shoppers from 4 to 8 pm at Fairbank Memorial Community Centre. Sorting shifts run 9:30 am–12:30 pm and 12:30–4:30 pm."
+    "commitmentOriginal": "Help shoppers from 4 to 8 pm at Fairbank Memorial Community Centre. Sorting shifts run 9:30 am–12:30 pm and 12:30–4:30 pm.",
+    "interests": [
+      "Food support"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "twc-wildlife-support",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Prepare supplies for rescued wild animals",
+    "provider": "Toronto Wildlife Centre",
+    "sourceUrl": "https://app.betterimpact.com/PublicOrganization/cf7b5214-aa4d-457b-bee3-176d66c9c8d6/1",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 15 and up. You need an up-to-date tetanus vaccination.",
+      "ageMin": 15,
+      "restrictions": [
+        "Staff provide training. This is behind-the-scenes animal care support."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Choose Apply to Volunteer and ask for General Support. Confirm the site and shift with the team.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The centre welcomes students working on community hours. Ask how your time will be recorded."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Nature & animals",
+      "Community care"
+    ],
+    "commitmentOriginal": "Clean wildlife hospital rooms, wash bedding and prepare enclosures. Choose shifts between 10 am and 5 pm for at least three months."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ontariotech-engineering-outreach",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help run STEM outreach sessions",
+    "provider": "Ontario Tech University",
+    "sourceUrl": "https://engineering.ontariotechu.ca/outreach/about-us/volunteer.php",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "High school students can join Engineering Outreach. Volunteers aged 18 and over need a vulnerable sector check.",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "restrictions": [
+        "Complete the assigned training before attending. Use the Calendly confirmation to cancel at least 10 days ahead."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Under General Volunteer Program, open the volunteer sign-up portal. Choose a session and follow the Google Classroom invitation. Check the portal for available places.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Upload your hours through Google Classroom by the last day of the month you volunteer."
+    },
+    "regions": [
+      "Durham"
+    ],
+    "delivery": "unknown",
+    "interests": [
+      "Technology",
+      "Tutoring"
+    ],
+    "commitmentOriginal": "Choose an engineering program and complete its training online. New dates appear about six weeks in advance. Confirm the session location and length."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ripple-wave-blog",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Write book and movie reviews for Wave Blog",
+    "provider": "Ripple Foundation",
+    "sourceUrl": "https://www.ripplefoundation.ca/wave-blog-application/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Students in Grades 8–12 who can write and edit in English.",
+      "grades": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "restrictions": [
+        "The role includes sharing your post on a personal social media account. Check the requirements with a parent or guardian."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the Wave Blog application. Read the editorial guidelines first. Acceptance and publication are separate decisions.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The publisher offers up to five hours per post, including revisions. Ask what qualifies before starting."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "interests": [
+      "Art & media"
+    ],
+    "commitmentOriginal": "Pitch an original story, review or advice column online. Revise it with an editor by the agreed deadline."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "special-olympics-toronto-sports",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Support athletes at inclusive sports programs",
+    "provider": "Special Olympics Toronto",
+    "sourceUrl": "https://toronto.specialolympicsontario.ca/get-involved/volunteer",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 14 and up. Volunteers aged 18 and over need a vulnerable sector check.",
+      "ageMin": 14
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Complete the volunteer registration and name a sport you’re interested in. The local team follows up. Check which duties are open to teens.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Sports & recreation",
+      "Community care"
+    ],
+    "commitmentOriginal": "Help athletes with intellectual disabilities take part in sport. Ask the local contact about duties, training and weekly schedules."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "newmarket-chess-mentor",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Teach chess to kids",
+    "provider": "Newmarket Library",
+    "sourceUrl": "https://www.newmarketpl.ca/community/volunteering",
+    "checkedAt": "2026-12-12T06:35:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "grades": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "original": "Students in Grades 7–12 can help run the children’s chess program.",
+      "restrictions": [
+        "Know how to play chess and be comfortable guiding children.",
+        "Complete the library orientation before starting."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The library does not specify volunteer fees. Confirm any costs and transportation before joining.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Teen applications are open for 2026–27. Applications stay on file for up to six months. A place depends on an opening.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library offers community involvement hours. Confirm the hours it will document for this role."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "At least two hours per shift, twice a month. Set up the room, demonstrate strategies and help tidy up.",
+    "interests": [
+      "Tutoring",
+      "Sports & recreation"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "seniors-connected-digital-buddy",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Teach seniors to use phones and tablets",
+    "provider": "Seniors Connected",
+    "sourceUrl": "https://www.seniorsconnected.ca/volunteer.html",
+    "checkedAt": "2026-12-12T07:05:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Toronto-area high school students. Tell a parent or guardian if you’re under 18.",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "restrictions": [
+        "Guide people on their own devices. Never handle passwords or financial accounts."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the volunteer application to choose your availability and ask for a training date.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "An adult supervisor signs off on attendance. Ask your school which sessions count."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Technology",
+      "Tutoring",
+      "Community care"
+    ],
+    "commitmentOriginal": "Work with two residents at one North York site for four weeks. Complete one hour of training first. Speaking another language helps."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "burlington-community-panel",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help shape city projects on the Community Panel",
+    "provider": "City of Burlington",
+    "sourceUrl": "https://www.getinvolvedburlington.ca/communitypanel",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 14+.",
+      "ageMin": 14,
+      "residency": "Live in Burlington or own a business or property there."
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not state whether there is a fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Select “Volunteer today!” and choose your topics. The city invites members when a project matches their interests.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Halton"
+    ],
+    "delivery": "hybrid",
+    "commitmentOriginal": "Choose local issues that matter to you. Share your ideas online or in person, during the day or evening. There is no fixed time commitment.",
+    "interests": [
+      "Leadership"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "richmond-hill-observatory",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help at David Dunlap Observatory events",
+    "provider": "City of Richmond Hill",
+    "sourceUrl": "https://www.richmondhill.ca/parks-recreation-culture/volunteering/",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 14+.",
+      "ageMin": 14,
+      "restrictions": [
+        "Ages 14–17 need a parent or guardian and a witness to complete the waiver. Ages 18+ need a vulnerable sector check.",
+        "The city’s minimum age is 14. Confirm any extra requirements for the shift."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not state whether there is a fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Create a city volunteer profile and complete both training modules. Once approved, look for Observatory shifts. No specific opening is shown publicly.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Get your supervisor’s signature, log the shift online and submit the tracking form. The city signs school forms for approved hours."
+    },
+    "regions": [
+      "York"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Support astronomy programs or events at the Richmond Hill David Dunlap Observatory. Check the shift details for the tasks and times.",
+    "interests": [
+      "Technology"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "peel-senior-activities",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help seniors with games, music or gardening",
+    "provider": "Peel Region",
+    "sourceUrl": "https://peelregion.ca/careers/volunteering/volunteer-health/health-volunteer-opportunities",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 14+.",
+      "ageMin": 14,
+      "restrictions": [
+        "You need experience with seniors, patience and spoken and written English.",
+        "A TB test is required. Wait for screening instructions and arrange your own travel."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Peel does not list a fee to apply. Some roles need a police check at your expense. Ask which checks apply before paying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Choose long-term care on the volunteer application. Ask which activities have vacancies at your interview.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Peel provides proof of hours on request once you finish the minimum commitment."
+    },
+    "regions": [
+      "Peel"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Join group activities at a care home in Brampton, Mississauga or Bolton. Allow at least three hours a week for at least 60 hours total.",
+    "interests": [
+      "Community care",
+      "Art & media"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "stabl-elm-coding",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Teach kids to code with Elm",
+    "provider": "STaBL Foundation",
+    "sourceUrl": "https://stablfoundation.org/volunteer.html",
+    "checkedAt": "2026-12-12T07:05:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Ontario high school students. You can start without coding experience.",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Training is free. Check travel and any other requirements before signing up.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Use Sign-up to volunteer and select the Ontario student option. Confirm a school near you before starting training. Local class placements are unconfirmed.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The foundation describes a 15-hour plan and certificate. Confirm training hours with your school."
+    },
+    "delivery": "in-person",
+    "interests": [
+      "Technology",
+      "Tutoring"
+    ],
+    "commitmentOriginal": "Train online for five hours, then teach Grades 4–8 in person for ten hours across five classes."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-history-museum-display",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help create museum displays",
+    "provider": "Toronto History Museums",
+    "sourceUrl": "https://www.toronto.ca/community-people/get-involved/volunteer-with-the-city/toronto-history-museums-youth-volunteer/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "High school students aged 14–18.",
+      "ageMin": 14,
+      "ageMax": 18,
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Apply for Youth Volunteer Opportunities and ask for Special Projects. Confirm which projects can be done online.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The museums offer community service hours. Confirm how your museum records them."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "hybrid",
+    "interests": [
+      "Art & media",
+      "Leadership"
+    ],
+    "commitmentOriginal": "Help develop an exhibit through a special project, online or at a museum. Start with two hours of training. There is no minimum shift commitment."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "oshawa-teen-reviewer",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Review books, films or games from home",
+    "provider": "Oshawa Public Libraries",
+    "sourceUrl": "https://oshawalibrary.ca/teen-reviews/",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 13–18.",
+      "ageMin": 13,
+      "ageMax": 18,
+      "restrictions": [
+        "Use an Oshawa teen library card in your own name.",
+        "Write it yourself. The library does not accept AI writing or editing tools."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not state whether there is a fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use “Sign Up Here” and wait for the approval email before submitting a review.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The library offers one hour per approved review, up to 10 reviews per year."
+    },
+    "regions": [
+      "Durham"
+    ],
+    "delivery": "virtual",
+    "commitmentOriginal": "Choose an item from the Oshawa catalogue. Write 250–300 words without spoilers. Spend at least half the review sharing your opinion.",
+    "interests": [
+      "Art & media"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-cultural-festivals",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Join the crew at a city festival",
+    "provider": "City of Toronto · Cultural Events",
+    "sourceUrl": "https://www.toronto.ca/community-people/get-involved/volunteer-with-the-city/cultural-events-volunteer-program/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 16 and up. At 16 or 17, bring a signed permission form from a parent or guardian.",
+      "ageMin": 16
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Complete the City application and choose a recruitment session with a short interview. If sessions are full, watch for an email.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The City issues a certificate of hours after each festival."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Art & media",
+      "Leadership"
+    ],
+    "commitmentOriginal": "Help at one or more festivals, such as Doors Open or Nuit Blanche. Each role has required training."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-marathon-medals-2027",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Sort medals and hand them to runners",
+    "provider": "Toronto Marathon",
+    "sourceUrl": "https://www.torontomarathon.com/volunteers/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 12 and up. Under 14, the organizer recommends coming with a parent or guardian. Ages 14–16 should come with a friend.",
+      "ageMin": 12
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Open Volunteer Descriptions and read Medals. Register once and accept the waiver. You may be assigned a different job.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-05-02"
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The organizer mentions high school community service hours. Ask how to document both days."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Sports & recreation"
+    ],
+    "commitmentOriginal": "Two days. Unpack medals before the race and distribute them at the finish starting at 6:30 am on May 2, 2027."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-history-museum-events",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Lead a hands-on activity at a history museum",
+    "provider": "Toronto History Museums",
+    "sourceUrl": "https://www.toronto.ca/community-people/get-involved/volunteer-with-the-city/toronto-history-museums-youth-volunteer/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "High school students aged 14–18.",
+      "ageMin": 14,
+      "ageMax": 18,
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Apply for Special Events. Sites include Fort York, Scarborough Museum and Gibson House. Confirm the location before going.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The museums offer community service hours. Ask staff to confirm your time."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Leadership",
+      "Art & media"
+    ],
+    "commitmentOriginal": "Welcome families and run an activity station at a special event. Complete two hours of training. Evening and weekend shifts vary by museum."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "ripple-writing-facilitator",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Lead a creative writing workshop on Zoom",
+    "provider": "Ripple Foundation",
+    "sourceUrl": "https://www.workshop.ripplefoundation.ca/become-a-facilitator/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "High school students who are comfortable teaching children in English.",
+      "grades": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Lessons are provided. Ask whether a vulnerable sector check is available for your age and who covers any fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Use the student application. The volunteer page lists a police screening requirement. Ask which process applies to minors before committing.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The organizer offers 1.5 hours per workshop and five hours for training and preparation."
+    },
+    "regions": [
+      "Toronto",
+      "York",
+      "Peel",
+      "Durham",
+      "Halton"
+    ],
+    "delivery": "virtual",
+    "interests": [
+      "Tutoring",
+      "Art & media",
+      "Leadership"
+    ],
+    "commitmentOriginal": "Teach at least 15 one-hour workshops a year in three Saturday series. Join online training and use the supplied lessons."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-arts-parks-2027",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help stage summer arts events in parks",
+    "provider": "Toronto Arts Foundation",
+    "sourceUrl": "https://torontoartsfoundation.org/arts-in-the-parks-volunteer/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 14 and up.",
+      "ageMin": 14
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "The foundation will keep applications on file for 2027. No shift is confirmed. Use Join Today to register your interest.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The foundation can sign off on community service hours or provide a letter where applicable."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Art & media"
+    ],
+    "commitmentOriginal": "Support outdoor arts events in Toronto parks. Training is provided. Confirm 2027 dates and shift lengths with the team."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "toronto-marathon-info-2027",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Answer runners’ questions at the information booth",
+    "provider": "Toronto Marathon",
+    "sourceUrl": "https://www.torontomarathon.com/volunteers/",
+    "checkedAt": "2026-12-12T07:02:00Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 16 and up. You need to know the race well. At 16, bring a friend.",
+      "ageMin": 16
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not confirm all costs. Ask about expenses before applying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Read Information Booth under Volunteer Descriptions. Register once, accept the waiver and indicate which location you prefer. Assignments can change.",
+      "conflicting": false,
+      "seasonEndsOn": "2027-05-02"
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "The organizer mentions high school community service hours. Check your school form with the team."
+    },
+    "regions": [
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "interests": [
+      "Sports & recreation",
+      "Leadership"
+    ],
+    "commitmentOriginal": "Start at 6 am on May 2, 2027. Help runners find their way at the start or finish."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "habitat-gta-restore",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Sort donated home goods at a ReStore",
+    "provider": "Habitat for Humanity GTA",
+    "sourceUrl": "https://habitatrestore.ca/pages/volunteer",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 16+.",
+      "ageMin": 16
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not state whether there is a fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Start with the online volunteer orientation. Check which store has a shift before travelling.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Habitat GTA lists community involvement hours as a volunteer benefit. Ask how to record your shifts."
+    },
+    "regions": [
+      "Durham",
+      "Toronto"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Check donations, arrange displays or help shoppers. Sales support affordable housing. Ask about shifts in Oshawa, East York, Etobicoke or North York.",
+    "interests": [
+      "Community care",
+      "Nature & animals"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "peel-clinic-helper",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Welcome people at vaccination clinics",
+    "provider": "Peel Region",
+    "sourceUrl": "https://peelregion.ca/careers/volunteering/volunteer-health/health-volunteer-opportunities",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 16+.",
+      "ageMin": 16,
+      "restrictions": [
+        "You need strong communication and customer service skills, including spoken and written English.",
+        "Arrange your own travel. A second language is helpful."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Peel does not list a fee to apply. Some roles need a police check at your expense. Ask which checks apply before paying.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "unknown",
+      "original": "Use “apply to volunteer” and ask about the next clinic near you. Peel confirms a placement after screening and when a shift is available.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Ask Peel for a certificate of hours after you complete your commitment."
+    },
+    "regions": [
+      "Peel"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Help visitors at a busy clinic. Volunteers do no medical work. Commit to at least three shifts of four hours each.",
+    "interests": [
+      "Community care"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "durham-care-visitor",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Visit a resident for one-on-one conversation",
+    "provider": "Region of Durham",
+    "sourceUrl": "https://www.durham.ca/living-here/long-term-care-and-adult-day-programs/volunteer-in-one-of-our-homes/",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 13+.",
+      "ageMin": 13,
+      "restrictions": [
+        "Have two personal references ready after a successful interview.",
+        "The application lists extra police, vaccination or exemption, and medical clearance requirements for ages 18+."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The organizer does not state whether there is a fee.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Choose a home, select “1:1 Visitor” and mark the days you can visit. Durham arranges an interview before matching you.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Durham"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Spend time with a resident at a Durham long-term care home. Listen to their stories and share a conversation.",
+    "interests": [
+      "Community care"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "halton-care-recreation",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Help run bingo and activities for seniors",
+    "provider": "Halton Region",
+    "sourceUrl": "https://www.halton.ca/for-residents/older-adults/long-term-care-homes/volunteering-with-services-for-seniors",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "high-school",
+      "original": "Ages 14+.",
+      "ageMin": 14,
+      "restrictions": [
+        "Under 18? A parent or guardian must sign. Ages 16 and under also complete section six.",
+        "The form lists two reference letters, TB testing and vaccination requirements. Ages 18+ also need a police check."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "Halton does not specify a fee. Ask about screening costs before starting.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Print the volunteer application and call 311 to arrange an interview. Confirm the current health requirements with the home first.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "provider-stated",
+      "original": "Halton offers high school volunteer placements. Ask the home how to document completed hours."
+    },
+    "regions": [
+      "Halton"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Help with recreation at a care home in Milton, Oakville or Burlington. The placement requires a 40-hour commitment.",
+    "interests": [
+      "Community care"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "burlington-aquatics",
+    "listingKind": "role",
+    "pathway": "volunteer",
+    "title": "Volunteer at a Burlington pool",
+    "provider": "City of Burlington",
+    "sourceUrl": "https://www.burlington.ca/volunteer",
+    "checkedAt": "2026-12-12T07:05:10Z",
+    "reviewStatus": "approved",
+    "audience": {
+      "context": "teen",
+      "original": "Ages 13+.",
+      "ageMin": 13,
+      "restrictions": [
+        "You need a valid swimming certification. Ask the city which certificates it accepts."
+      ]
+    },
+    "cost": {
+      "status": "unknown",
+      "original": "The city does not say whether there is a fee. Check certification costs if you need training.",
+      "requiredCosts": []
+    },
+    "availability": {
+      "status": "open",
+      "original": "Choose “Application for aquatics” and create a volunteer profile. Complete the required training and documents. Approved volunteers can then see shifts.",
+      "conflicting": false
+    },
+    "hours": {
+      "status": "not-stated"
+    },
+    "regions": [
+      "Halton"
+    ],
+    "delivery": "in-person",
+    "commitmentOriginal": "Join the city’s aquatics volunteer team. Confirm the pool, tasks and schedule before choosing a shift.",
+    "interests": [
+      "Sports & recreation"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -73,7 +1281,10 @@
       "Peel"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "2 to 2½ hours a shift, up to twice a week. Go to 4544 Eastgate Parkway, Mississauga. Ask the organizer about your school form."
+    "commitmentOriginal": "2 to 2½ hours a shift, up to twice a week. Go to 4544 Eastgate Parkway, Mississauga. Ask the organizer about your school form.",
+    "interests": [
+      "Food support"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -111,7 +1322,11 @@
       "Toronto"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Plan your own collection in Toronto. Keep count of donated non-perishable items and follow the instructions sent after registration."
+    "commitmentOriginal": "Plan your own collection in Toronto. Keep count of donated non-perishable items and follow the instructions sent after registration.",
+    "interests": [
+      "Food support",
+      "Leadership"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -161,7 +1376,10 @@
       "Halton"
     ],
     "delivery": "virtual",
-    "commitmentOriginal": "February 10 to August 31, 2027. Complete online modules at your own pace and take part in community projects."
+    "commitmentOriginal": "February 10 to August 31, 2027. Complete online modules at your own pace and take part in community projects.",
+    "interests": [
+      "Nature & animals"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -198,7 +1416,11 @@
       "Durham"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Choose a weekly or on-call shift at 227 Simcoe Street South, Oshawa. Service shifts run weekdays 3:30–6:30 pm or Sundays 11:30 am–2:30 pm. Ask about school paperwork."
+    "commitmentOriginal": "Choose a weekly or on-call shift at 227 Simcoe Street South, Oshawa. Service shifts run weekdays 3:30–6:30 pm or Sundays 11:30 am–2:30 pm. Ask about school paperwork.",
+    "interests": [
+      "Food support",
+      "Community care"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -237,7 +1459,10 @@
       "Peel"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "No minimum commitment. Posted hours are Wednesday and Thursday 3–8 pm and Friday 9 am–3 pm. Choose available shifts after approval."
+    "commitmentOriginal": "No minimum commitment. Posted hours are Wednesday and Thursday 3–8 pm and Friday 9 am–3 pm. Choose available shifts after approval.",
+    "interests": [
+      "Food support"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -275,7 +1500,10 @@
       "Peel"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "One two-hour weekday shift, morning or afternoon, at 4544 Eastgate Parkway in Mississauga. Confirm school paperwork with the group organizer."
+    "commitmentOriginal": "One two-hour weekday shift, morning or afternoon, at 4544 Eastgate Parkway in Mississauga. Confirm school paperwork with the group organizer.",
+    "interests": [
+      "Food support"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -314,7 +1542,10 @@
       "Toronto"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Ask the centre about the weekly commitment. Screening can take several months."
+    "commitmentOriginal": "Ask the centre about the weekly commitment. Screening can take several months.",
+    "interests": [
+      "Sports & recreation"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -358,7 +1589,10 @@
       "York"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Help set up, greet visitors and run hands-on activities at the Kortright Centre. TRCA provides activity training. Ask about the next shift and how to record your time."
+    "commitmentOriginal": "Help set up, greet visitors and run hands-on activities at the Kortright Centre. TRCA provides activity training. Ask about the next shift and how to record your time.",
+    "interests": [
+      "Nature & animals"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -402,53 +1636,11 @@
       "York"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Support York Region Nature Collaborative walks and events for families and educators. Set up equipment, check people in and help with activities. Confirm shift times and how to record them."
-  },
-  {
-    "schemaVersion": 1,
-    "id": "newmarket-chess-mentor",
-    "listingKind": "role",
-    "pathway": "volunteer",
-    "title": "Teach chess to kids",
-    "provider": "Newmarket Library",
-    "sourceUrl": "https://www.newmarketpl.ca/community/volunteering",
-    "checkedAt": "2026-12-12T06:35:00Z",
-    "reviewStatus": "approved",
-    "audience": {
-      "context": "teen",
-      "grades": [
-        7,
-        8,
-        9,
-        10,
-        11,
-        12
-      ],
-      "original": "Students in Grades 7–12 can help run the children’s chess program.",
-      "restrictions": [
-        "Know how to play chess and be comfortable guiding children.",
-        "Complete the library orientation before starting."
-      ]
-    },
-    "cost": {
-      "status": "unknown",
-      "original": "The library does not specify volunteer fees. Confirm any costs and transportation before joining.",
-      "requiredCosts": []
-    },
-    "availability": {
-      "status": "open",
-      "original": "Teen applications are open for 2026–27. Applications stay on file for up to six months. A place depends on an opening.",
-      "conflicting": false
-    },
-    "hours": {
-      "status": "provider-stated",
-      "original": "The library offers community involvement hours. Confirm the hours it will document for this role."
-    },
-    "regions": [
-      "York"
-    ],
-    "delivery": "in-person",
-    "commitmentOriginal": "At least two hours per shift, twice a month. Set up the room, demonstrate strategies and help tidy up."
+    "commitmentOriginal": "Support York Region Nature Collaborative walks and events for families and educators. Set up equipment, check people in and help with activities. Confirm shift times and how to record them.",
+    "interests": [
+      "Nature & animals",
+      "Leadership"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -486,7 +1678,10 @@
       "York"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "At least two hours a week for ten weeks. Use games and reading activities to build a child’s confidence."
+    "commitmentOriginal": "At least two hours a week for ten weeks. Use games and reading activities to build a child’s confidence.",
+    "interests": [
+      "Tutoring"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -524,7 +1719,10 @@
       "York"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Meet every second Tuesday from 6 to 7 pm. Help lead games, crafts and discussions at the library."
+    "commitmentOriginal": "Meet every second Tuesday from 6 to 7 pm. Help lead games, crafts and discussions at the library.",
+    "interests": [
+      "Leadership"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -568,7 +1766,10 @@
       "York"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Meet at the library once a week for ten weeks. Each visit lasts an hour."
+    "commitmentOriginal": "Meet at the library once a week for ten weeks. Each visit lasts an hour.",
+    "interests": [
+      "Tutoring"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -605,7 +1806,10 @@
       "York"
     ],
     "delivery": "virtual",
-    "commitmentOriginal": "Create and send an original piece about what school nutrition means to you. Agree on a task and timeline first."
+    "commitmentOriginal": "Create and send an original piece about what school nutrition means to you. Agree on a task and timeline first.",
+    "interests": [
+      "Art & media"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -650,7 +1854,10 @@
       "Halton"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Help staff set up, guide children through crafts and clear the room. Programs run on school breaks and PA days. Confirm your shift."
+    "commitmentOriginal": "Help staff set up, guide children through crafts and clear the room. Programs run on school breaks and PA days. Confirm your shift.",
+    "interests": [
+      "Art & media"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -697,7 +1904,10 @@
       "Halton"
     ],
     "delivery": "virtual",
-    "commitmentOriginal": "At least one hour each week. Help a child in Grades 1–8 with English, math, science or Mandarin, individually or in a small group."
+    "commitmentOriginal": "At least one hour each week. Help a child in Grades 1–8 with English, math, science or Mandarin, individually or in a small group.",
+    "interests": [
+      "Tutoring"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -745,7 +1955,10 @@
       "Halton"
     ],
     "delivery": "hybrid",
-    "commitmentOriginal": "Choose scheduled events that fit your availability. Welcome families, lead activities, help with setup or moderate online workshop chats."
+    "commitmentOriginal": "Choose scheduled events that fit your availability. Welcome families, lead activities, help with setup or moderate online workshop chats.",
+    "interests": [
+      "Community care"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -784,7 +1997,12 @@
       "Toronto"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Up to two hours per session. Ask the branch about its schedule."
+    "commitmentOriginal": "Up to two hours per session. Ask the branch about its schedule.",
+    "interests": [
+      "Technology",
+      "Tutoring",
+      "Community care"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -821,7 +2039,10 @@
       "Toronto"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "One hour each week for at least six months."
+    "commitmentOriginal": "One hour each week for at least six months.",
+    "interests": [
+      "Tutoring"
+    ]
   },
   {
     "schemaVersion": 1,
@@ -858,7 +2079,10 @@
       "Toronto"
     ],
     "delivery": "in-person",
-    "commitmentOriginal": "Two meetings a month, about two to four hours in total."
+    "commitmentOriginal": "Two meetings a month, about two to four hours in total.",
+    "interests": [
+      "Leadership"
+    ]
   },
   {
     "schemaVersion": 1,

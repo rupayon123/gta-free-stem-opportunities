@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getCuratedYouthCatalogue } from "./curatedCatalogue";
-import { evaluateYouthListing } from "./model";
+import { evaluateYouthListing, parseYouthListing, volunteerInterests } from "./model";
 import { hasLegacyTeenFilterParams, preserveTeenActivityView } from "../explorerFilterParams";
 
 import { blankStudentFilters, studentResults } from "./studentResults";
@@ -11,8 +11,14 @@ test("reviewed content never counts a programme intake or directory as an indivi
   const catalogue = getCuratedYouthCatalogue();
   assert.equal(catalogue.state, "ready"); assert(catalogue.listings.length >= 40);
   const decisions = catalogue.listings.map(row => evaluateYouthListing(row, { now }));
-  assert.deepEqual(catalogue.listings.filter((_, i) => decisions[i].verifiedFreeRoles).map(row => row.id), ["toronto-cares-market"]);
-  assert.equal(catalogue.listings.filter(row => row.listingKind === "role").length, 20);
+  const freeRoles = catalogue.listings.filter((_, i) => decisions[i].verifiedFreeRoles);
+  for (const id of ["toronto-cares-market", "earth-rangers-teen-community-science", "cyber-seniors-online-mentor",
+    "uplus-web-accessibility", "uplus-program-activities", "uplus-media"]) assert(freeRoles.some(row => row.id === id));
+  assert(freeRoles.every(row => row.listingKind === "role" && row.cost.status === "no-fee-evidence" && row.availability.status === "open"));
+  const roles = catalogue.listings.filter(row => row.listingKind === "role");
+  assert(roles.length >= 47);
+  assert(roles.every(row => row.pathway === "volunteer" && row.interests?.length && row.commitmentOriginal));
+  assert.deepEqual(new Set(roles.flatMap(row => row.interests)), new Set(volunteerInterests));
   assert.equal(decisions.filter(row => row.verifiedFreePrograms).length, 6);
   assert.equal(decisions.filter(row => row.directorySection).length, 1);
   assert(decisions.every(row => !row.mapPin && !row.schoolApproved && row.autoCredit === 0));
@@ -68,7 +74,10 @@ test("school hours, age, format and region narrow organizer records independentl
   assert(!find({grade:"12"}).some(row => row.id === "ofah-virtual-conservation-session-a-2027"));
   assert(find({grade:"10",delivery:"virtual"}).some(row => row.id === "ofah-virtual-conservation-session-a-2027"));
   assert(find({hoursOnly:true}).every(row => row.hours.status === "provider-stated"));
-  assert.deepEqual(find({freeOnly:true}).map(row => row.id), ["toronto-cares-market","yres-volunteer-success-program"]);
+  const free = find({freeOnly:true});
+  assert(free.some(row => row.id === "yres-volunteer-success-program"));
+  assert(free.every(row => row.cost.status === "no-fee-evidence"));
+  assert(!free.some(row => row.id === "stabl-elm-coding"), "Free training alone is insufficient");
   assert.equal(find({age:"14.2"}).length,0);
 });
 
@@ -85,4 +94,45 @@ test("expired reviews show separate contacts only, never closed, future, conflic
   assert.equal(check({...row,availability:{...row.availability,closesAt:now}}).previous.length,0);
   assert.equal(studentResults(rows,"volunteer",later,{...blankStudentFilters, freeOnly:true}).previous.length,0);
   assert(!studentResults(rows, "learning", "2026-12-15T22:00:00Z", blankStudentFilters).matches.some(x => x.row.id.startsWith("uhn-")));
+});
+
+test("student interests combine with eligibility, source evidence, hours and intake", () => {
+  const rows = getCuratedYouthCatalogue().listings;
+  const get = (filter: Partial<typeof blankStudentFilters>) =>
+    studentResults(rows, "volunteer", now, {...blankStudentFilters, ...filter});
+  const ids = (filter: Partial<typeof blankStudentFilters>) => get(filter).matches.map(({row}) => row.id);
+  assert(ids({interest:"Nature & animals",query:"volunteer with animals",age:"15",hoursOnly:true}).includes("twc-wildlife-support"));
+  assert(!ids({query:"wildlife",age:"14"}).includes("twc-wildlife-support"));
+  assert(ids({query:"coding", grade:"10", interest:"Technology"}).includes("stabl-elm-coding"));
+  assert(!ids({interest:"Technology", accepting:true}).includes("richmond-hill-observatory"));
+  assert(ids({query:"space",region:"York"}).includes("richmond-hill-observatory"));
+  assert(ids({interest:"Art & media",delivery:"virtual",grade:"8",hoursOnly:true}).includes("ripple-wave-blog"));
+  assert(!ids({interest:"Art & media",grade:"7"}).includes("ripple-wave-blog"));
+  assert(!ids({interest:"Sports & recreation",age:"15"}).includes("toronto-marathon-info-2027"));
+  for (const topic of volunteerInterests) {
+    const sample = ids({interest: topic,age:"16"});
+    assert(sample.length && new Set(sample).size === sample.length);
+    assert.equal(sample.length, get({interest:"Technology",age:"16"}).totals.get(topic));
+  }
+  for (const region of ["Toronto","York","Peel","Durham","Halton"]) {
+    assert(get({region}).matches.some(({row}) => row.listingKind === "role" &&
+        !row.interests?.includes("Food support") && row.regions?.length === 1));
+  }
+  for (const interests of [[], ["Art"], ["Tutoring","Tutoring"], "Technology"]) {
+    assert.throws(() => parseYouthListing({...rows[0],interests}));
+  }
+  const old = studentResults(rows,"volunteer","2027-01-16T17:00:00Z",{...blankStudentFilters,accepting:true});
+  assert.equal(old.matches.length + old.previous.length,0);
+});
+
+test("first results include practical fee-confirmed choices outside food service", () => {
+  const rows = getCuratedYouthCatalogue().listings;
+  const get = (patch: Partial<typeof blankStudentFilters>) => studentResults(rows, "volunteer", now,
+    {...blankStudentFilters,freeOnly:true,hoursOnly:true,...patch}).matches.map(({row}) => row.id);
+  assert(get({age:"13",interest:"Nature & animals"}).includes("earth-rangers-teen-community-science"));
+  assert(!get({age:"12"}).includes("earth-rangers-teen-community-science"));
+  assert(get({region:"York",interest:"Technology",age:"14"}).includes("uplus-web-accessibility"));
+  assert(!get({region:"Halton"}).includes("uplus-web-accessibility"));
+  assert(get({delivery:"virtual",interest:"Tutoring"}).includes("cyber-seniors-online-mentor"));
+  assert.equal(get({query:"volunteering with animals",age:"13"}).length,1);
 });

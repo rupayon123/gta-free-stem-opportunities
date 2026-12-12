@@ -4,14 +4,22 @@ The [student page](https://gta-free-stem.pages.dev/high-school/) opens with four
 
 ## How listings work
 
-The December 12, 2026 review covers 20 individual roles, two volunteer programs, one directory and one school guide. There are five learning options, six leadership and career options and five scholarship and funding resources. These are counts at review time. Organizers can change dates and availability.
+The December 12, 2026 review covers 47 individual roles, two volunteer programs, one directory and one school guide. There are five learning options, six leadership and career options and five scholarship and funding resources. These are counts at review time. Organizers can change dates and availability.
 
-- Use the search box on a section to find words such as “chess”, “food” or “tutoring”. Age and grade are independent. If the organizer gives no limit, the results keep the listing so students can check.
-- “Mentions volunteer hours” applies to entries with a statement about hours from the organizer. “Confirmed free only” requires reviewed evidence of no required fee and open or upcoming status. An invitation to apply does not guarantee a shift, school credit or zero expenses.
+- Choose an interest or search for a skill or activity such as “coding”, “wildlife” or “tutoring”. Interest counts include volunteer programs where tagged. A role can cover multiple interests and appears once in its section. Age and grade are independent. If the organizer gives no limit, the results keep the listing so students can check.
+- “Taking applications” excludes uncertain or upcoming intakes. “Mentions volunteer hours” applies to entries with a statement about hours from the organizer. “Confirmed free only” requires reviewed evidence of no required fee and open or upcoming status. An invitation to apply does not guarantee a shift, school credit or zero expenses.
 - The [Toronto Cares FAQ](https://toronto-cares.ca/faqs) documents expenses and signatures for the [Friday market](https://toronto-cares.ca/volunteer-opportunities). The [Ontario guide](https://www.ontario.ca/page/get-your-high-school-volunteer-hours) explains school requirements. Check eligibility and get the required forms before you start.
 - Each row in [the student catalogue](../lib/highSchool/curatedListings.json) includes an organizer link and review date. The existing publisher warns maintainers after 21 days. At 30 days the availability review expires. Previously approved organizer contacts can remain in their own section without opportunity claims. Closed, conflicting, held and future-dated records are withheld.
 - When rechecking a source, review the age and grade range, prerequisites, region, format, cost, commitment, deadlines and school-hours wording before changing the review date. An HTTP success alone cannot renew a record.
 - English is currently used for the student content. The regular catalogue and saved teen activity filters are separate.
+
+## Updating the volunteer catalogue
+
+[Organizer review notes](research/high-school/volunteer-review.md) document sources and exclusions. Eight public organizer pages are compared to a reviewed baseline during the existing scheduled refresh in the 12–18 UTC window. The job summary flags changes to headings, eligibility, costs and applications. A change or failed fetch requires investigation. It cannot add an opening, close one or renew a review. The general ageing warning applies to the entire guide.
+
+Run `python3 -B scripts/test-volunteer-source-review.py` for offline checks or `python3 -B scripts/volunteer-source-review.py --summary` to read those eight sources. After checking the actual changes and editing the affected records, use `--fingerprints` to obtain new comparison values. Update only the sources reviewed.
+
+Each static build exports the public data to [student-opportunities.json](https://gta-free-stem.pages.dev/student-opportunities.json). This is a separate feed from the event map. Store public organizer details only. To withdraw a role, mark availability closed with a new evidence date and preserve the ID, provider, type, pathway and URL. Keep that row in the export so older clients can recognize the withdrawal. A new ID or changed source link may require a new native release.
 
 ## Personal hours notebook
 

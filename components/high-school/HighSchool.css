@@ -42,6 +42,11 @@
 .hs-utility-links :is(button[aria-pressed=true],button:hover,a:hover), .hs-clear:hover { text-decoration: underline; text-underline-offset: 4px; }
 .hs-current-section > h2 { font-size: clamp(1.55rem,2.6vw,2rem); margin: 0 0 14px; }
 .hs-search-row { display: flex; align-items: stretch; gap: 10px; margin-bottom: 16px; }
+.hs-filters input::placeholder { color: var(--muted); opacity: 1; }
+.hs-interest { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 800; color: var(--ink); }
+.hs-interest select { width: 16rem; background: var(--surface); color: var(--ink); flex: 1; min-width: 0; max-width: 100%;
+  padding: 8px 12px; min-height: 46px; border: 1px solid var(--control-line); border-radius: 12px; font: inherit; font-weight: 600; font-size: 1rem; }
+.hs-interest select:focus-visible { box-shadow: var(--focus); }
 .hs-search { flex: 1; display: flex; align-items: center; min-width: 0; min-height: 46px; gap: 10px; padding-inline: 14px; background: var(--surface); border: 1px solid var(--control-line); border-radius: 12px; }
 .hs-search:focus-within { box-shadow: var(--focus); }
 .hs-search svg { color: var(--muted); flex-shrink: 0; }
@@ -73,7 +78,12 @@
 .hs-result-list h4 svg { flex-shrink: 0; }
 .hs-result-list p { margin: 5px 0 0; line-height: 1.45; max-width: 77ch; }
 .hs-provider, .hs-result-list .hs-provider { color: var(--muted); font-size: .9rem; font-weight: 750; margin: 0; }
-.hs-result-list .hs-result-meta, .hs-kind { margin: 0 0 8px; font-weight: 750; font-size: .93rem; }
+.hs-place { display: block; }
+@media (min-width: 821px) {
+  .hs-place { display: inline; }
+  .hs-place::after { content: " · "; }
+}
+.hs-result-list .hs-result-meta, .hs-kind { text-wrap: balance; margin: 0 0 8px; font-weight: 750; font-size: .93rem; }
 .hs-hours-note { font-size: .93rem; color: var(--muted); }
 .hs-notice { padding: 14px 16px; border-radius: 12px; background: var(--surface-strong); margin: 16px 0; line-height: 1.5; }
 .hs-notice > p:last-child { margin-bottom: 0; }
@@ -114,6 +124,9 @@
   .hs-pathways button { min-height: 70px; padding: 10px; }
 }
 @media (max-width: 820px) {
+  .hs-search-row { flex-wrap: wrap; row-gap: 8px; }
+  .hs-interest { flex-basis: 100%; }
+  .hs-search-row .hs-interest select { width: auto; min-height: 44px; }
   .hs-discovery-layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
   .hs-search-row .hs-filter-toggle, .hs-filters .hs-show { display: inline-flex; min-height: 44px; padding: 9px 12px; box-shadow: none; }
   .hs-filters .hs-show { margin-inline-end: 18px; }

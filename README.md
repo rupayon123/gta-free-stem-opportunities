@@ -93,7 +93,11 @@ Generated translations are browsing summaries, not fully reviewed translations o
 
 [Explore the High School page](https://gta-free-stem.pages.dev/high-school/) or [read how listings are checked](docs/HIGH_SCHOOL_UI.md).
 
-Search for roles such as helping at a food market, teaching chess or helping seniors use technology. Filter by age, grade, region, format, cost or whether the organizer mentions volunteer hours. The December 12 review covers 20 roles and 20 other student listings, including programs and guidance. Availability changes. Check with the organizer before travelling.
+Try a wildlife survey, improve a website, make short videos or coach an older adult through a video call. [Find a volunteer role](https://gta-free-stem.pages.dev/volunteer-hours/) by interest, age, grade, region and format. Choose **Taking applications**, **Confirmed free only** or **Mentions volunteer hours** to narrow the list.
+
+The December 12, 2026 review covers 47 individual roles and 20 other student listings. Six roles have evidence of no participation fee. Others say **Check costs**. Travel, equipment or screening can still cost money. Multiple roles may share an application. Confirm the assignment with the organizer and get school approval before starting.
+
+[See a filtered example](docs/showcase/2026-12-12-web/technology.png) · [Check a role’s requirements](docs/showcase/2026-12-12-web/eligibility.png) · [Review organizer sources](docs/research/high-school/volunteer-review.md)
 
 The hours notebook stores actual minutes in this browser's IndexedDB, supports explicit edits and deletion, protects against conflicting tab edits, and exports personal CSV records. It has no account or cross-device sync and does not award or certify community hours. Confirm activities with your school before starting. Save or export errors stay visible, with drafts retained. The new web guide does not imply the same feature has shipped in the native apps.
 

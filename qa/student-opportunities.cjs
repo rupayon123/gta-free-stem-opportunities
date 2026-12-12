@@ -100,6 +100,26 @@ async function exercise(page, phone) {
   const hours = page.locator("#hs-hours-only");
   const query = page.locator("#hs-query");
   const result = id => page.locator(rows + '[data-listing-id="' + id + '"]');
+  const interest = page.locator("#hs-interest");
+  await interest.selectOption("Nature & animals");
+  await query.fill("wildlife");
+  const wildlife = "twc-wildlife-support";
+  await result(wildlife).waitFor();
+  await age.fill("14");
+  await result(wildlife).waitFor({ state: "detached" });
+  await age.fill("15");
+  await result(wildlife).waitFor();
+  await query.fill("");
+  await interest.selectOption("Technology");
+  const accepting = page.locator("#hs-accepting");
+  await accepting.check();
+  const tech = await resultIds(page);
+  assert(tech.length && tech.every(id => byId.get(id)?.interests?.includes("Technology") &&
+      byId.get(id)?.availability.status === "open"), "Only technology intakes");
+  await checkWidth(page, "Technology and intake");
+  await accepting.uncheck();
+  await interest.selectOption("");
+  await age.fill("");
   await result(seniors).waitFor();
   await age.fill("18");
   await result(seniors).waitFor({ state: "detached" });

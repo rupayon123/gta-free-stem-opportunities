@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { ArrowUpRight, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
-import type { Pathway, YouthListing } from "@/lib/highSchool/model";
+import { volunteerInterests, type Pathway, type YouthListing } from "@/lib/highSchool/model";
 import { blankStudentFilters, studentRegions, studentResults, type StudentFilters } from "@/lib/highSchool/studentResults";
 import { YouthListingDetail } from "./YouthListingDetail";
 
@@ -19,18 +19,18 @@ export function HighSchoolDiscovery({ listings, pathway, now, catalogueState }: 
   const resultButtons = useRef(new Map<string, HTMLButtonElement>());
   const results = useRef<HTMLDivElement>(null);
   const isVolunteer = pathway === "volunteer";
-  const { validAge, matches, previous } = useMemo(() => studentResults(listings, pathway, now, filters), [listings, pathway, now, filters]);
+  const { validAge, matches, totals, previous } = useMemo(() => studentResults(listings, pathway, now, filters), [listings, pathway, now, filters]);
   const update = (patch: Partial<StudentFilters>) => setFilters(old => ({ ...old, ...patch }));
   const count = matches.length;
   const active = Object.entries(filters).filter(([key, value]) => key !== "query" && value).length;
   const reset = () => { setFilters(blankStudentFilters); document.getElementById("hs-query")?.focus(); };
   const goToResults = () => { setFiltersOpen(false); requestAnimationFrame(() => results.current?.focus()); };
-  if (selected) return <YouthListingDetail listing={selected} now={now} onBack={() => {
+  if (selected && matches.some(item => item.row.id === selected.id)) return <YouthListingDetail listing={selected} now={now} onBack={() => {
     setSelected(null);
     requestAnimationFrame(() => (resultButtons.current.get(selected.id) ?? results.current)?.focus());
   }} />;
 
-  const upcoming = matches.filter(({ decision }) => decision.freeBadge && decision.effectiveStatus === "upcoming");
+  const upcoming = matches.filter(({ decision }) => decision.effectiveStatus === "upcoming");
   const grouping = matches.filter(item => !upcoming.includes(item));
   const roles = grouping.filter(({row}) => row.listingKind === "role");
   const programs = grouping.filter(({row}) => row.listingKind === "program" || row.listingKind === "event");
@@ -43,15 +43,18 @@ export function HighSchoolDiscovery({ listings, pathway, now, catalogueState }: 
       <ul className="hs-result-list">{rows.map(({ row, decision }) => {
         const resource = row.listingKind === "resource" || row.listingKind === "provider-directory";
         const cost = decision.costLabel === "Required cost" ? "Cost required" :
-          decision.costLabel === "Cost unknown" ? "Check costs" : "Free";
+          decision.costLabel === "Cost unknown" ? "Check costs" : isVolunteer ? "No fee" : "Free";
         const place = location(row);
-        const status = decision.effectiveStatus === "open" ? (isVolunteer ? "Accepting applications" : "Open") :
+        const status = decision.effectiveStatus === "open" ? (isVolunteer ? "Taking applications" : "Open") :
           decision.effectiveStatus === "upcoming" ? decision.statusLabel : "Check availability";
         return <li key={row.id} data-listing-id={row.id}>
           <p className="hs-provider">{row.provider}</p>
           <h4><button type="button" ref={element => { if (element) resultButtons.current.set(row.id, element); else resultButtons.current.delete(row.id); }}
             onClick={() => setSelected(row)}>{row.title}<ChevronRight aria-hidden="true" size={21} /></button></h4>
-          {!resource && <p className="hs-result-meta">{place}{place && " · "}{status} · {cost}</p>}
+          {!resource && <p className="hs-result-meta">
+            {place && <span className="hs-place">{place}</span>}
+            <span>{status} · {cost}</span>
+          </p>}
           <p>{row.audience.original}</p>
           {row.commitmentOriginal && <p>{row.commitmentOriginal}</p>}
           {row.hours.status === "provider-stated" && <p className="hs-hours-note">{row.hours.original}</p>}
@@ -61,10 +64,17 @@ export function HighSchoolDiscovery({ listings, pathway, now, catalogueState }: 
   }
   return <div className="hs-discovery" lang="en">
     <div className="hs-search-row">
+      {isVolunteer && <label className="hs-interest">
+        <span>Interest</span>
+        <select id="hs-interest" value={filters.interest} onChange={event => update({interest:event.target.value as StudentFilters["interest"]})}>
+          <option value="">All interests</option>
+          {volunteerInterests.map(topic => <option key={topic} value={topic}>{topic} ({totals.get(topic) ?? 0})</option>)}
+        </select>
+      </label>}
       <label className="hs-search"><Search size={19} aria-hidden="true" />
         <span className="sr-only">Search this section</span>
         <input id="hs-query" type="search" value={filters.query} onChange={event => update({query:event.target.value})}
-          placeholder={isVolunteer ? "Find a role" : "Search"} />
+          placeholder={isVolunteer ? "Search roles" : "Search"} />
       </label>
       <button type="button" className="soft-button hs-filter-toggle" aria-expanded={filtersOpen}
         aria-controls="hs-filters" onClick={() => setFiltersOpen(value => !value)}><SlidersHorizontal size={18} aria-hidden="true" />Filters{active ? " (" + active + ")" : ""}</button>
@@ -80,6 +90,7 @@ export function HighSchoolDiscovery({ listings, pathway, now, catalogueState }: 
         <label>Region<select id="hs-region" value={filters.region} onChange={e => update({region:e.target.value})}><option value="">All regions</option>{studentRegions.map(r => <option key={r}>{r}</option>)}</select></label>
         <label>Where<select id="hs-delivery" value={filters.delivery} onChange={e => update({delivery:e.target.value})}><option value="">Any format</option><option value="in-person">In person</option><option value="virtual">Online</option></select></label>
         {filters.delivery && <p>Some options combine online and in-person work.</p>}
+        {isVolunteer && <label className="hs-check"><input type="checkbox" id="hs-accepting" checked={filters.accepting} onChange={e => update({accepting:e.target.checked})} />Taking applications</label>}
         {isVolunteer && <label className="hs-check"><input type="checkbox" id="hs-hours-only" checked={filters.hoursOnly} onChange={e => update({hoursOnly:e.target.checked})} />Mentions volunteer hours</label>}
         <label className="hs-check"><input type="checkbox" id="hs-free-only" checked={filters.freeOnly} onChange={e => update({freeOnly:e.target.checked})} />Confirmed free only</label>
         <button type="button" className="primary-button hs-show" onClick={goToResults}>Show {count} {count === 1 ? "result" : "results"}</button>
