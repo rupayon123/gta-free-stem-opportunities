@@ -1,4 +1,5 @@
 import "server-only";
+import { withPublishedLibraryAges } from "./libraryOpportunityClassification";
 import { publicationSnapshotTime, sourceOpportunities } from "./data";
 import { generatedLibraryOpportunities } from "./generatedLibraryOpportunities";
 import { publicOpportunities } from "./opportunityStatus";
@@ -8,7 +9,7 @@ export const programSiteUrl = "https://gta-free-stem.pages.dev";
 
 // This server-rendered directory is a published snapshot. The interactive
 // browser keeps applying the current clock after a page has been published.
-const publishedPrograms = new Map([...sourceOpportunities, ...generatedLibraryOpportunities].map((program) => [program.id, program]));
+const publishedPrograms = new Map([...sourceOpportunities, ...generatedLibraryOpportunities.map(withPublishedLibraryAges)].map((program) => [program.id, program]));
 export const publicProgramPages = publicOpportunities([...publishedPrograms.values()], publicationSnapshotTime()).sort(
   (a, b) => Date.parse(a.startDate) - Date.parse(b.startDate) || a.id.localeCompare(b.id)
 );

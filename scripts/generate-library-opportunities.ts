@@ -2,6 +2,7 @@ import { attachReviewedTplProgramPolicy, tplProgramSupportObservation } from "..
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
+  gradesFromAges,
   inferLibraryOpportunityAges,
   inferLibraryOpportunityCategory,
   isLibraryOpportunityStemRelevant
@@ -282,13 +283,6 @@ function inferCommunityFocus(item: RssItem): CommunityFocus[] {
   if (text.includes("girls") || text.includes("women")) focus.push("Girls/women-focused");
   if (text.includes("black")) focus.push("Black-focused");
   return Array.from(new Set(focus));
-}
-
-function gradesFromAges(min: number, max?: number) {
-  if (max === undefined || max < 4) return [];
-  const gradeMin = Math.max(0, min - 5);
-  const gradeMax = Math.max(0, Math.min(12, max - 5));
-  return Array.from({ length: gradeMax - gradeMin + 1 }, (_value, index) => String(gradeMin + index));
 }
 
 function slug(value: string) {

@@ -1,3 +1,4 @@
+import { withPublishedLibraryAges } from "../lib/libraryOpportunityClassification";
 import assert from "node:assert/strict";
 import { accessibilityExportFields } from "../lib/accessibilitySupport";
 import { attachReviewedTplProgramPolicy, tplProgramSupportObservation } from "../lib/accessibility/reviewedPolicies";
@@ -144,7 +145,7 @@ export function partitionLibraryCatalog(rows: readonly Opportunity[], collection
     sources: collectionHealth.sources.map((source) => ({ ...source, acceptedListings: core.filter((row) => row.organization === source.organization).length }))
   };
   const coreIds = new Set(core.map((row) => row.id));
-  const expanded = eligible.filter((row) => !coreIds.has(row.id)).map(browserRow);
+  const expanded = eligible.filter((row) => !coreIds.has(row.id)).map(withPublishedLibraryAges).map(browserRow);
   ensure(core.length + expanded.length === eligible.length, "partition omitted or duplicated eligible rows");
   const catalog = { schemaVersion: 1 as const, generatedAt: collectionHealth.generatedAt, sourceHealth: { library: collectionHealth }, count: expanded.length, opportunities: expanded };
   return { core, coreHealth, collectionHealth, catalog, eligibleCount: eligible.length, excludedUnavailableCount: rows.length - eligible.length };

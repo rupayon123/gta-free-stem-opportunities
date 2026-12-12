@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { inferLibraryOpportunityAges } from "../lib/libraryOpportunityClassification";
+import { inferLibraryOpportunityAges, withPublishedLibraryAges } from "../lib/libraryOpportunityClassification";
 import { verifyLibraryRssCache } from "./library-rss-cache-regression";
 import { assertCompleteLibraryPagination, fetchFeed, inferCategory, normalizeDate, parseItems, shouldInclude, toOpportunity, type LibraryFeed, type RssItem } from "./generate-library-opportunities";
 
@@ -82,6 +82,19 @@ assert.equal(normalizeDate("2026-02-30T14:00:00Z"), undefined, "A timezone does 
 assert.equal(normalizeDate("2026-02-30T14:00:00-05:00"), undefined);
 assert.throws(() => toOpportunity(withEvent({ startDate: "" }), feed), /invalid source start date/);
 const audience = (description: string, categories: string[] = ["Infants"]) => inferLibraryOpportunityAges({ title: "Library program", description, categories });
+const mixedChildren = ["Preschool Children (0-5)", "School Age Children (6-12)"];
+const archived = { ...converted, id: "tpl-rss-test", title: "Scavenger Hunt", description: "For children aged 4 to 12 years.",
+  tags: mixedChildren, ageMin: 0, ageMax: 12, ages: { min: 0, max: 12 } };
+const corrected = withPublishedLibraryAges(archived);
+assert.deepEqual(corrected.ages, { min: 4, max: 12 });
+assert.equal(corrected.ageMin, 4);
+assert.equal(archived.ageMin, 0, "Never mutate the accepted snapshot.");
+assert.equal(withPublishedLibraryAges(corrected), corrected);
+assert.deepEqual(audience("This program is intended for children aged 4 to 12 years.", mixedChildren), { min: 4, max: 12 });
+assert.deepEqual(audience("For children aged 8-12 and their families.", mixedChildren), { min: 8, max: 12 });
+assert.deepEqual(audience("Parents of children aged 4 to 12.", ["Adult"]), { min: 18, max: undefined });
+assert.deepEqual(audience("For children aged 4-12 months.", mixedChildren), { min: 4 / 12, max: 1, ageLabel: "aged 4-12 months" });
+assert.deepEqual(audience("Read pages 4 to 12.", mixedChildren), { min: 0, max: 12 });
 assert.deepEqual(audience("For Ages 0–18 months."), { min: 0, max: 1.5, ageLabel: "Ages 0–18 months" });
 assert.deepEqual(audience("For children 6–24 months."), { min: 0.5, max: 2, ageLabel: "6–24 months" });
 assert.deepEqual(audience("Join us for stories in this program for babies, birth to 18 months, and their caregivers.", ["Preschool Children (0-5)"]), { min: 0, max: 1.5, ageLabel: "birth to 18 months" });

@@ -1,4 +1,5 @@
 export { categories, cityOptions, languagePreferenceOrder } from "./filterOptions";
+import { withPublishedLibraryAges } from "./libraryOpportunityClassification";
 import { generatedLibraryCollectionHealth, generatedLibraryOpportunities } from "./generatedCoreLibraryOpportunities";
 import { generatedDiscoveryReviewCandidates } from "./generatedDiscoveryReview";
 import type { DiscoveredOpportunity } from "./discovery";
@@ -932,7 +933,7 @@ export const sourceOpportunities: Opportunity[] = [
   ...(generatedDiscoveryReviewCandidates as DiscoveredOpportunity[]).filter(isProjectableDiscovery).map(discoveryCandidateToOpportunity)
 ];
 
-export const opportunities: Opportunity[] = sourceOpportunities.map(applyLiveStatus);
+export const opportunities: Opportunity[] = sourceOpportunities.map(withPublishedLibraryAges).map(applyLiveStatus);
 
 export const reviewQueue: ReviewItem[] = [
   ...(generatedDiscoveryReviewCandidates as DiscoveredOpportunity[]).filter(row => !isProjectableDiscovery(row)).map(row => ({

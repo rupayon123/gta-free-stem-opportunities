@@ -1,4 +1,4 @@
-import type { Category } from "./types";
+import type { Category, Opportunity } from "./types";
 
 export type LibraryOpportunityClassificationInput = {
   title: string;
@@ -103,6 +103,24 @@ export function isLibraryOpportunityStemRelevant(input: LibraryOpportunityClassi
   return titleStemSignals.test(title) || descriptionHasStemEvidence;
 }
 
+export function gradesFromAges(min: number, max?: number) {
+  if (max === undefined || max < 4) return [];
+  const gradeMin = Math.max(0, min - 5);
+  const gradeMax = Math.max(0, Math.min(12, max - 5));
+  return Array.from({ length: gradeMax - gradeMin + 1 }, (_value, index) => String(gradeMin + index));
+}
+
+// The web can read a previously published snapshot until the next successful
+// harvest. Use the full provider description before creating shorter excerpts.
+export function withPublishedLibraryAges(row: Opportunity): Opportunity {
+  if (!row.id.includes("-rss-") || row.ageLabel || !/\baged\s*:?\s*\d{1,2}\s*(?:-|to|–|—)\s*\d{1,2}/i.test(row.description ?? "")) return row;
+  const { min, max, ageLabel } = inferLibraryOpportunityAges({
+    title: row.title, description: row.description ?? "", categories: row.tags
+  });
+  if (ageLabel || max === undefined || (min === row.ages.min && max === row.ages.max)) return row;
+  return { ...row, ageMin: min, ageMax: max, ages: { min, max }, grades: gradesFromAges(min, max) };
+}
+
 /**
  * Prefer a valid explicit age range, then fall back to structured audience
  * categories when a source publishes malformed prose such as "ages 6-1".
@@ -118,7 +136,7 @@ export function inferLibraryOpportunityAges(
   // years. A course lasting 6-24 months is not an infant audience restriction.
   if (!adultsOnly) {
     for (const [value, structured] of [[input.title, false], [input.categories.join(" "), true], [input.description, false]] as const) {
-      const ranges = value.matchAll(/\b(?:ages?\s*:?\s*)?(birth|\d{1,3}(?:\.\d+)?)\s*(months?|mos?\.?|years?|yrs?\.?)?\s*(?:-|to|through|–|—)\s*(\d{1,3}(?:\.\d+)?)\s*(months?|mos?\.?|years?|yrs?\.?)(?!\w)/gi);
+      const ranges = value.matchAll(/\b(?:age[sd]?\s*:?\s*)?(birth|\d{1,3}(?:\.\d+)?)\s*(months?|mos?\.?|years?|yrs?\.?)?\s*(?:-|to|through|–|—)\s*(\d{1,3}(?:\.\d+)?)\s*(months?|mos?\.?|years?|yrs?\.?)(?!\w)/gi);
       for (const match of ranges) {
         const context = value.slice(Math.max(0, (match.index ?? 0) - 70), match.index);
         const audience = structured || match[1].toLowerCase() === "birth" || /\bage/i.test(match[0]) ||
@@ -132,7 +150,7 @@ export function inferLibraryOpportunityAges(
       }
     }
   }
-  const explicitRange = text.match(/ages?\s*:?\s*(\d{1,2})\s*(?:-|to|–|—)\s*(\d{1,2})/);
+  const explicitRange = text.match(/\bage[sd]?\s*:?\s*(\d{1,2})\s*(?:-|to|–|—)\s*(\d{1,2})(?!\d|\.\d)/);
   if (explicitRange) {
     const min = Number(explicitRange[1]);
     const max = Number(explicitRange[2]);
