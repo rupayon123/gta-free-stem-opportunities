@@ -6,6 +6,7 @@ export function LegalFooter() {
       <nav aria-label="Program directory, legal and support links">
         <a href="/programs/">Program directory</a>
         <a href="/support/">Support</a>
+        <a href={legalConfig.reportUrl}>Report an issue</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/terms/">Terms of Use</a>
         <a href="/frontend-notices.txt">Credits</a>

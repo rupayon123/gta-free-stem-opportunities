@@ -15,13 +15,14 @@ export default function SupportPage() {
         <p className="beta-pill">No-cost public support</p>
         <h1 id="support-title">Support</h1>
         <p>
-          Get help with GTA FREE STEM, report a broken listing, or start a privacy request through the project's
-          public GitHub issue tracker. Use it only for information that is safe to post publicly.
+          Report an app problem, suggest an improvement, or flag a broken listing through the project support form.
+          You can also use the public GitHub tracker for open-source issues.
         </p>
         <div className="hero-actions">
-          <a className="primary-button" href={legalConfig.supportIssueUrl}>
-            Open a support ticket
+          <a className="primary-button" href={legalConfig.reportUrl}>
+            Report an issue
           </a>
+          <a className="soft-button" href={legalConfig.supportIssueUrl}>Open a public GitHub issue</a>
           <a className="soft-button" href="/accessibility-support/">
             Accessibility guide
           </a>
@@ -40,14 +41,12 @@ export default function SupportPage() {
         </section>
 
         <section className="legal-warning" aria-labelledby="public-ticket-warning">
-          <h2 id="public-ticket-warning">Support tickets are public</h2>
+          <h2 id="public-ticket-warning">What to include in a ticket</h2>
           <p>
             Do not include passwords, login codes, precise location, home or school address, phone number, birth date,
-            medical details, a child's identity, or any other sensitive information. For a private matter, post no
-            details; open only a general ticket asking the publisher to provide a private contact method. GitHub
-            requires its own account for ticket creation and applies its own terms and privacy statement. Ticket text,
-            attachments, timestamps, and the GitHub profile that submits them are public and can be read by the
-            publisher and anyone else.
+            medical details, a child's identity, or any other sensitive information. The project support form sends
+            reports to the publisher's ticket inbox. If you choose GitHub, your ticket and GitHub profile are public.
+            GitHub requires an account and applies its own terms and privacy statement.
           </p>
         </section>
 
@@ -62,7 +61,8 @@ export default function SupportPage() {
           ) : (
             <p>
               Public App Store release is blocked until the release owner configures a dedicated monitored support
-              email. The public GitHub ticket route above remains available only for non-sensitive requests.
+              email. For a private matter, use the support form to ask for a private contact method. Keep the details
+              out of your request.
             </p>
           )}
         </section>

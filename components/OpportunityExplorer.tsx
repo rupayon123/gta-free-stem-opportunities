@@ -65,9 +65,9 @@ function freeProgramNote(item: Opportunity) {
 function originalSummary(item: Opportunity, language: LanguageCode) { return language === "en" || Boolean(item.ageLabel) || item.category === "Library & Community"; }
 function ageRange(item: Opportunity) { if (item.ageLabel) return item.ageLabel.replace(/^ages?\s*/i, ""); return item.ages.max ? `${item.ages.min}–${item.ages.max}` : `${item.ages.min}+`; }
 function reportUrl(item: Opportunity) {
-  const url = new URL(legalConfig.supportIssueUrl);
-  url.searchParams.set("title", `Listing update: ${item.title}`);
-  url.searchParams.set("listing", item.registrationUrl);
+  const url = new URL(legalConfig.reportUrl);
+  const listing = new URL(`/programs/${encodeURIComponent(item.id)}/`, legalConfig.siteUrl);
+  url.searchParams.set("context", listing.href);
   return url.href;
 }
 

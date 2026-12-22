@@ -284,7 +284,14 @@ export default function PrivacyPage() {
             policy before giving it personal information, especially information about a child.
           </p>
           <p>
-            Support opens GitHub's public issue tracker. If you choose to submit a ticket, its text, attachments,
+            When you submit a report through the project support form, the publisher receives your report, the
+            selected project and platform, and your contact email if you choose to include one. The publisher uses
+            reports to answer requests, troubleshoot the service, and correct the directory. Do not send sensitive
+            information, including information about a child. Use your ticket reference when contacting the
+            publisher about a report.
+          </p>
+          <p>
+            If you choose GitHub's public issue tracker instead, the ticket's text, attachments,
             timestamps, and the GitHub profile that submits it are public and are received by the publisher. The
             publisher uses that information only to answer the request, correct the directory, troubleshoot the
             Service, address safety or abuse, and maintain a support record. GitHub stores and processes the ticket
