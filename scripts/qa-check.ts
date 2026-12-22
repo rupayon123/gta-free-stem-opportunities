@@ -19,6 +19,7 @@ import {
   sourceOpportunities
 } from "../lib/data";
 import { languageMeta, t, translatedSummary } from "../lib/i18n";
+import { legalConfig } from "../lib/legal";
 import { generatedDiscoveryReviewCandidates } from "../lib/generatedDiscoveryReview";
 import { generatedLibraryOpportunities as allLibraryOpportunities } from "../lib/generatedLibraryOpportunities";
 import {
@@ -75,7 +76,8 @@ for (const requiredPrivacyTopic of [
   "Public feed services and technical request data",
   "Coarse Location",
   "Other Diagnostic Data",
-  "Support opens GitHub's public issue tracker",
+  "submit a report through the project support form",
+  "GitHub's public issue tracker",
   "Your choices, consent withdrawal, and deletion",
   "Children and families",
   "Changes and contact"
@@ -91,8 +93,17 @@ for (const requiredTermsTopic of [
 ]) {
   assert(termsSource.includes(requiredTermsTopic), `Terms of Use are missing: ${requiredTermsTopic}.`);
 }
-assert(supportSource.includes("supportIssueUrl"), "Support page must expose the configured public support route.");
-assert(supportSource.includes("Support tickets are public"), "Support page must warn that GitHub tickets are public.");
+const reportUrl = new URL(legalConfig.reportUrl);
+assert(supportSource.includes("legalConfig.reportUrl"), "Support page must expose the configured project report form.");
+assert(
+  reportUrl.origin === "https://rupayon-mission-control.rupayon123.chatgpt.site" &&
+  reportUrl.pathname === "/report" &&
+  reportUrl.searchParams.get("project") === "gta-free-stem" &&
+  reportUrl.searchParams.get("source") === "web",
+  "Project reports must open Mission Control with GTA Free STEM and the web platform selected."
+);
+assert(supportSource.includes("legalConfig.supportIssueUrl"), "Support page must expose the configured public GitHub route.");
+assert(supportSource.includes("your ticket and GitHub profile are public"), "Support page must warn that GitHub tickets are public.");
 assert(supportSource.includes("supportContactEmail"), "Support page must expose the configured direct support contact.");
 assert(supportSource.includes("Public App Store release is blocked"), "Support page must block release when direct contact is absent.");
 for (const route of ["/privacy/", "/terms/", "/support/"]) {
