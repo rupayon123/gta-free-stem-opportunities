@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { listingReportUrl } from "@/lib/legal";
 import {
   formatProgramDate,
   formatProgramDateTime,
@@ -100,6 +101,7 @@ export default async function ProgramPage({ params }: ProgramPageProps) {
             {registrationUrl && <a className="programs-primary" href={registrationUrl} rel="external">View the provider’s listing <span aria-hidden="true">↗</span></a>}
             {sourceUrl && <a className="programs-source-link" href={sourceUrl} rel="external">Original source: {program.provider}</a>}
             <p className="programs-source-check">Source last checked <time dateTime={program.lastChecked}>{formatProgramDate(program.lastChecked)}</time>. Confirm dates, spaces and eligibility before making plans.</p>
+            <a className="programs-source-link" href={listingReportUrl(program.id)} aria-haspopup="dialog">Report a listing issue</a>
             <a className="programs-secondary" href={programSearchPath(program)}>Open interactive search <span aria-hidden="true">→</span></a>
             <p className="programs-fact-note">Use the interactive directory to filter current listings and save ideas in your browser.</p>
           </aside>

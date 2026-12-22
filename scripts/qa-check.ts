@@ -19,7 +19,7 @@ import {
   sourceOpportunities
 } from "../lib/data";
 import { languageMeta, t, translatedSummary } from "../lib/i18n";
-import { legalConfig } from "../lib/legal";
+import { legalConfig, listingReportUrl } from "../lib/legal";
 import { generatedDiscoveryReviewCandidates } from "../lib/generatedDiscoveryReview";
 import { generatedLibraryOpportunities as allLibraryOpportunities } from "../lib/generatedLibraryOpportunities";
 import {
@@ -102,6 +102,19 @@ assert(
   reportUrl.searchParams.get("source") === "web",
   "Project reports must open Mission Control with GTA Free STEM and the web platform selected."
 );
+const listingReport = new URL(listingReportUrl("listing with spaces"));
+assert(
+  listingReport.searchParams.get("context") === `${legalConfig.siteUrl}/programs/listing%20with%20spaces/`,
+  "Listing reports must retain the canonical public listing URL."
+);
+assert(
+  readFileSync("app/layout.tsx", "utf8").includes('<script src="/mission-control.js" defer />'),
+  "Every exported page must load the local ticket dialog script."
+);
+for (const policyPath of ["public/_headers", "hosting/static-vercel.json"]) {
+  const connectPolicy = readFileSync(policyPath, "utf8").match(/connect-src [^;]+/)?.[0] ?? "";
+  assert(connectPolicy.split(" ").includes(reportUrl.origin), `${policyPath} must allow ticket submission to Mission Control.`);
+}
 assert(supportSource.includes("legalConfig.supportIssueUrl"), "Support page must expose the configured public GitHub route.");
 assert(supportSource.includes("your ticket and GitHub profile are public"), "Support page must warn that GitHub tickets are public.");
 assert(supportSource.includes("supportContactEmail"), "Support page must expose the configured direct support contact.");

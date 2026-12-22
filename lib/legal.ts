@@ -16,3 +16,10 @@ export const legalConfig = {
   supportContactEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ?? "",
   appleStandardEulaUrl: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
 } as const;
+
+export function listingReportUrl(id: string) {
+  const url = new URL(legalConfig.reportUrl);
+  const listing = new URL(`/programs/${encodeURIComponent(id)}/`, legalConfig.siteUrl);
+  url.searchParams.set("context", listing.href);
+  return url.href;
+}

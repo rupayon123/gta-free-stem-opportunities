@@ -19,7 +19,7 @@ export default function SupportPage() {
           You can also use the public GitHub tracker for open-source issues.
         </p>
         <div className="hero-actions">
-          <a className="primary-button" href={legalConfig.reportUrl}>
+          <a className="primary-button" href={legalConfig.reportUrl} aria-haspopup="dialog">
             Report an issue
           </a>
           <a className="soft-button" href={legalConfig.supportIssueUrl}>Open a public GitHub issue</a>

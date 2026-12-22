@@ -166,7 +166,7 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
             <a data-science-press className="soft-button" href="/support/">Get support</a>
           </div>
           <p className="quiet-note">Keep sensitive information and children’s details out of reports.</p>
-          <a href={legalConfig.reportUrl}>
+          <a href={legalConfig.reportUrl} aria-haspopup="dialog">
             {initialSurface === "support" ? "Report an accessibility issue" : "Suggest a program"}
             <ArrowRight size={16} aria-hidden="true" />
           </a>
