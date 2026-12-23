@@ -6,15 +6,27 @@ This repository contains the public website, search tools and source collectors.
 
 [Open the website](https://gta-free-stem.pages.dev/) | [iOS app](https://github.com/rupayon123/gta-free-stem-ios) | [Android app](https://github.com/rupayon123/gta-free-stem-android)
 
+## Screenshots
+
+### Desktop homepage
+
+![GTA Free STEM homepage with the science logo, Explore activities button and illustrated topics](docs/showcase/2026-12-23-preview/gta-free-stem-live-landing.jpg)
+
+### 3D neighbourhood map
+
+![Live Browse map in dark mode with raised buildings around Fairview Mall and 3D selected](docs/showcase/2026-12-23-preview/gta-free-stem-live-3d-map.jpg)
+
+### Browse on iPhone
+
+<img src="docs/showcase/2026-12-23-preview/gta-free-stem-ios-browse.jpg" width="300" alt="iPhone simulator showing the Opportunities screen with a library search, filters and a Toronto Public Library robotics result">
+
+The desktop screenshots show the live site on December 23, 2026. The iPhone Browse screenshot was captured in the native app on an iPhone simulator.
+
 ## The web experience
 
 Home starts with the original animated science logo, illustrated topics and quick city and age filters. Browse opens on a citywide map with a List switch, saved filters and optional new-event summaries. [Volunteer hours](https://gta-free-stem.pages.dev/volunteer-hours/) opens the student guide directly.
 
-| Home | Browse | Support |
-| --- | --- | --- |
-| ![Home with illustrated STEM topics and quick city and age filters](docs/showcase/2026-12-23-web/home.jpg) | ![Browse showing the activity list, search, filters and new free events control](docs/showcase/2026-12-23-web/browse.jpg) | ![Blank support ticket form with issue type, details and an optional screenshot upload](docs/showcase/2026-12-23-web/support.jpg) |
-
-Captured on the live site on December 23, 2026 in Chrome at 390 pixels wide. [Desktop Browse](docs/showcase/2026-12-23-web/desktop.jpg) · [December 12 desktop capture](docs/showcase/2026-12-12-web/desktop.png) · [Earlier screenshots](docs/showcase/2026-11-29-web/README.md)
+[Mobile web home](docs/showcase/2026-12-23-web/home.jpg) · [Mobile web Browse](docs/showcase/2026-12-23-web/browse.jpg) · [Support form](docs/showcase/2026-12-23-web/support.jpg) · [Desktop Browse](docs/showcase/2026-12-23-web/desktop.jpg) · [December 12 desktop capture](docs/showcase/2026-12-12-web/desktop.png) · [Earlier screenshots](docs/showcase/2026-11-29-web/README.md)
 
 ## What you can do
 
