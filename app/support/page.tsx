@@ -20,7 +20,7 @@ export default function SupportPage() {
         </p>
         <div className="hero-actions">
           <a className="primary-button" href={legalConfig.reportUrl} aria-haspopup="dialog">
-            Report an issue
+            Submit a ticket
           </a>
           <a className="soft-button" href={legalConfig.supportIssueUrl}>Open a public GitHub issue</a>
           <a className="soft-button" href="/accessibility-support/">
