@@ -166,11 +166,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script src="/mission-control.js" defer />
         <script
           id="gta-asset-recovery"
           dangerouslySetInnerHTML={{ __html: createAssetRecoveryScript(getDeploymentAssetOrigin()) }}
         />
+        <script src="/mission-control.js" defer />
         <meta name="geo.region" content="CA-ON" />
         <meta name="geo.placename" content="Greater Toronto Area" />
         <meta name="theme-color" content="#0d6673" />

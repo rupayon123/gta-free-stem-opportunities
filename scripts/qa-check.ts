@@ -107,10 +107,12 @@ assert(
   listingReport.searchParams.get("context") === `${legalConfig.siteUrl}/programs/listing%20with%20spaces/`,
   "Listing reports must retain the canonical public listing URL."
 );
-assert(
-  readFileSync("app/layout.tsx", "utf8").includes('<script src="/mission-control.js" defer />'),
-  "Every exported page must load the local ticket dialog script."
-);
+const rootLayout = readFileSync("app/layout.tsx", "utf8");
+const recoveryScriptPosition = rootLayout.indexOf('id="gta-asset-recovery"');
+const reportScriptPosition = rootLayout.indexOf('<script src="/mission-control.js" defer />');
+// The static exporter moves recovery ahead of loadable assets. React must expect the same order.
+assert(recoveryScriptPosition >= 0 && reportScriptPosition > recoveryScriptPosition,
+  "Every page must defer the local ticket dialog script after the startup recovery script.");
 for (const policyPath of ["public/_headers", "hosting/static-vercel.json"]) {
   const connectPolicy = readFileSync(policyPath, "utf8").match(/connect-src [^;]+/)?.[0] ?? "";
   assert(connectPolicy.split(" ").includes(reportUrl.origin), `${policyPath} must allow ticket submission to Mission Control.`);
