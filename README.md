@@ -10,11 +10,11 @@ This repository contains the public website, search tools and source collectors.
 
 Home starts with the original animated science logo, illustrated topics and quick city and age filters. Browse opens on a citywide map with a List switch, saved filters and optional new-event summaries. [Volunteer hours](https://gta-free-stem.pages.dev/volunteer-hours/) opens the student guide directly.
 
-| Home | Student opportunities | Hours notebook |
+| Home | Browse | Support |
 | --- | --- | --- |
-| ![Original animated logo, topics and quick filters](docs/showcase/2026-12-12-web/home.png) | ![Volunteer roles and student filters](docs/showcase/2026-12-12-web/students.png) | ![Personal volunteering notebook](docs/showcase/2026-12-12-web/notebook.png) |
+| ![Home with illustrated STEM topics and quick city and age filters](docs/showcase/2026-12-23-web/home.jpg) | ![Browse showing the activity list, search, filters and new free events control](docs/showcase/2026-12-23-web/browse.jpg) | ![Blank support ticket form with issue type, details and an optional screenshot upload](docs/showcase/2026-12-23-web/support.jpg) |
 
-These phone screenshots show the December 12, 2026 website in Chrome at 390 pixels wide. [Desktop view](docs/showcase/2026-12-12-web/desktop.png) · [Earlier screenshots](docs/showcase/2026-11-29-web/README.md)
+Captured on the live site on December 23, 2026 in Chrome at 390 pixels wide. [Desktop Browse](docs/showcase/2026-12-23-web/desktop.jpg) · [December 12 desktop capture](docs/showcase/2026-12-12-web/desktop.png) · [Earlier screenshots](docs/showcase/2026-11-29-web/README.md)
 
 ## What you can do
 
