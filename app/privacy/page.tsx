@@ -285,10 +285,11 @@ export default function PrivacyPage() {
           </p>
           <p>
             When you submit a report through the project support form, the publisher receives your report, the
-            selected project and platform, and your contact email if you choose to include one. The publisher uses
-            reports to answer requests, troubleshoot the service, and correct the directory. Do not send sensitive
-            information, including information about a child. Use your ticket reference when contacting the
-            publisher about a report.
+            selected project and platform, and your contact email. You can submit a ticket without an account.
+            The form requires an email address for one-way updates about your ticket. The publisher sends those
+            updates through AgentMail only when the publisher initiates them. The publisher uses reports to answer
+            requests, troubleshoot the service, and correct the directory. Do not send sensitive information,
+            including information about a child. Use your ticket reference when contacting the publisher about a report.
           </p>
           <p>
             If you choose GitHub's public issue tracker instead, the ticket's text, attachments,
