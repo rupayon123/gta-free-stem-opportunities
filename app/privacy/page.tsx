@@ -5,8 +5,8 @@ import { metadataForPage } from "../seoPages";
 
 export const metadata = metadataForPage("privacy");
 
-const privacyEffectiveDate = "October 30, 2026";
-const privacyEffectiveDateIso = "2026-10-30";
+const privacyEffectiveDate = "December 23, 2026";
+const privacyEffectiveDateIso = "2026-12-23";
 
 const appData = [
   {
@@ -69,12 +69,6 @@ const websiteData = [
     handling:
       "If you choose Near me, the browser supplies an approximate location for the current session so results can be sorted by distance. It is not sent to GTA FREE STEM.",
     control: "Deny or revoke location permission in the browser."
-  },
-  {
-    item: "Local-only forms",
-    handling:
-      "While the public production backend is not configured, correction, Community Host, and opportunity-suggestion forms—including any contact email entered—are saved only in that browser. They are not delivered to the publisher.",
-    control: "Clear this site's browser data. Do not use those forms for urgent or private requests."
   }
 ] as const;
 
@@ -115,6 +109,10 @@ export default function PrivacyPage() {
           Profiles, saves, and searches are processed locally. Services that deliver the public feed, website, and
           interactive maps receive network request information, including an IP address. Map requests also identify
           the map areas being viewed. These services have their own privacy and logging practices, described below.
+        </p>
+        <p>
+          The website counts page loads and ticket form openings without identifying visitors. See{" "}
+          <a href="#website">website data and privacy controls</a> for details.
         </p>
         <p>
           Effective: {privacyEffectiveDate} · Publisher: {legalConfig.publisherName}, {legalConfig.publisherRegion}
@@ -246,8 +244,20 @@ export default function PrivacyPage() {
         <section id="website">
           <h2>6. Public website data</h2>
           <p>
-            The current public website is a static site without a production account database or analytics SDK. It
-            does not set advertising or cross-site tracking technologies. Its current local features work as follows:
+            You can browse without an account. Each time a page loads or you open the ticket form, your browser
+            sends the website identifier and the type of event to Rupayon’s Mission Control. Reloading a page
+            counts again. Changing a filter without loading a new page does not add a page load.
+          </p>
+          <p>
+            Mission Control keeps site totals in five-minute intervals for 30 days. These counters use no
+            cookies, visitor identifiers, profiles or advertising trackers. They exclude page paths, referring
+            pages, searches, filters, location, sign-in details and ticket contents. The host receives ordinary
+            network information, including the IP address and browser headers, to handle the request.
+            The counters store no IP addresses or device details.
+          </p>
+          <p>
+            If your browser signals Global Privacy Control or Do Not Track, it skips both counts.
+            You can still browse and submit tickets. The following features keep data in your browser.
           </p>
           <dl className="legal-data-list">
             {websiteData.map((entry) => (
@@ -269,9 +279,8 @@ export default function PrivacyPage() {
             sprites. These requests expose IP and technical request metadata and identify the visible map areas.
             Browser map resources may also be cached locally. See the{" "}
             <a href="https://openfreemap.org/privacy/">OpenFreeMap Privacy Policy</a>. These providers control their
-            own log retention and privacy-request procedures. This policy and all consent and account-deletion flows
-            must be revised before any production website account, cloud save, feedback, or submission backend is
-            enabled.
+            own log retention and privacy-request procedures. The publisher will update this policy and the
+            relevant controls before adding website accounts or cloud saves.
           </p>
         </section>
 
@@ -284,8 +293,10 @@ export default function PrivacyPage() {
             policy before giving it personal information, especially information about a child.
           </p>
           <p>
-            When you submit a report through the project support form, the publisher receives your report, the
-            selected project and platform, and your contact email. You can submit a ticket without an account.
+            Opening the form does not send your report. When you submit a report through the project support form,
+            the publisher receives your report, the selected project and platform, your contact email and any
+            name or screenshots you add. A listing correction also includes the public listing link.
+            Mission Control stores these tickets separately from the website counts. You can submit a ticket without an account.
             The form requires an email address for one-way updates about your ticket. The publisher sends those
             updates through AgentMail only when the publisher initiates them. The publisher uses reports to answer
             requests, troubleshoot the service, and correct the directory. Do not send sensitive information,
@@ -315,6 +326,7 @@ export default function PrivacyPage() {
         <section id="purposes">
           <h2>8. Purposes, sharing, and tracking</h2>
           <ul>
+            <li>The publisher uses site totals to measure website activity and demand for support. These counts include repeat visits and do not measure unique visitors.</li>
             <li>On-device information is used only to provide the feature you selected: preferences, saves, nearby search, hunt history, offline browsing, or local alerts.</li>
             <li>The publisher uses no feed-request logs. Feed, map, and hosting providers may use technical request data for delivery, security, troubleshooting, performance, service analytics, and improvement under their own notices.</li>
             <li>Information voluntarily sent through a support ticket or direct support email is used only to provide support, maintain the directory, and address safety, security, or abuse.</li>
@@ -326,6 +338,7 @@ export default function PrivacyPage() {
         <section id="choices">
           <h2>9. Your choices, consent withdrawal, and deletion</h2>
           <ul>
+            <li>To stop future website counts, enable Global Privacy Control or Do Not Track in a browser that supports either signal.</li>
             <li>Use city and region filters instead of location. Revoke location permission in Apple, Android, or browser settings at any time.</li>
             <li>On Apple devices, clear nearby coordinates from the app's filters. Deleting the Apple local Profile in Settings removes the Profile name, saved opportunities, latest hunt, seen-listing history, and local alert history.</li>
             <li>Turn notifications off in Apple or Android system settings. This prevents future app alerts.</li>
