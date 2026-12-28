@@ -13,8 +13,8 @@ import { isCompleteLibraryRss, readLibraryRssCache, writeLibraryRssCache, type L
 
 // Official RSS pages currently contain 25 events. The measured source frontier
 // exceeds 6,000 Toronto events; budget explicitly rather than silently slicing.
-const libraryPagesPerSource = Math.max(1, Math.min(300, Math.floor(numericEnv("GTA_LIBRARY_PAGES_PER_SOURCE") ?? 300)));
-const maxLibraryOpportunities = Math.max(160, Math.min(15000, Math.floor(numericEnv("GTA_MAX_LIBRARY_OPPORTUNITIES") ?? 15000)));
+const libraryPagesPerSource = Math.max(1, Math.min(600, Math.floor(numericEnv("GTA_LIBRARY_PAGES_PER_SOURCE") ?? 600)));
+const maxLibraryOpportunities = Math.max(160, Math.min(25000, Math.floor(numericEnv("GTA_MAX_LIBRARY_OPPORTUNITIES") ?? 25000)));
 const lookaheadDays = Math.max(30, Math.floor(numericEnv("GTA_LOOKAHEAD_DAYS") ?? 365));
 const timestampNow = () => new Date().toISOString();
 const dryRun = process.argv.includes("--dry-run");
