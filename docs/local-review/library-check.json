@@ -1,0 +1,297 @@
+{
+  "sources": [
+    {
+      "provider": "tpl",
+      "url": "https://tpl.bibliocommons.com/events/sitemap",
+      "checkedAt": "2026-12-28T18:23:14.931Z",
+      "indexed": 7807,
+      "candidates": 7446,
+      "accepted": 7414
+    },
+    {
+      "provider": "markham",
+      "url": "https://markham.bibliocommons.com/events/sitemap",
+      "checkedAt": "2026-12-28T18:23:15.223Z",
+      "indexed": 2315,
+      "candidates": 2237,
+      "accepted": 2236
+    }
+  ],
+  "held": [
+    {
+      "id": "tpl-rss-6a89c44b29a7dd0d6745c19b",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6a89c44b29a7dd0d6745c19b"
+    },
+    {
+      "id": "tpl-rss-6ae9ebfe9b955d531f7caf6c",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6ae9ebfe9b955d531f7caf6c"
+    },
+    {
+      "id": "tpl-rss-6aff970f04009d003389cd34",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6aff970f04009d003389cd34"
+    },
+    {
+      "id": "tpl-rss-6b05b05e682b471c94d12a09",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b05b05e682b471c94d12a09"
+    },
+    {
+      "id": "tpl-rss-6b0b2497c3c08a0033681cce",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b0b2497c3c08a0033681cce"
+    },
+    {
+      "id": "tpl-rss-6b298be712cb570045104908",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b298be712cb570045104908"
+    },
+    {
+      "id": "tpl-rss-6af61ea80ad4ed003a02c2d7",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6af61ea80ad4ed003a02c2d7"
+    },
+    {
+      "id": "tpl-rss-6b08614ac225ba002c108b3d",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b08614ac225ba002c108b3d"
+    },
+    {
+      "id": "tpl-rss-6b106307dd9a8c0062776080",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b106307dd9a8c0062776080"
+    },
+    {
+      "id": "tpl-rss-6b0088b7ec8cc5003a256369",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b0088b7ec8cc5003a256369"
+    },
+    {
+      "id": "tpl-rss-6b17586ba2cc91003a54ccc2",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b17586ba2cc91003a54ccc2"
+    },
+    {
+      "id": "tpl-rss-695c1281992fc18a86dbb2e3",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/695c1281992fc18a86dbb2e3"
+    },
+    {
+      "id": "tpl-rss-6ae8cc4eebad22004549b4ff",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6ae8cc4eebad22004549b4ff"
+    },
+    {
+      "id": "tpl-rss-6ae8f0af198b996a80a9cf3f",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6ae8f0af198b996a80a9cf3f"
+    },
+    {
+      "id": "tpl-rss-6af89d5108e64c003ab8d41d",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6af89d5108e64c003ab8d41d"
+    },
+    {
+      "id": "tpl-rss-6af9f9e9e14c170074ff0e6e",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6af9f9e9e14c170074ff0e6e"
+    },
+    {
+      "id": "tpl-rss-6b1c317b7e8dd0230b8ef672",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b1c317b7e8dd0230b8ef672"
+    },
+    {
+      "id": "tpl-rss-6b242be089c5d52f836101f1",
+      "reason": "not-in-event-index",
+      "source": "https://tpl.bibliocommons.com/events/6b242be089c5d52f836101f1"
+    },
+    {
+      "id": "tpl-rss-6b189da712cb5700450d4c80",
+      "reason": "schedule-conflict",
+      "source": "https://tpl.bibliocommons.com/events/6b189da712cb5700450d4c80"
+    },
+    {
+      "id": "tpl-rss-6b24313f7e8dd0230b9061b2",
+      "reason": "missing-activity-details",
+      "source": "https://tpl.bibliocommons.com/events/6b24313f7e8dd0230b9061b2"
+    },
+    {
+      "id": "tpl-rss-6b2c023015b7b8713db66e8e",
+      "reason": "early-start-needs-confirmation",
+      "source": "https://tpl.bibliocommons.com/events/6b2c023015b7b8713db66e8e"
+    },
+    {
+      "id": "tpl-rss-6b230ba24f94b82ff052834c",
+      "reason": "closed-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b230ba24f94b82ff052834c"
+    },
+    {
+      "id": "tpl-rss-6b24309ec3c08a00336cc3f3",
+      "reason": "contradictory-audience",
+      "source": "https://tpl.bibliocommons.com/events/6b24309ec3c08a00336cc3f3"
+    },
+    {
+      "id": "markham-rss-6aee42b43c35b95bcb2a392f",
+      "reason": "conflicting-delivery",
+      "source": "https://markham.bibliocommons.com/events/6aee42b43c35b95bcb2a392f"
+    },
+    {
+      "id": "tpl-rss-6a919fe85e6fc10d0550622d",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6a919fe85e6fc10d0550622d",
+      "retained": "tpl-rss-6b1324096b3c4a085b6c8768"
+    },
+    {
+      "id": "tpl-rss-6b1aee67d1d542002cccd983",
+      "reason": "series-time-conflict",
+      "source": "https://tpl.bibliocommons.com/events/6b1aee67d1d542002cccd983"
+    },
+    {
+      "id": "tpl-rss-6b1c432716790829eb8b820b",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b1c432716790829eb8b820b",
+      "retained": "tpl-rss-6b14222cc3c08a003369c96b"
+    },
+    {
+      "id": "tpl-rss-6b1c432716790829eb8b820c",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b1c432716790829eb8b820c",
+      "retained": "tpl-rss-6b14222cc3c08a003369c96c"
+    },
+    {
+      "id": "tpl-rss-6b1c432716790829eb8b820d",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b1c432716790829eb8b820d",
+      "retained": "tpl-rss-6b14222cc3c08a003369c96d"
+    },
+    {
+      "id": "tpl-rss-6b1c432716790829eb8b820e",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b1c432716790829eb8b820e",
+      "retained": "tpl-rss-6b14222cc3c08a003369c96e"
+    },
+    {
+      "id": "tpl-rss-6b1c432716790829eb8b820f",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b1c432716790829eb8b820f",
+      "retained": "tpl-rss-6b14222cc3c08a003369c96f"
+    },
+    {
+      "id": "tpl-rss-6b1c432716790829eb8b8210",
+      "reason": "duplicate-time-and-venue",
+      "source": "https://tpl.bibliocommons.com/events/6b1c432716790829eb8b8210",
+      "retained": "tpl-rss-6b14222cc3c08a003369c970"
+    },
+    {
+      "id": "tpl-rss-6b05ede7614b8b0045f9fa95",
+      "reason": "internal-or-test",
+      "source": "https://tpl.bibliocommons.com/events/6b05ede7614b8b0045f9fa95"
+    },
+    {
+      "id": "tpl-rss-6af73530ec8cc5003a23b1ba",
+      "reason": "left-index-after-start",
+      "title": "Tech Help",
+      "startDate": "2026-12-28T18:30:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6af73530ec8cc5003a23b1ba"
+    },
+    {
+      "id": "tpl-rss-6adfb0269dbc2b002c912760",
+      "reason": "left-index-after-start",
+      "title": "Bob the Magician",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6adfb0269dbc2b002c912760"
+    },
+    {
+      "id": "tpl-rss-6af8b918e4f7a1002c07e782",
+      "reason": "left-index-after-start",
+      "title": "LEGO Club",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6af8b918e4f7a1002c07e782"
+    },
+    {
+      "id": "tpl-rss-6aff224fec8cc5003a2518d2",
+      "reason": "left-index-after-start",
+      "title": "Building Challenges",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6aff224fec8cc5003a2518d2"
+    },
+    {
+      "id": "tpl-rss-6aff59d4d164f314d93ccb8e",
+      "reason": "left-index-after-start",
+      "title": "Snowflake-Stained Glass",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6aff59d4d164f314d93ccb8e"
+    },
+    {
+      "id": "tpl-rss-6af4f18008e64c003ab891d2",
+      "reason": "left-index-after-start",
+      "title": "After School Club: Snap Circuits",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6af4f18008e64c003ab891d2"
+    },
+    {
+      "id": "tpl-rss-6b00ebaf95b0491ca00434d6",
+      "reason": "left-index-after-start",
+      "title": "Snap Circuits, LEGO, & KEVA Planks",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6b00ebaf95b0491ca00434d6"
+    },
+    {
+      "id": "tpl-rss-6b04de3b32ce6d08d54d231f",
+      "reason": "left-index-after-start",
+      "title": "Winter Break: Movie Night Toy Story 5",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6b04de3b32ce6d08d54d231f"
+    },
+    {
+      "id": "tpl-rss-6b0c7d9ec3c08a0033685105",
+      "reason": "left-index-after-start",
+      "title": "Kids' Movie: Toy Story 5 (2026)",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6b0c7d9ec3c08a0033685105"
+    },
+    {
+      "id": "tpl-rss-6b00d2978b254c003adad155",
+      "reason": "left-index-after-start",
+      "title": "Holiday Craft",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6b00d2978b254c003adad155"
+    },
+    {
+      "id": "tpl-rss-6b08d16d5a9970002bed9f82",
+      "reason": "left-index-after-start",
+      "title": "VISION BOARD WORKSHOP",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6b08d16d5a9970002bed9f82"
+    },
+    {
+      "id": "tpl-rss-6b0ae4b95a9970002bedbcd2",
+      "reason": "left-index-after-start",
+      "title": "Holiday Movie: Ice Age",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://tpl.bibliocommons.com/events/6b0ae4b95a9970002bedbcd2"
+    },
+    {
+      "id": "markham-rss-6b04c9f68b254c003adb83be",
+      "reason": "left-index-after-start",
+      "title": "Winter Break Activities | STEAM Challenge",
+      "startDate": "2026-12-28T19:00:00.000Z",
+      "source": "https://markham.bibliocommons.com/events/6b04c9f68b254c003adb83be"
+    },
+    {
+      "id": "markham-rss-6b01bbf36d7b4d002c681cbe",
+      "reason": "left-index-after-start",
+      "title": "Holiday Fun @ Aaniin Library",
+      "startDate": "2026-12-28T19:30:00.000Z",
+      "source": "https://markham.bibliocommons.com/events/6b01bbf36d7b4d002c681cbe"
+    }
+  ],
+  "followUp": {
+    "checkedAt": "2026-12-28T19:41:52.850Z",
+    "inspected": 9650,
+    "matched": 9636
+  }
+}

@@ -1,0 +1,85 @@
+[
+  {
+    "url": "https://guild.host/events/civic-meetup-574-predicting-owkf0c",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:05.712Z",
+    "starts": "2027-01-06T00:00:00+00:00",
+    "ends": "2027-01-06T02:00:00+00:00",
+    "outcome": "Confirmed event",
+    "note": "Free admission, dates and organizer confirmed on the event page."
+  },
+  {
+    "url": "https://guild.host/events/civic-meetup-573-from-t0sg3z",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:09.275Z",
+    "starts": "2026-12-16T00:00:00+00:00",
+    "ends": "2026-12-16T02:00:00+00:00",
+    "outcome": "Past event",
+    "note": "The organizer’s scheduled end preceded the check."
+  },
+  {
+    "url": "https://guild.host/events/civic-meetup-572-housingnowto-c2g5hd",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:12.183Z",
+    "starts": "2026-12-09T00:00:00+00:00",
+    "ends": "2026-12-09T02:00:00+00:00",
+    "outcome": "Past event",
+    "note": "The organizer’s scheduled end preceded the check."
+  },
+  {
+    "url": "https://guild.host/events/civic-meetup-571-the-bchm3a",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:15.053Z",
+    "starts": "2026-12-02T00:00:00+00:00",
+    "ends": "2026-12-02T02:00:00+00:00",
+    "outcome": "Past event",
+    "note": "The organizer’s scheduled end preceded the check."
+  },
+  {
+    "url": "https://guild.host/events/civic-meetup-570-invaders-qv0mzd",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:17.665Z",
+    "starts": "2026-11-25T00:00:00+00:00",
+    "ends": "2026-11-25T02:00:00+00:00",
+    "outcome": "Past event",
+    "note": "The organizer’s scheduled end preceded the check."
+  },
+  {
+    "url": "https://guild.host/events/civic-meetup-568-hack-90ezjp",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:20.657Z",
+    "starts": "2026-11-11T00:00:00+00:00",
+    "ends": "2026-11-11T02:00:00+00:00",
+    "outcome": "Past event",
+    "note": "The organizer’s scheduled end preceded the check."
+  },
+  {
+    "url": "https://mississauga.rasc.ca/event/december-speaker-night/",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:22.987Z",
+    "outcome": "Past event",
+    "note": "The organizer marked the event as over."
+  },
+  {
+    "url": "https://mississauga.rasc.ca/event/november-potpourri-2/",
+    "status": 200,
+    "checkedAt": "2026-12-28T18:38:25.418Z",
+    "outcome": "Past event",
+    "note": "The organizer marked the event as over."
+  },
+  {
+    "url": "https://www.zooniverse.org/projects",
+    "outcome": "Directory only",
+    "note": "A separate check confirmed that Looking for Strange Galaxies has an active workflow. That individual project is listed under Volunteering."
+  },
+  {
+    "url": "https://www.zooniverse.org/projects/akpiper11/the-lessons-of-stories",
+    "outcome": "Audience review",
+    "note": "The project warns that some tasks can include graphic material. Not promoted to high school students."
+  },
+  {
+    "url": "https://univcan.ca/program-scholarship/veterans-bursary-program/",
+    "outcome": "Eligibility mismatch",
+    "note": "This bursary requires specific family or class eligibility and postsecondary enrolment. It is not a general high school award."
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "name": "Civic Tech Toronto",
+    "endpoint": "public.api.bsky.app",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:52.305Z",
+    "read": 24,
+    "original": 7,
+    "leads": [
+      {
+        "organizer": "Civic Tech Toronto",
+        "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3n5b5flox7k2o",
+        "postedAt": "2026-12-22T13:20:38.233Z",
+        "url": "https://guild.host/events/civic-meetup-574-predicting-owkf0c"
+      },
+      {
+        "organizer": "Civic Tech Toronto",
+        "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3n4lfuffc562d",
+        "postedAt": "2026-12-13T21:53:30.605Z",
+        "url": "https://guild.host/events/civic-meetup-573-from-t0sg3z"
+      },
+      {
+        "organizer": "Civic Tech Toronto",
+        "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3n3zotarojs2v",
+        "postedAt": "2026-12-06T20:46:00.793Z",
+        "url": "https://guild.host/events/civic-meetup-572-housingnowto-c2g5hd"
+      },
+      {
+        "organizer": "Civic Tech Toronto",
+        "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3n3ievwtnxs2y",
+        "postedAt": "2026-11-29T23:33:18.055Z",
+        "url": "https://guild.host/events/civic-meetup-571-the-bchm3a"
+      },
+      {
+        "organizer": "Civic Tech Toronto",
+        "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3n2wrucuysk2r",
+        "postedAt": "2026-11-22T23:37:06.936Z",
+        "url": "https://guild.host/events/civic-meetup-570-invaders-qv0mzd"
+      },
+      {
+        "organizer": "Civic Tech Toronto",
+        "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3mzog3ubmvk2c",
+        "postedAt": "2026-11-06T22:20:05.618Z",
+        "url": "https://guild.host/events/civic-meetup-568-hack-90ezjp"
+      }
+    ]
+  },
+  {
+    "name": "RASC Mississauga",
+    "endpoint": "public.api.bsky.app",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:53.225Z",
+    "read": 24,
+    "original": 2,
+    "leads": [
+      {
+        "organizer": "RASC Mississauga",
+        "postUrl": "https://bsky.app/profile/rasc-mississauga.bsky.social/post/3n2zipn2lac2n",
+        "postedAt": "2026-11-24T01:31:25.385Z",
+        "url": "https://mississauga.rasc.ca/event/december-speaker-night/"
+      },
+      {
+        "organizer": "RASC Mississauga",
+        "postUrl": "https://bsky.app/profile/rasc-mississauga.bsky.social/post/3n25qjiobcc2h",
+        "postedAt": "2026-11-13T00:36:36.725Z",
+        "url": "https://mississauga.rasc.ca/event/november-potpourri-2/"
+      }
+    ]
+  },
+  {
+    "name": "Ontario Tech University",
+    "endpoint": "public.api.bsky.app",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:54.505Z",
+    "read": 24,
+    "original": 24,
+    "leads": []
+  },
+  {
+    "name": "Vaughan Public Libraries",
+    "endpoint": "public.api.bsky.app",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:55.505Z",
+    "read": 24,
+    "original": 0,
+    "leads": []
+  },
+  {
+    "name": "Zooniverse",
+    "endpoint": "public.api.bsky.app",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:56.743Z",
+    "read": 24,
+    "original": 8,
+    "leads": [
+      {
+        "organizer": "Zooniverse",
+        "directory": true,
+        "postUrl": "https://bsky.app/profile/zooniverse.bsky.social/post/3n4piscyjfs2i",
+        "postedAt": "2026-12-15T12:56:41.365Z",
+        "url": "https://www.zooniverse.org/projects"
+      },
+      {
+        "organizer": "Zooniverse",
+        "postUrl": "https://bsky.app/profile/zooniverse.bsky.social/post/3mzwxlcg4x222",
+        "postedAt": "2026-11-10T07:54:15.296Z",
+        "url": "https://www.zooniverse.org/projects/akpiper11/the-lessons-of-stories"
+      }
+    ]
+  },
+  {
+    "name": "Universities Canada",
+    "endpoint": "public.api.bsky.app",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:57.994Z",
+    "read": 24,
+    "original": 22,
+    "leads": [
+      {
+        "organizer": "Universities Canada",
+        "postUrl": "https://bsky.app/profile/univcan.ca/post/3n253pqyhl22m",
+        "postedAt": "2026-11-12T18:24:18.195Z",
+        "url": "https://univcan.ca/program-scholarship/veterans-bursary-program/"
+      }
+    ]
+  },
+  {
+    "name": "RASC Toronto",
+    "endpoint": "mastodon.social",
+    "state": "checked",
+    "checkedAt": "2026-12-28T19:41:58.654Z",
+    "read": 20,
+    "original": 2,
+    "leads": []
+  }
+]
