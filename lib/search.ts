@@ -1,6 +1,7 @@
 import Fuse from "fuse.js";
+import { seriesEvidence } from "./seriesEvidence";
 import { languageMeta, translatedCategory } from "./i18n";
-import { categorySearchAliases, librarySearchTerms, libraryTopicTerms, proximitySearchPhrases, searchFillerTerms, searchRequestMarkers, sourceTopicSearchAliases } from "./searchLexicon";
+import { activitySearchTerms, activitySourceSignals, type ActivitySearchTerm, categorySearchAliases, librarySearchTerms, libraryTopicTerms, proximitySearchPhrases, searchFillerTerms, searchRequestMarkers, sourceTopicSearchAliases } from "./searchLexicon";
 import type { LanguageCode, Opportunity } from "./types";
 
 /** Fold Latin accents without deleting the vowel signs used by Indic scripts. */
@@ -121,7 +122,8 @@ function sameScript(a: string, b: string): boolean {
 // Reviewed activity requests already have source-backed canonical aliases in
 // the index. Require that exact token so e.g. reading cannot match leading,
 // crafts cannot match drafts, or conversation cannot match conservation.
-const exactLibraryTopicTokens = new Set(Object.keys(libraryTopicTerms.en));
+const activityTerms = Object.keys(activitySearchTerms) as ActivitySearchTerm[];
+const exactLibraryTopicTokens = new Set([...Object.keys(libraryTopicTerms.en), ...activityTerms, "stem"]);
 
 function tokenMatches(query: string, candidate: string): boolean {
   if (query === candidate) return true;
@@ -135,20 +137,24 @@ function tokenMatches(query: string, candidate: string): boolean {
   return editDistanceWithin(query, candidate, maximum);
 }
 
-// Reviewed whole-token misspellings reproduced in the public catalog. Without
-// this preference, "scince" also matches ordinary "since", while "robtics"
-// misses records found by the canonical robotics query. Do not infer a broader
-// spelling dictionary: legitimate words such as since, leading and campus keep
-// their meaning, and unknown terms/numbers remain mandatory query constraints.
-const reviewedQuerySpellings = new Map([
-  ["scince", "science"],
-  ["robtics", "robotics"]
-]);
+// Long phrases come first so "science fiction" and "data science" do not
+// inherit the much broader science topic. Preserve unrecognized query terms.
+const activityAliases = new Map(activityTerms.flatMap(key =>
+  activitySearchTerms[key].map(alias => [normalizeSearchText(alias), key] as const)
+));
+const activityAliasPattern = new RegExp(Array.from(activityAliases.keys()).sort((a, b) => b.length - a.length).map(alias => {
+  const attached = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(alias);
+  const boundary = "[\\p{L}\\p{M}\\p{N}]";
+  return attached ? escapePattern(alias) : `(?<!${boundary})${escapePattern(alias)}(?!${boundary})`;
+}).join("|"), "gu");
+function normalizeActivities(value: string): string {
+  return value.replace(activityAliasPattern, alias => ` ${activityAliases.get(alias)} `);
+}
 
 function queryTokens(query: string, language: LanguageCode): string[] {
   const effectiveLanguage = requestLanguage(query, language);
   const fillers = fillerByLanguage[effectiveLanguage] ?? fillerByLanguage.en;
-  let canonical = canonicalizeLibraries(query);
+  let canonical = normalizeActivities(canonicalizeLibraries(query));
   // Resolve reviewed activity words in the request's language before ranking.
   // French "lecture" means reading; an English astronomy lecture must not
   // become a match just because the same spelling appears in its description.
@@ -170,8 +176,6 @@ function queryTokens(query: string, language: LanguageCode): string[] {
     }
   }
   return Array.from(new Set(tokenize(canonical).filter((token) => !fillers.has(token)).map((token) => {
-    const reviewedSpelling = reviewedQuerySpellings.get(token);
-    if (reviewedSpelling) return reviewedSpelling;
     // Preserve the same reviewed concept when a library name has a small typo.
     if (libraryAliases.some((alias) => !alias.includes(" ") && tokenMatches(token, alias))) return "library";
     return token;
@@ -188,6 +192,7 @@ type SearchDocument = {
   place: string[];
   dates: string[];
   terms: string[];
+  titleTerms: string[];
 };
 
 const languages = Object.keys(languageMeta) as LanguageCode[];
@@ -210,19 +215,56 @@ function documentFor(item: Opportunity): SearchDocument {
     pattern.lastIndex = 0;
     return pattern.test(providerText);
   });
-  const sourceTopicText = normalizeSearchText([item.title, item.description, ...item.tags].join("\n"));
+  // Provider notices and broad paired tags are not evidence of a subject.
+  const title = normalizeSearchText(item.title);
+  const fullProse = normalizeSearchText(item.description).split("information collection notice:")[0]
+    .replace(/\bexploring the world of science and technology\b/g, "");
+  const slot = seriesEvidence(fullProse, item.startDate);
+  const prose = slot ?? fullProse;
+  const screening = /\b(?:movies?|films?|screening)\b/.test(title)
+    && !/\b(?:workshop|stop[- ]motion|filmmaking|editing|lab|animation|coding|robotics)\b/.test(title);
+  // "3D printing" also labels modelling-only sessions in the library feed.
+  const specificTags = item.tags.filter(tag =>
+    !/^(coding & robotics|science & engineering|ai & digital media|3d printing|culture, arts & entertainment)$/i.test(tag.trim()) &&
+    (slot === undefined || !/^(crafts & hobbies|steam|makerspace)$/i.test(tag.trim())));
+  const sourceTopicText = [title, prose, ...specificTags.map(normalizeSearchText)].join("\n");
+  const evidence = new Set<string>(activityTerms.filter(key => activitySourceSignals[key].test(sourceTopicText)));
+  if (screening) {
+    for (const topic of ["coding", "robotics", "science", "ai", "printing3d"]) evidence.delete(topic);
+  }
+  // A rotating calendar can still specify its audience in the introduction.
+  if (slot !== undefined) {
+    for (const term of ["kids", "teens", "family"] as const) {
+      if (activitySourceSignals[term].test(fullProse)) evidence.add(term);
+    }
+  }
+  if (item.tags.some(tag => tag.toLowerCase() === "youth")) evidence.add("teens");
+  // Explicit age bands can establish audience even when the summary only
+  // says "ages 8–12". Missing upper bounds are not evidence of a kids' event.
+  if (item.ages.max !== undefined && item.ages.max <= 12) evidence.add("kids");
+  if (item.ages.min >= 13 && item.ages.min <= 17) evidence.add("teens");
+  if (item.ages.min > 12) evidence.delete("kids");
+  if (item.ages.min >= 18) evidence.delete("family");
+  if (item.ages.min > 17 || (item.ages.max ?? 99) < 13) evidence.delete("teens");
+  const subject = ["coding", "robotics", "science", "ai", "printing3d"].some(term => evidence.has(term));
+  const technology = /\b(?:3d|computer|digital|technology|makerspace|fabrication|math(?:ematics)?|electronics?|steam|lego|virtual reality|laser cutting|web design|animation)\b/.test(sourceTopicText);
+  if (!screening && (/\bstem\b/.test(sourceTopicText) || (categories.includes("STEM") && (subject || technology)))) evidence.add("stem");
   const topicAliases = sourceTopicPatterns.flatMap(({ pattern, aliases }) => pattern.test(sourceTopicText) ? aliases : []);
   const fields = {
-    title: normalizeSearchText(item.title),
+    title,
     categories: categories.flatMap(categoryTermsFor),
     provider: [...provider, ...(isLibrary ? ["library"] : [])].map(normalizeSearchText),
-    description: [item.description, item.summary].map(normalizeSearchText),
-    tags: [...item.tags, ...topicAliases].map(normalizeSearchText),
+    description: slot === undefined ? [prose, normalizeSearchText(item.summary).split("information collection notice:")[0]] : [prose],
+    tags: [...specificTags, ...topicAliases, ...evidence].map(normalizeSearchText),
     place: [item.city, item.region, item.address].map(normalizeSearchText),
     dates: [item.startDate, item.endDate ?? "", item.deadline ?? ""].map(normalizeSearchText)
   };
-  const terms = Array.from(new Set(Object.values(fields).flat().flatMap(tokenize)));
-  const document = { item, ...fields, terms };
+  // Keep full multilingual category labels searchable. For an individual
+  // topic, a category alias by itself cannot satisfy the mandatory token.
+  const terms = Array.from(new Set(Object.values(fields).flat().flatMap(tokenize)))
+    .filter(term => (!Object.hasOwn(activitySearchTerms, term) && term !== "stem") || evidence.has(term));
+  const titleTerms = tokenize(normalizeActivities(title)).filter(term => !fillerByLanguage.en.has(term));
+  const document = { item, ...fields, terms, titleTerms };
   documentCache.set(item, document);
   return document;
 }
@@ -286,20 +328,46 @@ function rankMatchingDocuments(index: CachedIndex, tokens: string[]): Opportunit
   });
   const fuseIndex = index.fuse.getIndex();
   const allRecords = fuseIndex.records;
-  const relevantRecords = allRecords.filter(({ i }) =>
-    matchers.every(matches => index.documents[i].terms.some(matches)),
-  );
+  const relevantRecords = allRecords.filter(({ i }) => {
+    const document = index.documents[i];
+    // The title of a film can be found by its name without turning that
+    // screening into a robotics, programming or science workshop.
+    return matchers.every(matches => document.terms.some(matches)) ||
+      (tokens.length > 1 && !tokens.some(token => ["kids", "teens", "family"].includes(token)) &&
+        document.titleTerms.join(" ") === tokens.join(" "));
+  });
   if (!relevantRecords.length) return [];
   // Use the same mandatory whole-token test before fuzzy ranking. Keep the
   // complete corpus's token frequencies and original record positions: making
   // a new Fuse instance from these candidates would change their scores.
-  if (relevantRecords.length === allRecords.length) return index.fuse.search(tokens.join(" ")).map(({ item }) => item.item);
-  fuseIndex.setIndexRecords(relevantRecords);
+  if (relevantRecords.length !== allRecords.length) fuseIndex.setIndexRecords(relevantRecords);
   try {
-    return index.fuse.search(tokens.join(" ")).map(({ item }) => item.item);
+    const phrase = tokens.join(" ");
+    // Prefer a direct title match over metadata or scattered body words.
+    // Stable sorting keeps Fuse ranking within each evidence tier.
+    return index.fuse.search(phrase).map(({ item }) => {
+      const title = item.titleTerms.join(" ");
+      const coverage = tokens.filter(term => item.titleTerms.includes(term)).length;
+      const priority = title === phrase ? 3 : (` ${title} `).includes(` ${phrase} `) ? 2 : coverage / tokens.length;
+      return { item: item.item, priority };
+    }).sort((a, b) => b.priority - a.priority).map(result => result.item);
   } finally {
-    fuseIndex.setIndexRecords(allRecords);
+    if (relevantRecords.length !== allRecords.length) fuseIndex.setIndexRecords(allRecords);
   }
+}
+
+// Keep organization names and explicitly quoted phrases exact. Fuzzy matching
+// alone can turn "Civic Tech" into a lecture mentioning "civil society".
+function requiredPhrases(query:string) {
+  const normal=normalizeSearchText(query);
+  const phrases=Array.from(normal.matchAll(/["“]([^"”]{2,120})["”]/g),m=>m[1].trim());
+  for(const name of ["civic tech","black boys code","rasc toronto"]) if(normal.includes(name))phrases.push(name);
+  if (/\bontario\s+tech\b/.test(normal)) phrases.push("ontario tech");
+  return phrases;
+}
+function includesPhrases(terms:string[],content:string) {
+  const text=normalizeSearchText(content).replace(/\s+/g," ");
+  return terms.every(term=>term==="ontario tech" ? /\bontario tech\b/.test(text) : text.includes(term));
 }
 
 export type OpportunitySearchOptions = { proximityResolved?: boolean };
@@ -310,6 +378,8 @@ export function searchOpportunities(items: readonly Opportunity[], query: string
   const effectiveQuery = options.proximityResolved
     ? proximityPatterns.reduce((value, pattern) => value.replace(pattern, " "), normalizeSearchText(query))
     : query;
+  const phrases=requiredPhrases(effectiveQuery);
+  if(phrases.length)items=items.filter(row=>includesPhrases(phrases,[row.title,row.provider,row.description,row.address].join(" ")));
   const tokens = queryTokens(effectiveQuery, language);
   if (!tokens.length) return Array.from(items);
   const index = indexFor(items);
@@ -327,4 +397,17 @@ export function searchOpportunities(items: readonly Opportunity[], query: string
   index.results.set(key, result);
   if (index.results.size > maximumCachedQueries) index.results.delete(index.results.keys().next().value!);
   return Array.from(result);
+}
+
+/** The same query language for reviewed events without an inferred street address or age. */
+export function matchesOrganizerText(query:string,language:LanguageCode,content:string,proximityResolved=false) {
+  if(!query.trim()) return true;
+  if(query.length>500 || (hasUnresolvedProximityQuery(query) && !proximityResolved))return false;
+  const value=proximityResolved?proximityPatterns.reduce((v,p)=>v.replace(p," "), normalizeSearchText(query)):query;
+  if(!includesPhrases(requiredPhrases(query),content))return false;
+  const words=queryTokens(value,language);
+  const prose=normalizeSearchText(content);
+  const evidence=activityTerms.filter(key=>activitySourceSignals[key].test(prose));
+  const text=[...tokenize(normalizeActivities(canonicalizeLibraries(prose))),...evidence];
+  return words.every(word=>text.some(candidate=>tokenMatches(word,candidate)));
 }

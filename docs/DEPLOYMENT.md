@@ -116,16 +116,24 @@ The public routes are:
 - Terms: <https://gta-free-stem.pages.dev/terms/>
 - Accessibility guide: <https://gta-free-stem.pages.dev/accessibility-support/>
 
-The Support page links to the existing public GitHub issue template. Tickets are
-public; use them only for non-sensitive requests. Before relying on this route,
-check repository Issues, the template, and publisher notification handling. The
-accessibility guide is not a replacement for the Support contact route.
+The Support page and footer open the Mission Control form in the current page.
+If JavaScript fails, the ordinary HTTPS link opens the hosted form. Tickets go
+to the publisher’s private project inbox. The form requires an email for updates
+and accepts up to three screenshots. The separate GitHub issue link creates a
+public report. Leave sensitive information out of both routes.
+
+Run `node scripts/verify-mission-control.cjs out` after a public export with
+Playwright available through `NODE_PATH` and Chrome installed. This check
+intercepts every request. It verifies popup and keyboard behavior, reduced
+motion, email validation, PNG attachment, failure recovery, project routing,
+receipt and the traffic opt-outs. It never sends a live ticket.
+The loopback preview has a separate simulation script that is only copied into
+the local build.
 
 `lib/legal.ts` reads `NEXT_PUBLIC_SUPPORT_EMAIL` **at build time**. The Support
-page renders a direct `mailto:` link only when this value exists. At this review,
-the live page has no direct email and explicitly reports its public App Store
-contact gate as blocked. Do not invent or publish a personal address or treat
-browser-local forms as delivered support requests.
+page renders a separate direct `mailto:` link only when this value exists.
+The App Store release checklist still requires a verified, monitored public
+contact. Never substitute an unapproved personal address.
 
 For a later approved contact setup, the publisher must choose a dedicated
 monitored public support email. Wire that public value into the **Build within

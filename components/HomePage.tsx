@@ -5,6 +5,7 @@ import { ArrowRight, Languages, Menu, Moon, Sun, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { GtaArtwork } from "./GtaArtwork";
 import { LegalFooter } from "./LegalFooter";
+import { SeasonPicker } from "./SeasonalScene";
 import { DiscoveryLanding } from "./DiscoveryLanding";
 import { languageMeta, t } from "@/lib/i18n";
 import { languagePreferenceOrder } from "@/lib/filterOptions";
@@ -28,9 +29,9 @@ const homeLabels: Record<LanguageCode, string> = {
   bn: "হোম", ja: "ホーム", ko: "홈", hu: "Kezdőlap"
 };
 
-type Surface = "home" | "opportunities" | "high-school" | "support" | "community-hosts";
+type Surface = "home" | "opportunities" | "high-school" | "support" | "community-hosts" | "legal" | "error";
 
-export function HomePage({ initialSurface = "home", initialFilterOverrides = {}, highSchoolMode = "hub", highSchoolPathway = "volunteer", highSchoolContext }: { initialSurface?: Surface; initialFilterOverrides?: Partial<Filters>; highSchoolMode?: "hub" | "activities"; highSchoolPathway?: "volunteer" | "leadership-careers"; highSchoolContext?: "coop-shsm" } = {}) {
+export function HomePage({ initialSurface = "home", initialFilterOverrides = {}, highSchoolMode = "hub", highSchoolPathway = "volunteer", highSchoolContext, children }: { children?: React.ReactNode; initialSurface?: Surface; initialFilterOverrides?: Partial<Filters>; highSchoolMode?: "hub" | "activities"; highSchoolPathway?: "volunteer" | "leadership-careers"; highSchoolContext?: "coop-shsm" } = {}) {
   const [language, setLanguage] = useState<LanguageCode>("en");
   const [dark, setDark] = useState(false);
   const [themePreference, setThemePreference] = useState<"light" | "dark" | "system">("light");
@@ -74,7 +75,7 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
   }, []);
 
   useEffect(() => {
-    if (!landing) return;
+    if (!landing && browseSurface && initialSurface !== "high-school") return;
     const readCount = () => {
       try {
         const saved: unknown = JSON.parse(localStorage.getItem("gta-stem-opportunities-saved-anonymous") ?? "[]");
@@ -138,6 +139,7 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
           <div className="site-tools">
             <a data-science-press className={`saved-link ${savedOnly ? "is-active" : ""}`} href="/opportunities/?saved=1#discover" lang={copyLanguage} aria-label={`${c.saved} (${savedCount})`}><GtaArtwork role="saved" /><span>{c.saved}</span>{savedCount > 0 && <b key={savedCount}>{savedCount}</b>}</a>
             <label className="language-tool"><Languages size={18} aria-hidden="true" /><span className="sr-only">{t(language, "siteLanguage")}</span><select value={language} onChange={e => setLanguage(e.target.value as LanguageCode)}>{languagePreferenceOrder.map(code => <option key={code} value={code}>{languageMeta[code].native}</option>)}</select></label>
+            <SeasonPicker />
             <button data-science-press className="icon-button" type="button" lang="en" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} onClick={() => { setThemePreference(dark ? "light" : "dark"); setDark(!dark); }}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button>
             <button data-science-press ref={menuButtonRef} className="icon-button mobile-menu-button" type="button" lang="en" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
           </div>
@@ -146,15 +148,17 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
           <a href="/" aria-current={landing ? "page" : undefined}><GtaArtwork role="home" /><span>{homeLabels[language]}</span></a>
           <a href="/opportunities/#discover" aria-current={initialSurface === "opportunities" && !savedOnly ? "page" : undefined}><GtaArtwork role="explore" /><span>{language === "en" ? "Browse" : t(language, "navOpportunities")}</span></a>
           <a href="/high-school/#discover" aria-current={initialSurface === "high-school" ? "page" : undefined}><GtaArtwork role="school" /><span>{t(language, "highSchool")}</span></a>
+          <a href="/volunteer-hours/" lang="en"><GtaArtwork role="volunteer" />Volunteering</a>
+          <a href="/high-school/?pathway=funding" lang="en"><GtaArtwork role="school" />Scholarships</a>
           <a href="/opportunities/?saved=1#discover" aria-current={savedOnly ? "page" : undefined}><GtaArtwork role="saved" /><span>{c.saved} ({savedCount})</span></a>
           <a href="/#how-it-works"><GtaArtwork role="about" /><span>{c.about}</span></a>
           <a href="/support/" aria-current={initialSurface === "support" ? "page" : undefined}><GtaArtwork role="support" /><span>{t(language, "navSupport")}</span></a>
         </nav>}
       </header>
       <main id="main-content" className={landing ? "gta-landing" : undefined}>
-        <noscript><section className="noscript-note" lang="en"><h2>Explore the library calendars</h2><p>The interactive search and map need JavaScript. You can also browse free programs directly through <a href="https://www.torontopubliclibrary.ca/programs-and-classes/">Toronto Public Library</a> and <a href="https://markham.bibliocommons.com/v2/events">Markham Public Library</a>, or <a href="/support/">get help</a>.</p></section></noscript>
+        <noscript><section className="noscript-note" lang="en"><h2>Explore the library calendars</h2><p>The interactive search and map need JavaScript. You can also browse free programs directly through <a href="https://tpl.bibliocommons.com/v2/events">Toronto Public Library</a> and <a href="https://markham.bibliocommons.com/v2/events">Markham Public Library</a>, or <a href="/support/">get help</a>.</p></section></noscript>
         {landing && <DiscoveryLanding language={language} />}
-        {initialSurface === "high-school" && highSchoolMode === "hub" && !ready ? <section className="discovery-section"><h1>High school</h1><p role="status">Loading your student view…</p></section> : initialSurface === "high-school" && highSchoolMode === "hub" && !legacyTeenFilters ? <HighSchoolHub initialPathway={highSchoolPathway} context={highSchoolContext} language={language} /> : landing ? null : browseSurface ? <section className={`discovery-section${landing ? " discovery-landing" : ""}`} id="discover" aria-label="Explore opportunities">
+        {children ?? (initialSurface === "high-school" && highSchoolMode === "hub" && !ready ? <section className="discovery-section"><h1>High school</h1><p role="status">Loading your student view…</p></section> : initialSurface === "high-school" && highSchoolMode === "hub" && !legacyTeenFilters ? <HighSchoolHub initialPathway={highSchoolPathway} context={highSchoolContext} language={language} /> : landing ? null : browseSurface ? <section className={`discovery-section${landing ? " discovery-landing" : ""}`} id="discover" aria-label="Explore opportunities">
           {!landing && <div className="section-heading"><div><DiscoveryHeading lang={teenActivityView ? "en" : undefined}>{savedOnly ? c.saved : teenActivityView ? "Teen activities" : t(language, "navOpportunities")}</DiscoveryHeading></div>{(savedOnly || teenActivityView) && <p lang="en">{savedOnly ? "Your shortlist, kept in this browser." : "Attending a teen activity does not automatically count for school hours."}</p>}</div>}
           <SaveSpark><OpportunityExplorer language={language} landing={landing} highSchool={initialSurface === "high-school"} initialFilters={initialFilterOverrides} savedOnly={savedOnly} onSavedCountChange={setSavedCount} /></SaveSpark>
         </section> : <section className="information-section" lang="en">
@@ -170,8 +174,8 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
             {initialSurface === "support" ? "Report an accessibility issue" : "Suggest a program"}
             <ArrowRight size={16} aria-hidden="true" />
           </a>
-        </section>}
-        {initialSurface === "home" && <section className="how-section gta-home-how" lang="en" id="how-it-works" aria-labelledby="how-heading">
+        </section>)}
+        {landing && <section className="how-section gta-home-how" lang="en" id="how-it-works" aria-labelledby="how-heading">
           <div className="how-intro"><h2 id="how-heading">How it works</h2><p>Browse and save without an account.</p></div>
           <ol className="how-steps">
             <li><div><h3>Find an activity</h3><p>Pick a topic or use the city and age filters.</p></div></li>
@@ -179,7 +183,7 @@ export function HomePage({ initialSurface = "home", initialFilterOverrides = {},
             <li><div><h3>Register with the provider</h3><p>Open the source link to check availability and sign up.</p></div></li>
           </ol>
         </section>}
-        <section className="community-note" lang="en"><GtaArtwork role="library" /><div><h2>Know a free activity?</h2></div><a data-science-press className="text-link" href="/community-hosts/">Suggest an opportunity <ArrowRight size={18} aria-hidden="true" /></a></section>
+        {landing && <section className="community-note" lang="en"><GtaArtwork role="library" /><div><h2>Know a free activity?</h2></div><a data-science-press className="text-link" href="/community-hosts/">Suggest an opportunity <ArrowRight size={18} aria-hidden="true" /></a></section>}
       </main>
       <LegalFooter />
     </PlayfulSurface>

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { publicationSnapshotTime, sourceOpportunities } from "../lib/data";
 import { generatedLibraryOpportunities } from "../lib/generatedLibraryOpportunities";
@@ -16,7 +16,12 @@ const acceptedSources = new Map([...sourceOpportunities, ...generatedLibraryOppo
 const expectedPrograms = publicOpportunities([...acceptedSources.values()], publicationSnapshotTime());
 for (const program of expectedPrograms) {
   assert(program.description.length > 0, `Empty source description: ${program.id}`);
-  const html = readFileSync(join("out", "programs", encodeURIComponent(program.id), "index.html"), "utf8");
+  const path=join("out", "programs", encodeURIComponent(program.id));
+  const html = readFileSync(existsSync(path+".html") ? path+".html" : join(path,"index.html"), "utf8");
+  if(program.locationDetails) {
+    const room=html.match(/<dt>Room or floor<\/dt><dd>([^<]+)<\/dd>/)?.[1];
+    assert.equal(room?.replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, entity=>entities[entity]),program.locationDetails,program.id);
+  }
   const matches = [...html.matchAll(/<div class="programs-original-description"[^>]*>([\s\S]*?)<\/div>/g)];
   assert.equal(matches.length, 1, `Missing or repeated full description: ${program.id}`);
   const rendered = matches[0][1].replace(/&(?:amp|lt|gt|quot|#x27|#39);/g, entity => entities[entity]);

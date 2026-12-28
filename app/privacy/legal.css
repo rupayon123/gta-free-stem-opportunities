@@ -1,0 +1,53 @@
+.legal-page {
+  max-width: 904px;
+  padding-block: clamp(24px, 4vw, 48px);
+  overflow-wrap: anywhere;
+}
+.legal-page .seo-hero { border: 0; padding-bottom: 0; }
+.legal-page .seo-hero h1 {
+  margin-bottom: .45em;
+  font-weight: 950;
+}
+.legal-page .seo-hero .beta-pill {
+  color: var(--season-ink);
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+.legal-page .seo-hero .hero-actions { margin: 18px 0 24px; }
+.legal-page .hero-actions a { text-align: center; white-space: normal; }
+.legal-page .seo-hero > p, .legal-page .legal-document :is(p,li) { color: var(--ink); }
+.legal-page .seo-hero > p:last-of-type { color: var(--muted); }
+.legal-page .legal-links {
+  border-block: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding: 4px 0;
+}
+.legal-page :is(.legal-links a,.legal-return) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+.legal-page :is(.legal-links a,.legal-return,.legal-document a,.seo-hero p a) { color: var(--season-ink); }
+.legal-page :is(.legal-links a,.legal-return,.legal-document a,.seo-hero p a):hover { text-decoration-thickness: 2px; }
+.legal-page .legal-document { padding-top: 0; line-height: 1.65; }
+.legal-page .legal-document h2 { font-size: clamp(1.35rem, 3vw, 1.65rem); margin-bottom: .6em; font-weight: 850; }
+.legal-page .legal-document li + li { margin-block-start: .65em; }
+.legal-page .legal-data-list { gap: 0; }
+.legal-page .legal-data-list div {
+  border-inline-start: 3px solid var(--season-ink);
+  padding: .75rem 1.25rem;
+  background: var(--surface);
+}
+.legal-page .legal-data-list div + div { border-top: 1px solid var(--line); }
+.legal-page .legal-data-list dt { font-size: 1.1rem; font-weight: 850; }
+.legal-page .legal-data-list dd { margin: .4em 0; }
+.legal-page :target { scroll-margin-top: 1.5rem; }
+.legal-page h1:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media(max-width: 540px) {
+  .legal-page .legal-links { row-gap: 0; column-gap: 1rem; }
+  .legal-page .legal-data-list div { padding: .65rem .9rem; }
+  .legal-page .hero-actions a { padding-inline: 14px; }
+}

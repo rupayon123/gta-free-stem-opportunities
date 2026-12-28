@@ -1,0 +1,48 @@
+.gta-landing .org-home { inline-size:min(1180px, 100% - 2 * var(--landing-gutter)); margin:clamp(24px,4vw,46px) auto; }
+.org-home,.org-panel { color:var(--ink); }
+.org-heading,.org-actions,.org-toggle,.org-more summary,.org-actions :is(a,button),.org-heading a { display:flex; align-items:center; gap:8px; }
+.org-heading { justify-content:space-between; flex-wrap:wrap; gap:0 20px; }
+.org-heading h2 { color:var(--landing-ink); font-size:clamp(1.45rem,2.6vw,2rem); font-weight:900; margin:0; }
+.org-heading a,.org-more summary,.org-actions :is(a,button),.org-toggle { color:var(--season-ink); font-family:inherit; font-size:.96rem; min-height:44px; font-weight:850; cursor:pointer; }
+.org-home > p,.org-panel #org-items > p { font-size:.95rem; color:var(--muted); margin:4px 0 16px; }
+.org-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 400px),1fr)); gap:14px; align-items:start; }
+.org-row { background:var(--surface); border:1px solid color-mix(in srgb,var(--line) 40%,transparent); padding:20px 22px 7px; border-radius:20px; overflow-wrap:anywhere; }
+.org-top { display:flex; align-items:flex-start; gap:12px; }
+.org-top .gta-artwork { background:var(--sky); width:58px; height:58px; flex-shrink:0; padding:6px; border-radius:18px; }
+.org-top .gta-artwork img { max-width:100%; max-height:100%; }
+.org-row p { margin:0; color:var(--ink); line-height:1.5; font-size:.95rem; }
+.org-row .org-date { color:var(--season-ink); font-size:.91rem; font-weight:850; }
+.org-row h3 { color:var(--ink); font-size:clamp(1.16rem,1.8vw,1.4rem); line-height:1.16; font-weight:900; margin:4px 0; }
+.org-row .org-provider { color:var(--muted); font-size:.88rem; }
+.org-row .org-place { margin:16px 0 4px; }
+.org-row .org-close { margin-top:8px; font-weight:800; }
+.org-more { border-top:1px solid color-mix(in srgb,var(--line) 29%,transparent); margin-top:14px; }
+.org-more summary { justify-content:space-between; list-style:none; }
+.org-more summary::-webkit-details-marker { display:none; }
+.org-more[open] summary svg, .org-toggle[aria-expanded=true] svg:last-child { transform:rotate(180deg); }
+.org-more p { margin-bottom:10px; }
+.org-proof { display:flex; align-items:flex-start; gap:6px; font-size:.87rem; color:var(--muted); }
+.org-proof a { color:var(--season-ink); text-decoration:underline; text-underline-offset:3px; }
+.org-proof svg { margin-top:2px; flex-shrink:0; }
+.org-actions { flex-wrap:wrap; gap:4px 14px; margin:15px 0 10px; }
+.org-actions a { border-radius:12px; padding:9px 14px; color:var(--surface); background:var(--season-ink); text-decoration:none; }
+.org-actions a:hover { color:var(--surface); text-decoration:underline; }
+.org-actions button,.org-save,.org-toggle { border:0; padding:0; background:transparent; }
+.org-save { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; flex-shrink:0; color:var(--season-ink); margin:-8px -8px 0 auto; }
+.org-save:is(:hover,[aria-pressed=true]) { background:var(--sky); }
+.org-panel { margin:0 0 14px; scroll-margin-top:100px; }
+.org-toggle { width:100%; min-height:50px; padding:10px 14px; border-radius:14px; text-align:left; background:var(--sky); }
+.org-toggle svg:last-child { margin-left:auto; }
+.org-toggle:hover,.org-more summary:hover,.org-actions button:hover { text-decoration:underline; }
+.org-panel #org-items { padding-top:8px; }
+@media(max-width:620px){
+ .org-row { padding:16px 15px 4px; border-radius:16px; }
+ .org-top { gap:9px; }
+ .org-top .gta-artwork { width:40px; height:40px; border-radius:14px; padding:4px; }
+ .org-row .org-date { font-size:.84rem; }
+ .org-heading a { font-size:.91rem; }
+ .org-row .org-place { margin-top:12px; }
+ .org-row h3 { font-size:1.17rem; }
+}
+@media(max-width:380px){ .org-panel .org-top .gta-artwork {display:none;} }
+@media(forced-colors:active){.org-row,.org-toggle,.org-actions a {border:1px solid ButtonText;} }

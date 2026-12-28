@@ -1,0 +1,35 @@
+[
+  {
+    "id": "community-civic-574",
+    "url": "https://guild.host/events/civic-meetup-574-predicting-owkf0c",
+    "checkedAt": "2026-12-28T21:13:14.166Z",
+    "status": 200,
+    "state": "matched",
+    "digest": "4f1b2d2c5682272194f0ae6fc1a1eae6ce356ecbb7f2bf40687d6db23c2f3431",
+    "postUrl": "https://bsky.app/profile/civictechto.bsky.social/post/3n5b5flox7k2o"
+  },
+  {
+    "id": "community-rasc-sundial",
+    "url": "https://rascto.ca/events/recreational-astronomy-night-january-6-2027",
+    "checkedAt": "2026-12-28T21:13:14.309Z",
+    "status": 200,
+    "state": "matched",
+    "digest": "a16056ff17c3a2f23bfc72f676ec6e223e08251d242b580dd720db2192f813c8"
+  },
+  {
+    "id": "community-robots-brampton",
+    "url": "https://blackboyscode.ca/programs/robots-that-decide/",
+    "checkedAt": "2026-12-28T21:13:14.412Z",
+    "status": 200,
+    "state": "matched",
+    "digest": "a44db0e8adae3c7f01b502554d2626e1b398011f62e98e34733399c91fcf8737"
+  },
+  {
+    "id": "community-technology-after-school",
+    "url": "https://blackboyscode.ca/programs/technology-after-school/",
+    "checkedAt": "2026-12-28T21:13:16.473Z",
+    "status": 200,
+    "state": "matched",
+    "digest": "339074dc1a353c054867a93efb0fad9059a0bda32007a68224d829630f87dce5"
+  }
+]

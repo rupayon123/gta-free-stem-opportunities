@@ -5,6 +5,8 @@ import { MapPin } from "lucide-react";
 import { t } from "@/lib/i18n";
 import type { LanguageCode, Opportunity } from "@/lib/types";
 import { mapLocations, type MapLocation } from "@/lib/mapLocations";
+import { attendanceAddress } from "@/lib/venue";
+import { scheduleNote } from "@/lib/scheduleReview";
 import { formatDateRange } from "@/lib/utils";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./ExplorerMapLocations.css";
@@ -248,7 +250,7 @@ export function ExplorerMap({ items, onSelect, language }: {
           const isCluster = cluster.locations.length > 1;
           const center = map.unproject([cluster.x, cluster.y]);
           const sharedAddress = !isCluster && programs.every((item) => item.address === first.address && item.city === first.city);
-          const locationLabel = sharedAddress ? first.address + ", " + first.city : "this mapped location";
+          const locationLabel = sharedAddress ? attendanceAddress(first) : "this mapped location";
           const markerButton = document.createElement("button");
           markerButton.type = "button";
           markerButton.lang = "en";
@@ -370,16 +372,16 @@ export function ExplorerMap({ items, onSelect, language }: {
             provider.textContent = "Provider: " + item.provider;
             const date = document.createElement("span");
             date.className = "oe-map-location-date";
-            date.textContent = formatDateRange(item.startDate, item.endDate);
+            date.textContent = scheduleNote(item) ?? formatDateRange(item.startDate, item.endDate);
             programButton.append(title, provider, date);
             if (!sharedAddress) {
               const programAddress = document.createElement("span");
               programAddress.className = "oe-map-location-program-address";
-              programAddress.textContent = item.address + ", " + item.city;
+              programAddress.textContent = attendanceAddress(item);
               programButton.append(programAddress);
             }
             programButton.setAttribute("aria-label", item.title + ". Provider: " + item.provider + ". " +
-              date.textContent + (!sharedAddress ? ". " + item.address + ", " + item.city : "") + ". Open details.");
+              date.textContent + (!sharedAddress ? ". " + attendanceAddress(item) : "") + ". Open details.");
             const selectProgram = (event: MouseEvent) => {
               event.stopPropagation();
               popup.remove();
@@ -484,7 +486,7 @@ export function ExplorerMap({ items, onSelect, language }: {
 
   return (
     <div className="oe-map-shell">
-      <div className={`oe-map-canvas${failed ? " oe-map-hidden" : ""}`} ref={containerRef} role="region" aria-label={t(language, "map")} />
+      <div className={`oe-map-canvas${failed ? " oe-map-hidden" : ""}`} ref={containerRef} />
       {ready && !failed && <div className="oe-map-perspective" role="group" aria-label="Map controls" lang="en">
         <button type="button" aria-pressed={!showGroups} onClick={() => setShowGroups(false)}>Venues</button>
         <button type="button" aria-pressed={showGroups} onClick={() => setShowGroups(true)}>Program groups</button>
@@ -498,7 +500,7 @@ export function ExplorerMap({ items, onSelect, language }: {
           <select value="" disabled={!visibleLocations.length} onChange={(event) => chooseLocation(event.target.value)}>
             <option value="">Select a venue to see its programs</option>
             {visibleLocations.slice().sort((a, b) => a.programs[0].address.localeCompare(b.programs[0].address)).map((location) =>
-              <option key={locationKey(location)} value={locationKey(location)}>{location.programs[0].address}, {location.programs[0].city} · {location.programs.length} {location.programs.length === 1 ? "program" : "programs"}</option>)}
+              <option key={locationKey(location)} value={locationKey(location)}>{attendanceAddress(location.programs[0])} · {location.programs.length} {location.programs.length === 1 ? "program" : "programs"}</option>)}
           </select>
         </label>
       </div>}

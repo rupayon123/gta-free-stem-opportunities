@@ -9,6 +9,7 @@ export const volunteerInterests = [
 ] as const;
 export type VolunteerInterest = typeof volunteerInterests[number];
 export interface YouthListing {
+  fundingSummary?: string;
   interests?: VolunteerInterest[];
   schemaVersion: 1;
   id: string;
@@ -39,6 +40,7 @@ export interface YouthListing {
     conflicting: boolean;
     opensAt?: string;
     closesAt?: string;
+    milestones?: { label: string; date: string }[];
     /** Provider's explicit season end; never inferred from a generic directory. */
     seasonEndsOn?: string;
   };
@@ -98,8 +100,11 @@ export function parseYouthListing(input: unknown): YouthListing {
   requireValue(optionalText(a.residency) && (a.restrictions === undefined || (Array.isArray(a.restrictions) && a.restrictions.length <= 20 && a.restrictions.every(v => text(v)))), "restrictions");
   requireValue(x.cost && ["no-fee-evidence", "required-cost", "unknown"].includes(x.cost.status) && text(x.cost.original) && Array.isArray(x.cost.requiredCosts) && x.cost.requiredCosts.length <= 20, "cost evidence");
   for (const c of x.cost.requiredCosts) requireValue(c && text(c.description) && typeof c.mandatory === "boolean" && (c.amount === undefined || (Number.isFinite(c.amount) && c.amount >= 0)) && (c.currency === undefined || /^[A-Z]{3}$/.test(c.currency)), "required cost");
+  requireValue(x.fundingSummary === undefined || (x.pathway === "funding" && text(x.fundingSummary, 160)), "funding summary");
   const v = x.availability;
   requireValue(v && ["open", "closed", "upcoming", "unknown", "conflicting"].includes(v.status) && text(v.original) && typeof v.conflicting === "boolean", "availability evidence");
+  requireValue(v.milestones === undefined || (x.pathway === "funding" && Array.isArray(v.milestones) &&
+    v.milestones.length <= 8 && v.milestones.every(m => m && text(m.label,100) && validLocalDate(m.date))), "milestones");
   for (const date of [v.opensAt, v.closesAt]) requireValue(date === undefined || validTimestamp(date), "application date");
   requireValue(v.opensAt === undefined || v.closesAt === undefined || Date.parse(v.opensAt) < Date.parse(v.closesAt), "application interval");
   requireValue(v.seasonEndsOn === undefined || validLocalDate(v.seasonEndsOn), "season end");

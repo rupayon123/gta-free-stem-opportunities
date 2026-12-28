@@ -1,5 +1,7 @@
 # GTA FREE STEM
 
+> **Local prototype · December 28, 2026.** Follow the [local guide](server/README.md) to run the website and student service together. The public links and release material below describe the upstream project. The student API requires a running server. Tickets are preview-only. Keep this version local.
+
 Find free library events, creative workshops and STEM activities across the Greater Toronto Area—for babies, children, teens, parents and adults. Browse without creating an account.
 
 This repository contains the public website, search tools and source collectors. It also publishes the opportunity feed used by the separate iOS and Android apps.
@@ -48,7 +50,7 @@ Home starts with the original animated science logo, illustrated topics and quic
 5. In Filters, name and **Save filter** to retain your criteria. Choose an existing saved filter to apply it immediately; edits require **Update filter**. **Clear filters** resets the current search without deleting saved filters. **Delete filter** removes only the selected record. Home links back to filters saved in the same browser.
 6. Use the bookmark control to save an activity for later on this browser. Saved items are local to the current browser and website address; no account is needed for browsing.
 
-The [High School guide](https://gta-free-stem.pages.dev/high-school/) separates volunteering, learning, leadership and careers, and scholarships and support. Choose age and grade independently, review provider requirements, or record actual volunteer minutes in a local hours notebook and export a personal CSV. **Teen activities** keeps the existing activity search. The first reviewed collection has no confirmed individual volunteer roles: directories and programme intakes are labelled separately, and school approval is never automatic. Listing summaries may be generated for browsing. Complete original descriptions are available from each result; check the provider for current details and availability. [See the full-description screenshots](docs/showcase/README.md#full-original-descriptions).
+The [High School guide](https://gta-free-stem.pages.dev/high-school/) separates volunteering, learning, leadership and careers, and scholarships and support. Choose age and grade independently, review provider requirements, or record actual volunteer minutes in a local hours notebook and export a personal CSV. **Teen activities** keeps the existing activity search. The local guide separates 47 individual volunteer roles from directories and program intakes. Confirm school approval before starting. Listing summaries may be generated for browsing. Complete original descriptions are available from each result; check the provider for current details and availability. [See the full-description screenshots](docs/showcase/README.md#full-original-descriptions).
 
 ## About the site
 
@@ -107,7 +109,7 @@ Generated translations are browsing summaries, not fully reviewed translations o
 
 Try a wildlife survey, improve a website, make short videos or coach an older adult through a video call. [Find a volunteer role](https://gta-free-stem.pages.dev/volunteer-hours/) by interest, age, grade, region and format. Choose **Taking applications**, **Confirmed free only** or **Mentions volunteer hours** to narrow the list.
 
-The December 12, 2026 review covers 47 individual roles and 20 other student listings. Six roles have evidence of no participation fee. Others say **Check costs**. Travel, equipment or screening can still cost money. Multiple roles may share an application. Confirm the assignment with the organizer and get school approval before starting.
+The December 28, 2026 prototype has 47 individual volunteer roles and 26 other current student listings, including eight funding opportunities and four funding guides. Six roles have evidence of no participation fee. Others say **Check costs**. Travel, equipment or screening can still cost money. Multiple roles may share an application. Confirm the assignment with the organizer and get school approval before starting.
 
 [See a filtered example](docs/showcase/2026-12-12-web/technology.png) · [Check a role’s requirements](docs/showcase/2026-12-12-web/eligibility.png) · [Review organizer sources](docs/research/high-school/volunteer-review.md)
 
@@ -127,7 +129,7 @@ The hours notebook stores actual minutes in this browser's IndexedDB, supports e
 
 ## Privacy and support
 
-Location is optional and session-only. The public support flow is public, so don't include private or sensitive information. Under-13 account storage should remain disabled until a parent-consent flow is in place.
+Location is optional and session-only. The support form sends tickets to the publisher’s private Mission Control inbox. It requires a reply email and accepts up to three screenshots. If you choose GitHub instead, your issue and attachments are public. Leave sensitive information out of all reports. Under-13 account storage should remain disabled until a parent-consent flow is in place.
 
 [Privacy policy](https://gta-free-stem.pages.dev/privacy/) | [Terms](https://gta-free-stem.pages.dev/terms/) | [Support](https://gta-free-stem.pages.dev/support/)
 

@@ -10,11 +10,12 @@ permissions:
 
 jobs:
   refresh:
+    if: github.repository == 'rupayon123/gta-free-stem-opportunities' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     name: Refresh source-backed static database
     runs-on: ubuntu-latest
     concurrency:
       group: gta-free-stem-opportunities-refresh
-      cancel-in-progress: true
+      cancel-in-progress: false
     env:
       GTA_MAX_LIBRARY_OPPORTUNITIES: "25000"
       GTA_LIBRARY_PAGES_PER_SOURCE: "600"
@@ -29,6 +30,17 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+
+      - name: Load the last completed direct page checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin refs/heads/listing-audit
+          git show FETCH_HEAD:state.json > "$RUNNER_TEMP/direct-state.json"
+          echo "GTA_DIRECT_STATE=$RUNNER_TEMP/direct-state.json" >> "$GITHUB_ENV"
+          # The two workflows share a concurrency group. Leave the required
+          # quiet interval even if a manual audit just stopped unexpectedly.
+          echo "INDEX_NOT_BEFORE=$(($(date +%s)+122))" >> "$GITHUB_ENV"
 
       - name: Verify refresh publication safeguards
         run: python3 scripts/test-refresh-publication.py
@@ -48,10 +60,13 @@ jobs:
       - name: Refresh source-backed website database
         env:
           GTA_LIBRARY_RSS_CACHE_DIR: ${{ runner.temp }}/gta-library-rss
-        run: npm run engine:refresh
+        run: |
+          remaining=$((INDEX_NOT_BEFORE-$(date +%s)))
+          if [ "$remaining" -gt 0 ]; then sleep "$remaining"; fi
+          npm run engine:refresh
 
       - name: Build static export
-        run: npm run build
+        run: npm run build:github-pages
 
       - name: Commit refreshed database
         env:

@@ -1,4 +1,5 @@
 "use client";
+import { HomePrograms } from "./OrganizerPicks";
 
 import { useEffect, useState } from "react";
 import { readSavedFilters, savedFilterHref, SAVED_FILTERS_CHANGED, type SavedFilter } from "@/lib/savedFilters";
@@ -7,6 +8,7 @@ import { cityOptions } from "@/lib/filterOptions";
 import { t, translatedCategory } from "@/lib/i18n";
 import { websiteCopy } from "@/lib/websiteCopy";
 import type { LanguageCode } from "@/lib/types";
+import { Neighbourhood } from "./SeasonalScene";
 import { ScienceBrandScene } from "./ScienceBrandScene";
 import { GtaArtwork } from "./GtaArtwork";
 import "./DiscoveryLanding.css";
@@ -65,6 +67,7 @@ export function DiscoveryLanding({ language }: { language: LanguageCode }) {
   const labels = topicLabels[language];
   return <>
     <section className="welcome welcome-simple discovery-welcome" aria-labelledby="welcome-title">
+      <Neighbourhood home />
       <div className="welcome-copy" lang={language}>
         <h1 id="welcome-title">{title.split("\n").map(line => <span key={line}>{line}</span>)}</h1>
         <p className="welcome-intro">{language === "en" ? "Science workshops, library events and more for every age." : c.intro}</p>
@@ -75,6 +78,12 @@ export function DiscoveryLanding({ language }: { language: LanguageCode }) {
       </div>
       <div className="discovery-art"><ScienceBrandScene language={language} /></div>
     </section>
+    <nav aria-label="For high school students" className="home-students" lang="en">
+      <h2>For high school students</h2>
+      <a href="/volunteer-hours/"><GtaArtwork role="volunteer" illustration />Volunteering<ChevronRight size={18} aria-hidden /></a>
+      <a href="/high-school/?pathway=funding"><GtaArtwork role="school" illustration />Scholarships<ChevronRight size={18} aria-hidden /></a>
+      <a href="/high-school/?pathway=hours"><GtaArtwork role="calendar" illustration />Hours notebook<ChevronRight size={18} aria-hidden /></a>
+    </nav>
     <section className="landing-topics" aria-labelledby="topics-title" lang={language}>
       <div className="home-section-heading">
         <h2 id="topics-title">{language === "en" ? "Explore by topic" : c.interests}</h2>
@@ -104,14 +113,15 @@ export function DiscoveryLanding({ language }: { language: LanguageCode }) {
         <button className="soft-button" type="submit" data-science-press>{language === "en" ? "Show activities" : t(language, "applyFilters")}<ArrowRight size={18} aria-hidden="true" /></button>
       </form>
     </section>
-    <section className="home-saved-filters" aria-labelledby="home-saved-filters-heading" lang="en">
+    <HomePrograms />
+    {(savedFilters.length>0 || !!savedFilterError) && <section className="home-saved-filters" aria-labelledby="home-saved-filters-heading" lang="en">
       <h2 id="home-saved-filters-heading">Your saved filters</h2>
       <p>{savedFilterError || (savedFilters.length ? "Saved in this browser." : "Save a filter in Browse to return to it here.")}</p>
       <div className="home-saved-filter-links">
         {savedFilters.map(item => <a key={item.id} href={savedFilterHref(item)}><GtaArtwork role={item.highSchool ? "school" : "filters"} /><bdi>{item.name}</bdi><ArrowRight size={18} aria-hidden="true" /></a>)}
         <a href={browseHref}><GtaArtwork role="filters" /><span>Browse & set filters</span><ArrowRight size={18} aria-hidden="true" /></a>
       </div>
-    </section>
+    </section>}
     <section className="home-next-steps" aria-label="More ways to explore" lang="en">
       <a className="home-next-step" href="/high-school/#discover" data-science-press><GtaArtwork role="school" illustration /><div><h2 lang={language}>{t(language, "highSchool")}</h2><p>Find teen programs, mentors and scholarships.</p></div><ArrowRight size={20} aria-hidden="true" /></a>
       <a className="home-next-step" href="/volunteer-hours/" data-science-press><GtaArtwork role="volunteer" illustration /><div><h2 lang={language}>{t(language, "volunteerHours")}</h2><p>Explore roles and track your community hours.</p></div><ArrowRight size={20} aria-hidden="true" /></a>

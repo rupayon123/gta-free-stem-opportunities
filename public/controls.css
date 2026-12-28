@@ -1,0 +1,82 @@
+/* Keep the system picker, keyboard navigation and touch interaction. The
+   closed select has the same rounded chevron as the site's disclosures. */
+:root {
+  --choice-day: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%231c4962' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --choice-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23e0f6ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --choice-arrow: var(--choice-day);
+}
+:root[data-theme="dark"] { --choice-arrow: var(--choice-night); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --choice-arrow: var(--choice-night); }
+}
+@media (forced-colors: none) {
+  :root body select:not([multiple]):not([size]) {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: var(--choice-arrow);
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: right var(--choice-inset,10px) center;
+    padding-inline-end: calc(28px + var(--choice-inset,10px));
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  :root body select:not([multiple]):not([size]):dir(rtl) {
+    background-position: left var(--choice-inset,10px) center;
+  }
+  :root body select:disabled { cursor: default; }
+  .language-tool select, #oe-sort { --choice-inset: 2px; field-sizing: content; }
+  .hs-filters .hs-age-grade { grid-template-columns: minmax(0,2fr) minmax(7.5rem,3fr); }
+  :is(.guide-questions,.hs-previous,.programs-pagination,.source-guide) details > summary,
+  details.hs-previous > summary {
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:space-between;
+  }
+  :is(.guide-questions,.hs-previous,.programs-pagination,.source-guide) summary::-webkit-details-marker { display:none; }
+  :is(.guide-questions,.hs-previous,.programs-pagination,.source-guide) summary::after {
+    content:"";
+    width:20px;
+    height:20px;
+    flex:none;
+    background: var(--choice-arrow) center / contain no-repeat;
+  }
+  :is(.guide-questions,.programs-pagination,.source-guide) details[open] > summary::after,
+  details.hs-previous[open] > summary::after { transform:rotate(180deg); }
+}
+:root body :is(summary, .org-toggle, .more-paths) svg.lucide-chevron-down {
+  flex:none;
+  width:20px;
+  height:20px;
+  stroke-width:2.4;
+}
+@media (max-width: 410px) {
+  :root body .student-paths .more-paths svg.lucide-chevron-down { width:16px; height:16px; }
+}
+@media (forced-colors:active) {
+  /* The other disclosures have real SVG icons. Keep system markers here. */
+  .programs-pagination details summary { display:list-item; list-style:revert; }
+}
+
+/* Keep More stationary as its row opens. Leave room around focus rings. */
+.student-paths[data-expanded] .more-paths { order:3; }
+.guide-questions details[open] > summary { margin-block-end:10px; }
+@media(max-width:550px) {
+  :root body .gta-site-header .language-tool select { opacity:0; }
+}
+@media(max-width:430px) {
+  .oe-explorer .oe-result-toolbar .oe-result-actions { width:100%; justify-content:space-between; }
+}
+@media(max-width:360px) {
+  .oe-explorer .oe-result-toolbar .oe-view-toggle button span { display:none; }
+}
+
+/* A fractional transition still paints the old text colour for a frame in
+   WebKit. With reduced motion, switch text and background in the same frame. */
+@media (prefers-reduced-motion: reduce) {
+  html:root, html:root *, html:root *::before, html:root *::after {
+    transition: none !important;
+  }
+}

@@ -11,7 +11,8 @@
 - No ads, paid ranking, direct messaging, child date-of-birth collection, or tutoring marketplace features are included.
 - Public policy source: `app/privacy/page.tsx`.
 - Public terms source: `app/terms/page.tsx`.
-- Public support source: `app/support/page.tsx`; the GitHub ticket route is public and must not receive sensitive information. App Store release stays blocked until the owner sets a dedicated monitored `NEXT_PUBLIC_SUPPORT_EMAIL` and verifies the rendered direct contact on the production page.
+- The [support page](../app/support/page.tsx) routes tickets to the publisher’s private Mission Control inbox. A reply email is required for updates. Screenshots are optional. GitHub issues and their attachments are public. Keep sensitive information out of both routes.
+- The App Store contact check remains open until the owner configures a dedicated monitored public contact through `NEXT_PUBLIC_SUPPORT_EMAIL` and verifies it on the production page. See the [release guide](DEPLOYMENT.md#support-contact-and-native-public-release-gates).
 
 Before production cutover:
 

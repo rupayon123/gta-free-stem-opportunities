@@ -326,7 +326,7 @@
   .oe-summary { font-size: 15px; }
   .oe-card-facts li { font-size: 14px; }
   .oe-result-toolbar > p { font-size: 14px; }
-  .oe-sort select { font-size: 13px; max-width: 145px; }
+  .oe-sort select { font-size: 14px; max-width: 168px; }
   .oe-view-toggle button span { display: none; }
   .oe-view-toggle button { min-width: 44px; }
   .oe-active-filters button { font-size: 12px; }
@@ -460,4 +460,30 @@
 }
 @media (max-width: 560px) {
   .oe-explorer .oe-result-toolbar > p { flex: 1 0 max-content; max-width: 100%; }
+}
+.oe-explorer #accessibility { scroll-margin-block-start:104px; }
+.oe-explorer.saved-start { margin:12px auto 48px; max-inline-size:640px; text-align:center; padding:clamp(20px,4vw,50px) clamp(14px,3vw,36px); border-radius:22px; border:1px solid var(--blue-soft); background:var(--surface); }
+.saved-start .gta-artwork { width:76px; height:76px; margin:0 auto 18px; }
+.saved-start h2 { margin-bottom:8px; font-size:clamp(1.4rem,3vw,2rem); }
+.saved-start p { color:var(--muted); }
+.saved-start .oe-primary { background:var(--season-ink); color:var(--surface); display:inline-flex; gap:12px; padding:13px 18px; margin:8px auto 24px; align-items:center; text-decoration:none; border-radius:14px; font-weight:800; }
+.saved-start p a,.oe-student-link a { color:var(--season-ink); font-weight:850; text-decoration:underline; text-underline-offset:3px; }
+.saved-start p:last-child { margin-bottom:0; }
+.oe-student-link { display:flex; align-items:center; gap:12px; padding:16px 20px 8px; background:var(--sky); border-radius:16px; margin:15px 0; }
+.oe-student-link .gta-artwork { width:54px; height:54px; flex-shrink:0; }
+.oe-student-link a { display:flex; gap:10px; align-items:center; min-height:44px; font-size:1rem; }
+.oe-student-link a svg { flex-shrink:0; }
+.oe-student-empty { color:var(--muted); padding:18px 0; }
+@media(max-width:500px){.oe-student-link { padding:15px; } .oe-student-link .gta-artwork { width:36px; height:36px; } .oe-student-link a { margin-top:6px; }}
+.oe-session-picker { display:block; margin:2px 0 12px; font-size:.91rem; font-weight:800; color:var(--season-ink); }
+.oe-session-picker select { display:block; width:100%; min-width:0; color:var(--ink); font-size:1rem; font-family:inherit; background:var(--paper); border:1px solid var(--line); border-radius:10px; min-height:46px; padding:8px; margin-top:5px; text-overflow:ellipsis; cursor:pointer; }
+.oe-explorer :is(.org-toggle,.oe-student-link a) { font-weight:850; }
+.oe-explorer .oe-view-toggle button:disabled { cursor:default; opacity:.68; }
+.oe-explorer .org-actions button { font-size:.95rem; font-weight:800; }
+.oe-explorer .oe-result-toolbar { gap:8px; }
+@media(max-width:500px){
+  .oe-explorer .oe-result-actions { gap:6px; }
+  .oe-explorer .oe-sort select { max-width:168px; font-size:.91rem; }
+  .oe-result-toolbar > p { font-size:.87rem; }
+  .oe-explorer .oe-result-toolbar .oe-view-toggle button { padding-inline:8px; }
 }

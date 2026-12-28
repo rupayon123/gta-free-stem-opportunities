@@ -1,0 +1,34 @@
+.guide-help { width:min(1180px, 100% - 2 * clamp(18px,3.2vw,32px)); margin:auto; padding:24px 0; }
+.help-scene { background:var(--sky); position:relative; border-radius:24px; padding:clamp(20px,4vw,48px); }
+.help-text { position:relative; width:53%; }
+.help-text h1 { font-size:clamp(2rem,4vw,3.3rem); font-weight:1000; margin-bottom:10px; }
+.help-text p { font-size:1.08rem; font-weight:650; max-width:44ch; }
+.help-scene .gta-artwork { position:absolute; width:18%; max-width:170px; height:auto; aspect-ratio:1; right:12%; top:46%; translate:0 -50%; }
+.help-text .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.help-text .hero-actions a { box-shadow:none; }
+.guide-questions,.publisher,.preview-note { max-width:840px; margin:30px auto; }
+.publisher,.preview-note { color:var(--muted); font-weight:650; }
+.guide-questions h2 { font-size:1.8rem; font-weight:900; }
+.guide-questions details { border-top:1px solid var(--control-line); padding-block:6px; }
+.guide-questions summary { font-size:1.1rem; font-weight:850; cursor:pointer; padding:14px 4px; }
+.guide-questions p { margin-bottom:8px; }
+.guide-questions a { display:inline-block; padding:10px 0; margin-right:16px; color:var(--season-ink); font-weight:800; min-height:44px; }
+@media(max-width:760px) {
+ .guide-help { padding:14px 0; }
+ .help-text { width:100%; }
+ .help-text h1 { max-width:71%; }
+ .help-scene .gta-artwork { width:22%; right:6%; top:20%; }
+ .help-scene .shoreline { width:70%; }
+ .help-scene { padding-bottom:42px; }
+ .help-text p { font-size:1rem; }
+ .help-text .hero-actions a { padding:9px; font-size:.9rem; }
+}
+.help-text .support-preview {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border-inline-start: 3px solid var(--season-ink);
+  background: var(--surface);
+  border-radius: 0 9px 9px 0;
+}
+.help-text .support-preview strong { color: var(--season-ink); }

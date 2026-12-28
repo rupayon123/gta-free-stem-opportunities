@@ -1,8 +1,12 @@
+import {createReview,persistReview,previousReview,priorIds,readDead,screenPublication} from "./listing-review";
+import { seriesEvidence } from "../lib/seriesEvidence";
+import { readLibraryIndexes, screenEvents, type LibraryIndex } from "./library-source-review";
 import { attachReviewedTplProgramPolicy, tplProgramSupportObservation } from "../lib/accessibility/reviewedPolicies";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   gradesFromAges,
+  explicitLibraryGrades,
   inferLibraryOpportunityAges,
   inferLibraryOpportunityCategory,
   isLibraryOpportunityStemRelevant
@@ -12,7 +16,7 @@ import type { Category, CommunityFocus, LanguageCode, Opportunity, OpportunityTy
 import { isCompleteLibraryRss, readLibraryRssCache, writeLibraryRssCache, type LibraryRssFetchOptions, type LibraryRssPage } from "./library-rss-cache";
 
 // Official RSS pages currently contain 25 events. The measured source frontier
-// exceeds 6,000 Toronto events; budget explicitly rather than silently slicing.
+// exceeds 7,500 Toronto events; budget explicitly rather than silently slicing.
 const libraryPagesPerSource = Math.max(1, Math.min(600, Math.floor(numericEnv("GTA_LIBRARY_PAGES_PER_SOURCE") ?? 600)));
 const maxLibraryOpportunities = Math.max(160, Math.min(25000, Math.floor(numericEnv("GTA_MAX_LIBRARY_OPPORTUNITIES") ?? 25000)));
 const lookaheadDays = Math.max(30, Math.floor(numericEnv("GTA_LOOKAHEAD_DAYS") ?? 365));
@@ -55,6 +59,7 @@ export type RssItem = {
   virtual: boolean;
   full: boolean;
   locationName?: string;
+  locationDetails?: string;
   number?: string;
   street?: string;
   city?: string;
@@ -105,7 +110,7 @@ function decodeHtml(value: string) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+    .replace(/&apos;|&#39;/g, "'")
     .replace(/&nbsp;/g, " ");
 }
 
@@ -135,6 +140,14 @@ function numberValue(block: string, tag: string) {
   return Number.isFinite(number) ? number : undefined;
 }
 
+// Room names and floor directions belong in details, never in geocoding.
+// Do not expose a private meeting URL, passcode or contact from this field.
+function publicRoom(raw:string) {
+  const label=stripTags(raw);
+  if(!label || label.length>350 || /https?:|www\.|[\w.]@[\w.]|meeting id|pass(?:code|word)|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/i.test(label)) return;
+  return label;
+}
+
 export function parseItems(xml: string): RssItem[] {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)].map((match) => {
     const block = match[1];
@@ -144,7 +157,8 @@ export function parseItems(xml: string): RssItem[] {
 
     return {
       title: stripTags(tagValue(block, "title")),
-      description: stripTags(tagValue(block, "description")),
+      description: stripTags(tagValue(block, "description"))
+        .replace(/\s*\[Start with your own unique description of the Book Club[^\]]{0,220}\]\s*$/i,""),
       link: tagValue(block, "link"),
       categories: tagValues(block, "category").map(stripTags),
       startDate: tagValue(block, "bc:start_date") || tagValue(block, "bc:start_date_local"),
@@ -152,6 +166,7 @@ export function parseItems(xml: string): RssItem[] {
       cancelled: tagValue(block, "bc:is_cancelled") === "true",
       virtual: tagValue(block, "bc:is_virtual") === "true",
       full: tagValue(registration, "bc:is_full") === "true",
+      locationDetails: publicRoom(tagValue(block, "bc:location_details")),
       locationName: tagValue(location, "bc:name") || undefined,
       number: tagValue(location, "bc:number") || undefined,
       street: tagValue(location, "bc:street") || undefined,
@@ -242,6 +257,9 @@ export function shouldInclude(item: RssItem, now = new Date()) {
 }
 
 export function inferCategory(item: RssItem): Category {
+  const session = seriesEvidence(item.description,item.startDate);
+  if (session !== undefined) item = { ...item, description:session,
+    categories:item.categories.filter(tag => !/^(coding & robotics|science & engineering|steam|crafts & hobbies)$/i.test(tag.trim())) };
   // Fiction and screenings can mention robots/science without teaching them.
   // An explicitly educational title (for example Math Storytime or a
   // Stop-Motion Movie Lab) can still earn its real STEM classification.
@@ -251,13 +269,22 @@ export function inferCategory(item: RssItem): Category {
   const specificStemActivity = /\b(?:3d|coding|programming|robotics|engineering|math(?:ematics)?|stem|steam|stop[ -]motion|filmmaking|circuits?|lego|duplo)\b/i.test(item.title);
   if (fiction && !specificStemActivity) return "Library & Community";
   if (readingOrScreening && !explicitLearning) return "Library & Community";
+  // Rotating clubs often carry every topic tag for the year. Do not advertise
+  // a specific discipline on a day for which only a broad club was described.
+  const evidence = item.title+" "+item.description;
+  const classes = item.categories.filter(tag=>!/^coding & robotics$/i.test(tag));
+  if (classes.length !== item.categories.length && !/\b(?:cod(?:e|ing)|robot(?:ics|s)?|arduino|programming|python|sphero|scratch(?:jr)?)\b/i.test(evidence)) {
+    const plain={...item,categories:classes};
+    if (!/\b(?:stem|steam|science|circuits?|engineering|technology|electronics?|lego|keva|duplo|3d (?:design|printing)|makerspace)\b/i.test(evidence)) return "Library & Community";
+    return isLibraryOpportunityStemRelevant(plain) ? inferLibraryOpportunityCategory(plain) : "STEM";
+  }
   return isLibraryOpportunityStemRelevant(item) ? inferLibraryOpportunityCategory(item) : "Library & Community";
 }
 
 function inferType(item: RssItem): OpportunityType {
   const text = `${item.title} ${item.description}`.toLowerCase();
   if (text.includes("drop-in") || text.includes("drop in")) return "Drop-in";
-  if (text.includes("volunteer")) return "Volunteer role";
+  if (/\b(?:volunteer (?:position|role|opportunity|recruitment)|become a volunteer)\b/i.test(item.title)) return "Volunteer role";
   if (text.includes("course") || text.includes("series") || text.includes("weekly")) return "Multi-week program";
   if (text.includes("camp")) return "Camp";
   if (text.includes("hackathon") || text.includes("competition")) return "Competition or hackathon";
@@ -312,6 +339,8 @@ export function toOpportunity(item: RssItem, feed: LibraryFeed, capturedAt = tim
     timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(capturedDate);
   const category = inferCategory(item);
+  // A separate provider statement about service hours must accompany the workshop.
+  const conditionalHours=/\bvolunteer hours? will be given to participants at this workshop with (?:a )?completion of a financial worksheet\b/i.test(item.description);
   const { ageLabel, ...ages } = inferLibraryOpportunityAges(item);
   const startDate = normalizeDate(item.startDate);
   if (!startDate) throw new Error(`Missing or invalid source start date for ${item.title}.`);
@@ -336,6 +365,7 @@ export function toOpportunity(item: RssItem, feed: LibraryFeed, capturedAt = tim
     city: item.city || feed.city,
     region: feed.region,
     address: addressFor(item, feed),
+    ...(item.locationDetails && !item.virtual ? {locationDetails:item.locationDetails} : {}),
     latitude: locationLatitude,
     longitude: locationLongitude,
     virtual: item.virtual,
@@ -346,7 +376,7 @@ export function toOpportunity(item: RssItem, feed: LibraryFeed, capturedAt = tim
     ageMax: ages.max,
     ageLabel,
     ages,
-    grades: gradesFromAges(ages.min, ages.max),
+    grades: explicitLibraryGrades(item)?.grades ?? gradesFromAges(ages.min, ages.max),
     language: allLanguages,
     languages: allLanguages,
     cost: "Free to join",
@@ -356,15 +386,15 @@ export function toOpportunity(item: RssItem, feed: LibraryFeed, capturedAt = tim
     status: "active",
     accessibility: ["Confirm accessibility and accommodation arrangements with the provider.", item.virtual ? "Online event" : "Public library location"],
     equipment: item.virtual ? "Internet-connected device may be needed." : "Check the provider's event page for equipment and materials requirements.",
-    food: "No food listed.",
+    food: /\b(?:snacks?|food|refreshments?)\b/i.test(item.description) ? "The listing mentions food. Check the description and ask about allergies." : "Check with the library about food.",
     capacity: item.capacity ? `${item.capacity} spots listed by source.` : "Check the source page for availability.",
-    commitment: endDate ? "Single scheduled library program or series date from source feed." : "Check the source page for time commitment.",
+    commitment: conditionalHours ? "The provider offers a volunteer hour for completing a financial worksheet. Ask your school for approval before attending." : endDate ? "Check whether the organizer expects attendance at other sessions." : "Check the source page for time commitment.",
     registrationUrl: item.link,
     providerContact: contactFor(item, feed),
-    freeStatusProof: `Official ${feed.organization} public event feed. No-cost library programs only; items with charges, full registration, or cancellation are filtered out before publishing.`,
+    freeStatusProof: `Official ${feed.organization} public event feed. No participation fee was found in the event listing. Confirm materials and registration with the library.`,
     lastVerified: checkedDate,
     trustedSource: true,
-    volunteerHoursEligible: category === "Volunteer Hours",
+    volunteerHoursEligible: category === "Volunteer Hours" || conditionalHours,
     coopEligible: category === "Co-op & SHSM",
     paidPosition: false,
     tags,
@@ -461,7 +491,7 @@ function previousPublishedLibraryCount() {
   }
 }
 
-export async function generateLibraryOpportunities(options: LibraryRssFetchOptions & { fetcher?: typeof fetch; feeds?: LibraryFeed[] } = {}) {
+export async function generateLibraryOpportunities(options: LibraryRssFetchOptions & { fetcher?: typeof fetch; feeds?: LibraryFeed[]; indexes?:LibraryIndex[]; checkIndexes?:boolean } = {}) {
   const startedAt = Date.now();
   const refreshTime = options.now?.() ?? new Date();
   const collectionFeeds = options.feeds ?? feeds;
@@ -538,7 +568,25 @@ export async function generateLibraryOpportunities(options: LibraryRssFetchOptio
   generated.sort((a, b) => new Date(a.startDate).getTime() - new Date(b.startDate).getTime());
   // Reviewed source observation is fixed, never renewed by collection time.
   // This additive producer hook does not infer support from titles or raw notes.
-  const selected = generated.map(item => attachReviewedTplProgramPolicy(item, tplProgramSupportObservation));
+  const indexes = options.indexes ?? (options.checkIndexes ? await readLibraryIndexes() : undefined);
+  const review = indexes ? screenEvents(generated,indexes) : undefined;
+  if(review) {
+    const active=screenPublication(review.accepted,readDead(),refreshTime);
+    const ids=new Set(active.map(r=>r.id));
+    for(const r of review.accepted)if(!ids.has(r.id))review.report.held.push({id:r.id,source:r.sourceUrl,reason:"expired-or-confirmed-withdrawal"});
+    review.accepted=active;
+    for(const source of review.report.sources)source.accepted=active.filter(r=>r.id.startsWith(source.provider+"-rss-")).length;
+    for (const source of review.report.sources) {
+      if (!source.candidates || source.accepted < source.candidates * .9) throw new Error("Review unexpected publisher index coverage before replacing "+source.provider);
+      const stats=feedStats.get(source.provider+"-rss");
+      if (!stats) throw new Error("Missing publisher statistics");
+      stats.acceptedListings=source.accepted;
+    }
+    console.log("Exact publisher index matches after quality checks",review.report.sources,"Held:",review.report.held.length);
+    mkdirSync(".local-review",{recursive:true});
+    writeFileSync(".local-review/library-check.json",JSON.stringify(review.report,null,2)+"\n");
+  }
+  const selected = (review?.accepted ?? generated).map(item => attachReviewedTplProgramPolicy(item, tplProgramSupportObservation));
   const refreshAssessment = evaluateLibraryRefreshHealth({
     generatedAt: earliestCapture ?? refreshTime.toISOString(),
     sources: Array.from(feedStats.values()),
@@ -566,7 +614,16 @@ ${renderLibraryOpportunityRows(selected)}
 
 export const generatedLibrarySourceHealth = ${JSON.stringify(refreshAssessment.health, null, 2)} satisfies LibrarySourceHealth;
 `;
-  if (!dryRun) writeFileSync("lib/generatedLibraryOpportunities.ts", output);
+  if (!dryRun) {
+    if(indexes && review){
+      const prior=previousReview();
+      // Read the previous collection before replacing it, including removed records
+      // which can no longer be found anywhere in the refreshed feed.
+      const summary=createReview(indexes,selected,priorIds(),review.report.held.map(r=>r.id),prior);
+      persistReview(summary);
+    }
+    writeFileSync("lib/generatedLibraryOpportunities.ts", output);
+  }
 
   console.log(`${dryRun ? "Dry run: validated" : "Generated"} ${selected.length} source-backed library opportunities within ${lookaheadDays} days (max ${maxLibraryOpportunities}).`);
   console.log(
@@ -578,7 +635,7 @@ export const generatedLibrarySourceHealth = ${JSON.stringify(refreshAssessment.h
   console.log(`Skipped duplicates: ${excluded.duplicates}.`);
   console.log(`RSS pages: ${fetchedPages} newly fetched; ${cachedPages} reused from the bounded job-local raw RSS cache. Earliest actual source capture: ${refreshAssessment.health.generatedAt}.`);
   console.log(`Size: ${rssBytes} validated RSS bytes processed; ${Buffer.byteLength(JSON.stringify(selected), "utf8")} compact untranslated row JSON bytes; ${Buffer.byteLength(output, "utf8")} generated TypeScript bytes.`);
-  console.log(`Month-specific age labels: ${selected.filter((item) => item.ageLabel).length}. Duration: ${((Date.now() - startedAt) / 1000).toFixed(1)} seconds.`);
+  console.log(`Provider audience labels: ${selected.filter((item) => item.ageLabel).length}. Duration: ${((Date.now() - startedAt) / 1000).toFixed(1)} seconds.`);
   for (const warning of warnings) console.warn(`WARNING: ${warning}`);
 }
 
@@ -586,7 +643,7 @@ export function assertCompleteLibraryPagination(organization: string, exhausted:
   if (!exhausted) throw new Error(`${organization} reached its ${maximumPages}-page budget before the official feed ended. No master file was written; incomplete collections cannot be published.`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve("scripts/generate-library-opportunities.ts")) generateLibraryOpportunities().catch((error) => {
+if (process.argv[1] && resolve(process.argv[1]) === resolve("scripts/generate-library-opportunities.ts")) generateLibraryOpportunities({checkIndexes:true}).catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 });

@@ -45,7 +45,7 @@ export function readLibraryRssCache(url: string, directory: string | undefined, 
 export function writeLibraryRssCache(url: string, directory: string | undefined, page: LibraryRssPage) {
   if (!directory || !isCompleteLibraryRss(page.xml)) return;
   const serialized = JSON.stringify({ schemaVersion: 1, url, capturedAt: page.capturedAt, contentSha256: digest(page.xml), xml: page.xml });
-  // At most 600 configured source-page keys per job, with a fixed size bound.
+  // At most 800 configured source-page keys per job, with a fixed size bound.
   // Oversize valid RSS can still be used; it simply is not cached.
   if (Buffer.byteLength(serialized, "utf8") > maximumEntryBytes) return;
   try {

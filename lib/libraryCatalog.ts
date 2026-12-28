@@ -37,9 +37,16 @@ export function decodeLibraryCatalog(value: unknown, now = new Date()): Opportun
     if ((item.endDate !== undefined && (typeof item.endDate !== "string" || !Number.isFinite(Date.parse(item.endDate)))) || (item.deadline !== undefined && (typeof item.deadline !== "string" || !Number.isFinite(Date.parse(item.deadline))))) throw new Error("Invalid library event schedule.");
     ids.add(item.id as string);
   }
+  const rooms = value.schemaVersion === 2 ? value.rooms : undefined;
+  if(rooms!==undefined && (!record(rooms) || Object.entries(rooms).some(([id,text])=>
+      !ids.has(id) || typeof text!=="string" || !text || text.length>350 || /[<>]|https?:|www\.|[\w.]@[\w.]|meeting id|pass(?:code|word)/i.test(text)))) {
+    throw new Error("Invalid library room details.");
+  }
   return entries.map(item => {
     const { accessibilitySupport, accessibilitySupportUnavailable: _untrustedMarker, ...base } = item as Record<string, unknown>;
-    return { ...base, ...readAccessibilitySupport(accessibilitySupport) };
+    const room=record(rooms) && Object.hasOwn(rooms,base.id as string) ? rooms[base.id as string] : undefined;
+    delete base.locationDetails;
+    return { ...base, ...(room && !base.virtual ? {locationDetails:room} : {}), ...readAccessibilitySupport(accessibilitySupport) };
   }) as Opportunity[];
 }
 

@@ -1,0 +1,70 @@
+:root { --sky:#dcf7f2; --city:#95d5d8; --pine:#218781; --snow:#effcf3; --bank:#b4e6ce; --sun:#ffe59e; --season-ink:#006b69; }
+:root[data-season=winter] { --sky:#def4ff; --city:#92c8e2; --pine:#258198; --snow:#f7fdff; --bank:#bce4f7; --sun:#ffdd88; --season-ink:#006574; }
+:root[data-season=valentine] { --sky:#ffe9ef; --city:#eeafc4; --pine:#af537a; --snow:#fff8fa; --bank:#f9cbd5; --sun:#ffd58e; --season-ink:#9d2853; }
+:root[data-theme=dark] { --sky:#1d4456; --city:#396179; --snow:#86b3c8; --bank:#527f98; --sun:#ffeab1; --season-ink:#85ebd8; }
+:root[data-theme=dark][data-season=valentine] { --sky:#492b44; --city:#884561; --snow:#bd849e; --bank:#9b5575; --season-ink:#ffafcf; }
+.gta-site-header .site-tools .weather-button { background:var(--sky); color:var(--season-ink); }
+.weather-dialog { border:0; border-radius:22px; padding:22px; background:var(--surface); color:var(--ink); width:min(410px,94vw); }
+.weather-dialog::backdrop { background:#0d27488a; }
+.weather-dialog div { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.weather-dialog h2 { margin:0; font-weight:900; }
+.weather-dialog p { color:var(--muted); font-size:.96rem; line-height:1.4; margin:8px 0 16px; }
+.weather-dialog div button { display:grid; place-items:center; width:44px; height:44px; border:0; background:var(--bg); border-radius:50%; }
+.weather-dialog fieldset { border:none; margin:0 0 12px; padding:0; }
+.weather-dialog label { display:flex; align-items:center; gap:12px; padding:10px; font-weight:750; border-radius:12px; min-height:48px; cursor:pointer; }
+.weather-dialog input { width:19px; height:19px; accent-color:var(--season-ink); }
+.weather-dialog fieldset label:has(input:checked) { background:var(--sky); }
+.weather-dialog label svg:last-child:not(:first-of-type) { margin-left:auto; }
+.weather-dialog .primary-button { width:100%; }
+.shore, .weather-fall { position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:inherit; }
+.shoreline { position:absolute; bottom:-1px; right:0; width:57%; height:100%; }
+.weather-fall span { position:absolute; display:block; color:#fff; }
+.weather-fall i { display:block; border-radius:100%; background:currentColor; }
+.weather-fall svg.crystal { color:#62aacc; opacity:.62; }
+.weather-fall .paper-heart { display:none; }
+[data-season=valentine] .paper-heart { display:block; fill:#fc93ad; stroke:#f07896; opacity:.72; }
+[data-season=valentine] .weather-fall .crystal,
+[data-season=classic] :is(.weather-fall,.snowcap,.shore-home) { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-weather=on] .weather-fall span { animation:stem-fall ease-in-out infinite alternate; }
+  @keyframes stem-fall { from {transform:translate(0,-27px) rotate(-14deg);opacity:.45} to{transform:translate(18px,34px) rotate(12deg);opacity:.95} }
+}
+:root .gta-landing { --landing-sky:var(--sky); --landing-accent:var(--season-ink); }
+:root .gta-landing .discovery-welcome .hero-actions .primary-button { background:var(--season-ink); color:var(--surface); }
+:root[data-theme=dark] .gta-landing .discovery-welcome .hero-actions .primary-button { color:var(--bg); }
+.discovery-welcome .shore-home .shoreline { width:62%; }
+.discovery-welcome .welcome-copy,.discovery-welcome .discovery-art { z-index:1; }
+.discovery-art .science-brand-scene { translate:0 -10px; }
+.home-students { width:min(1180px, 100% - 2 * var(--landing-gutter)); display:flex; align-items:center; gap:8px 28px; margin:16px auto 0; padding:0 4px 14px; border-bottom:1px solid var(--blue-soft); }
+.home-students h2 { font-size:1.18rem; margin:0 auto 0 0; font-weight:900; }
+.home-students a { display:inline-flex; gap:8px; align-items:center; min-height:44px; font-weight:850; text-decoration:none; color:var(--landing-accent); }
+.home-students a:hover { text-decoration:underline; }
+.home-students .gta-artwork { width:33px; height:33px; }
+.gta-landing .home-students + .landing-topics { padding-top:16px; }
+@media(max-width:1060px) { .home-students { gap:8px 14px; } .home-students h2 { display:none; } .home-students { justify-content:space-between; } }
+@media(max-width:760px) {
+  .discovery-welcome .shore-home .shoreline { width:57%; opacity:.65; }
+  .discovery-welcome .welcome-copy > * { position:relative; z-index:1; }
+  .discovery-art .science-brand-scene { translate:none; }
+  .home-students { padding:0 0 8px; margin-top:8px; gap:4px; }
+  .home-students a { gap:5px; font-size:clamp(.86rem,3.8vw,1rem); }
+  .home-students .gta-artwork { width:27px; height:27px; }
+  .home-students a:last-child { display:none; }
+  .home-students a svg { width:16px; }
+}
+@media (max-width:378px) { .home-students a svg { display:none; } }
+@media (forced-colors:active) { .shore { display:none; } }
+/* Keep falling details off the reading area, including at large zoom. */
+.weather-fall { mask-image:linear-gradient(90deg,transparent 47%,black 58%); }
+.shoreline { mask-image:linear-gradient(90deg,transparent,black 10%); }
+:root .student-actions button svg { color:inherit; }
+.gta-site-header .gta-masthead { min-width:0; }
+@media(max-width:760px) {
+  .weather-fall { mask-image:linear-gradient(90deg,transparent 61%,black 73%); }
+  .weather-fall span:nth-child(2n) { display:none; }
+  .discovery-welcome .shore-home .shoreline { width:71%; }
+  :root:not([data-season=classic]) .welcome.welcome-simple.discovery-welcome { padding-bottom:36px; }
+}
+.gta-site-header .site-tools .saved-link:is(:hover,.is-active),
+.gta-site-header .site-tools .saved-link b,
+.gta-site-header .mobile-nav a[aria-current] { background:var(--sky); color:var(--season-ink); }

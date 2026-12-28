@@ -1,3 +1,4 @@
+import {createHash as publicAssetHash} from "node:crypto";
 import { getCuratedYouthCatalogue } from "../lib/highSchool/curatedCatalogue";
 import { readFileSync, readdirSync } from "node:fs";
 import { isLegacyNativeSource } from "./native-feed-projection";
@@ -114,10 +115,11 @@ assert(
 );
 const rootLayout = readFileSync("app/layout.tsx", "utf8");
 const recoveryScriptPosition = rootLayout.indexOf('id="gta-asset-recovery"');
-const reportScriptPosition = rootLayout.indexOf('<script src="/mission-control.js" defer />');
+const supportVersion = publicAssetHash('sha256').update(readFileSync('public/mission-control.js')).digest('hex').slice(0,12);
+const reportScriptPosition = rootLayout.indexOf(`<script src={process.env.STEM_LOCAL_BUILD === "1" ? "/mission-control.js" : "/mission-control.js?v=${supportVersion}"} defer />`);
 // The static exporter moves recovery ahead of loadable assets. React must expect the same order.
 assert(recoveryScriptPosition >= 0 && reportScriptPosition > recoveryScriptPosition,
-  "Every page must defer the local ticket dialog script after the startup recovery script.");
+  "The local and versioned public support dialog must both load with defer after startup recovery.");
 for (const policyPath of ["public/_headers", "hosting/static-vercel.json"]) {
   const connectPolicy = readFileSync(policyPath, "utf8").match(/connect-src [^;]+/)?.[0] ?? "";
   assert(connectPolicy.split(" ").includes(reportUrl.origin), `${policyPath} must allow ticket submission to Mission Control.`);

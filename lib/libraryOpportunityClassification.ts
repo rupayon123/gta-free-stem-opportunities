@@ -31,6 +31,11 @@ const trustedStemSourceCategories = new Set([
   "steam"
 ]);
 
+// A named robotics kit is evidence even when the calendar omits the
+// "Coding & Robotics" umbrella tag and lists only the activity for the day.
+const robotDevices = /\b(?:spheros?|(?:blue|bee)[ -]?bots?|ozobots?|lego spike|dash (?:and|&) dot|dash robots?)\b/i;
+const programmingActivity = /\b(?:computer|block|software|game|web|robot|python) programming\b|\bprogramming (?:language|concepts?|skills?|class|lab|workshop|basics|for (?:kids|teens))\b/i;
+
 const obviousNonStemFormats =
   /\b(?:board game|book club|concert|craft(?:ing)?|crafternoon|creative writing|crochet|family time|film|game night|gaming night|karaoke|knit(?:ting)?|movie|painting|poetry|storytime|watch party|writing club)\b/i;
 
@@ -89,6 +94,8 @@ export function isLibraryOpportunityStemRelevant(input: LibraryOpportunityClassi
   const trustedSourceCategory = hasTrustedStemSourceCategory(input.categories);
 
   if (trustedSourceCategory) return true;
+  if (robotDevices.test(title) || programmingActivity.test(title) ||
+      (!obviousNonStemFormats.test(title) && (robotDevices.test(description) || programmingActivity.test(description)))) return true;
 
   const descriptionHasStemEvidence =
     signalsAppearNearby(description, descriptionStemSignals, learningActivitySignals, 180) ||
@@ -101,6 +108,24 @@ export function isLibraryOpportunityStemRelevant(input: LibraryOpportunityClassi
   if (obviousNonStemFormats.test(title)) return titleStemSignals.test(title);
 
   return titleStemSignals.test(title) || descriptionHasStemEvidence;
+}
+
+/** Preserve publisher grade labels. Do not convert a grade into a hard age cutoff. */
+export function explicitLibraryGrades(input: LibraryOpportunityClassificationInput) {
+  for (const value of [input.title, input.description]) {
+    // A mixed audience like "Kindergarten, Grades 1 and 2, and children with
+    // IEPs" cannot be represented as a single inclusive grade range.
+    if (/\bkindergarten\b/i.test(value)) continue;
+    const grade = /\b(?:grades?|gr\.?)\s*(\d{1,2})\b(?:\s*(through|to|and|[-–—&])\s*(\d{1,2})\b)?/i.exec(value);
+    if (!grade || /^(?:\s*[,/]\s*(?:grade\s*)?\d|\s*\+)/i.test(value.slice(grade.index + grade[0].length))) continue;
+    const first = Number(grade[1]);
+    const last = Number(grade[3] ?? first);
+    if (first < 1 || last > 12 || first > last) continue;
+    const grades = /^(?:and|&)$/i.test(grade[2]) && first !== last
+      ? [String(first), String(last)]
+      : Array.from({length: last - first + 1}, (_, i) => String(first + i));
+    return { label: grade[0], grades };
+  }
 }
 
 export function gradesFromAges(min: number, max?: number) {
@@ -131,7 +156,7 @@ export function inferLibraryOpportunityAges(
   const text = normalized(`${input.title} ${input.description} ${input.categories.join(" ")}`);
   const structuredAudience = normalized(input.categories.join(" "));
   const adultsOnly = /\badults?\b/.test(structuredAudience) &&
-    !/\b(?:teens?|children|infants?|bab(?:y|ies)|preschool|birth|all ages)\b/.test(structuredAudience);
+    !/\b(?:teens?|youth|children|infants?|bab(?:y|ies)|preschool|birth|all ages)\b/.test(structuredAudience);
   // Keep source month wording intact for display while storing age filters in
   // years. A course lasting 6-24 months is not an infant audience restriction.
   if (!adultsOnly) {
@@ -157,6 +182,17 @@ export function inferLibraryOpportunityAges(
     const followingUnit = text.slice((explicitRange.index ?? 0) + explicitRange[0].length);
     const nonYearUnit = /^\s*(?:months?|mos?\.?|weeks?|days?)\b/.test(followingUnit);
     if (!nonYearUnit && max >= min && (!adultsOnly || min >= 18)) return { min, max };
+  }
+
+  const grade = explicitLibraryGrades(input);
+  const youth = input.categories.some(category => normalized(category) === "youth");
+  const adults = /\badults?\b/.test(structuredAudience);
+  const numericAudience = /\b(?:teens?|children|preschool)\s*\(\d/.test(structuredAudience);
+  if (!adultsOnly && !numericAudience && (grade || youth)) {
+    // Zero is the catalogue's unbounded lower sentinel. Keep the provider's
+    // actual audience visible instead of guessing a numerical age for youth.
+    const label = grade?.label ?? (adults ? "Youth and adults" : "Youth");
+    return { min: 0, ageLabel: label };
   }
 
   // Official audience categories identify who attends. Narrative mentions of
@@ -186,7 +222,8 @@ export function inferLibraryOpportunityAges(
 
   return {
     min: mins.length ? Math.min(...mins) : 0,
-    max: !includesAdults && !includesAllAges && maxes.length ? Math.max(...maxes) : undefined
+    max: !includesAdults && !includesAllAges && maxes.length ? Math.max(...maxes) : undefined,
+    ...(!adultsOnly && grade ? { ageLabel: grade.label } : {})
   };
 }
 
@@ -233,7 +270,7 @@ export function inferLibraryOpportunityCategory(input: LibraryOpportunityClassif
       description
     );
 
-  if (hasCodingEvidence) return "Coding & Robotics";
+  if (hasCodingEvidence || robotDevices.test(titleAndDescription) || programmingActivity.test(titleAndDescription)) return "Coding & Robotics";
   if (/\b(?:ai|artificial intelligence|machine learning)\b/i.test(titleAndDescription)) return "AI & Digital Media";
   if (fabricationSignals.test(allEvidence)) return "Makerspace & Fabrication";
   if (scienceSignals.test(allEvidence)) return "Science & Engineering";

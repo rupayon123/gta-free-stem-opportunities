@@ -58,7 +58,7 @@
 .hs-filters h3 { font-size: 1.2rem; margin-bottom: 15px; }
 .hs-filters label { display: block; min-width: 0; font-weight: 800; font-size: .96rem; line-height: 1.35; }
 .hs-filters > label { margin-top: 13px; }
-.hs-age-grade { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0,3fr); gap: 10px; }
+.hs-age-grade { display: grid; grid-template-columns: minmax(0, 2fr) minmax(7rem,3fr); gap: 10px; }
 .hs-filters :is(input:not([type=checkbox]),select), .hs-form-field :is(input,textarea) { width: 100%; max-width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--control-line); border-radius: 10px; padding: 8px 9px; font: inherit; font-weight: 500; font-size: 1rem; color: var(--ink); background: var(--surface); margin-top: 5px; }
 .hs-filters .hs-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 3px; cursor: pointer; }
 .hs-check input { width: 20px; height: 20px; flex-shrink: 0; margin: 0; accent-color: var(--hs-action); }

@@ -1,7 +1,10 @@
 import "server-only";
+import { scheduleNote } from "./scheduleReview";
 import { withPublishedLibraryAges } from "./libraryOpportunityClassification";
 import { publicationSnapshotTime, sourceOpportunities } from "./data";
-import { generatedLibraryOpportunities } from "./generatedLibraryOpportunities";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { decodeLibraryCatalog } from "./libraryCatalog";
 import { publicOpportunities } from "./opportunityStatus";
 import type { Opportunity } from "./types";
 
@@ -9,7 +12,16 @@ export const programSiteUrl = "https://gta-free-stem.pages.dev";
 
 // This server-rendered directory is a published snapshot. The interactive
 // browser keeps applying the current clock after a page has been published.
-const publishedPrograms = new Map([...sourceOpportunities, ...generatedLibraryOpportunities.map(withPublishedLibraryAges)].map((program) => [program.id, program]));
+// Reuse the exact validated web projection prepared by prebuild. Importing the
+// entire master into both server graphs duplicates tens of MB of provider data.
+const packed=JSON.parse(readFileSync(join(process.cwd(),"public","library-catalog-v2.json"),"utf8"));
+const snapshot=publicationSnapshotTime();
+if(Date.parse(packed.generatedAt)!==snapshot.getTime())throw new Error("Mismatched directory and core snapshots.");
+const expanded=decodeLibraryCatalog(packed,snapshot);
+const publishedPrograms = new Map([...sourceOpportunities, ...expanded].map(withPublishedLibraryAges).map(program => [program.id,program]));
+if([...publishedPrograms.keys()].filter(id=>/^(?:tpl|markham)-rss-/.test(id)).length!==packed.sourceHealth.library.acceptedListings) {
+  throw new Error("The directory would omit a reviewed library program.");
+}
 export const publicProgramPages = publicOpportunities([...publishedPrograms.values()], publicationSnapshotTime()).sort(
   (a, b) => Date.parse(a.startDate) - Date.parse(b.startDate) || a.id.localeCompare(b.id)
 );
@@ -46,13 +58,14 @@ export function programCategory(program: Opportunity) {
 export function programSummary(program: Opportunity) {
   const place = program.virtual ? "online" : `in ${program.city}`;
   if (programCategory(program) === "Library & Community") {
-    return `A free library event from ${program.provider}, ${place}. Check the provider’s listing for the activity details, eligibility and booking requirements.`;
+    return `A library event from ${program.provider}, ${place}. Check the provider’s listing for the activity details, eligibility and booking requirements.`;
   }
-  return `A free ${programCategory(program).toLowerCase()} opportunity from ${program.provider}, ${place}. Check the provider’s listing for the activity details, eligibility and booking requirements.`;
+  return `A ${programCategory(program).toLowerCase()} opportunity from ${program.provider}, ${place}. Check the provider’s listing for the activity details, eligibility and booking requirements.`;
 }
 
 export function programAgeRange(program: Opportunity) {
   if (program.ageLabel) return program.ageLabel;
+  if(!program.ages.min && !program.ages.max)return program.tags.some(t=>/^all[ -]ages$/i.test(t))?"All ages":"Ask the provider";
   return program.ages.max === undefined
     ? `${program.ages.min}+ years`
     : `${program.ages.min}–${program.ages.max} years`;
@@ -81,6 +94,14 @@ export function formatProgramDateTime(value: string) {
 }
 
 export function programSchedule(program: Opportunity) {
+  const warning = scheduleNote(program);
+  if (warning) return warning;
+  if(program.endDate && program.startDate.includes("T") && program.startDate!==program.endDate) {
+    const first=parsedProgramDate(program.startDate), last=parsedProgramDate(program.endDate);
+    if(last>first) return new Intl.DateTimeFormat("en-CA",{
+      year:"numeric", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZone:"America/Toronto"
+    }).formatRange(first,last);
+  }
   const start = formatProgramDateTime(program.startDate);
   return program.endDate && program.endDate !== program.startDate
     ? `${start} to ${formatProgramDateTime(program.endDate)}`
@@ -114,7 +135,7 @@ export function programCityAnchor(city: string) {
 
 function programMetadataBase(program: Opportunity) {
   const location = program.virtual ? "Online" : program.address.split(",")[0] || program.city;
-  return `${program.title} · ${location} · ${formatProgramDateTime(program.startDate)}`;
+  return `${program.title} · ${location} · ${scheduleNote(program) ? formatProgramDate(program.startDate) : formatProgramDateTime(program.startDate)}`;
 }
 
 export function programMetadataTitle(program: Opportunity) {

@@ -30,7 +30,7 @@ const audience = [
   { ...events[0], id: "bad", ages: { min: NaN } },
   { ...events[0], id: "reverse", ages: { min: 13, max: 10 } }
 ];
-for (const selection of [all, any]) {
+for (const selection of [all, any, { ...DEFAULT_FILTERS, age:"4" }]) {
   assert.deepEqual(filterOpportunities(audience, selection, null, { includeNonPublic: true }).map(x => x.id), ["all-ages", "zero"]);
 }
 assert.equal(filterOpportunities(audience, DEFAULT_FILTERS, null, { includeNonPublic: true }).length, 5);

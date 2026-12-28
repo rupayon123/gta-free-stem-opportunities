@@ -1,0 +1,31 @@
+name: Check individual library event pages
+
+on:
+  schedule:
+    - cron: "48 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  direct-audit:
+    if: github.repository == 'rupayon123/gta-free-stem-opportunities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 310
+    permissions:
+      contents: write
+    concurrency:
+      group: gta-free-stem-opportunities-refresh
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Test direct page classification and pacing offline
+        run: |
+          python3 -B scripts/test-direct-audit.py
+          python3 -B scripts/test-direct-schedule.py
+
+      - name: Check event pages and checkpoint the listing-audit branch
+        run: python3 -B scripts/direct-audit.py --ci --seconds 17400 --state "$RUNNER_TEMP/state.json"

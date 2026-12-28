@@ -17,8 +17,12 @@ FILES = (
     "lib/generatedDiscoveryReview.ts",
     "public/opportunities.json",
     "public/opportunities-v2.json",
+    "server/listing-review.json",
+    "server/source-status.json",
+    "server/community-status.json",
+
 )
-GATES = ["ci", "audit --omit=dev --audit-level=high", "run engine:refresh", "run build"]
+GATES = ["ci", "audit --omit=dev --audit-level=high", "run engine:refresh", "run build:github-pages"]
 
 
 class PublicationTests(unittest.TestCase):
@@ -179,7 +183,7 @@ if sys.argv[1:] == ['run', 'engine:refresh']:
         self.assertNotEqual(self.run_helper(FAIL_ENGINE="1").returncode, 0)
         self.assertEqual(self.remote_head(), tip)
         self.assertEqual(sum(cmd[0] == "push" for cmd in self.commands("git")), 1)
-        self.assertNotIn(["run", "build"], self.commands("npm"))
+        self.assertNotIn(["run", "build:github-pages"], self.commands("npm"))
 
     def assert_failed_retry_gate_preserves_remote(self, gate):
         tip = self.advance()
@@ -216,7 +220,7 @@ if sys.argv[1:] == ['run', 'engine:refresh']:
         self.assert_failed_retry_gate_preserves_remote("audit --omit=dev --audit-level=high")
 
     def test_failed_retry_build_keeps_accepted_remote_unchanged(self):
-        self.assert_failed_retry_gate_preserves_remote("run build")
+        self.assert_failed_retry_gate_preserves_remote("run build:github-pages")
 
     def test_rejection_without_remote_advance_does_not_reset(self):
         tip = self.remote_head()

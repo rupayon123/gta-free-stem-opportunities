@@ -170,7 +170,9 @@ export default function RootLayout({
           id="gta-asset-recovery"
           dangerouslySetInnerHTML={{ __html: createAssetRecoveryScript(getDeploymentAssetOrigin()) }}
         />
-        <script src="/mission-control.js" defer />
+        <link rel="stylesheet" href="/controls.css" />
+        <script src="/listing-status.js" data-local-review={process.env.NEXT_PUBLIC_STEM_LOCAL === "1" ? "yes" : "no"} defer />
+        <script src={process.env.STEM_LOCAL_BUILD === "1" ? "/mission-control.js" : "/mission-control.js?v=1a0d909f9e6b"} defer />
         <meta name="geo.region" content="CA-ON" />
         <meta name="geo.placename" content="Greater Toronto Area" />
         <meta name="theme-color" content="#0d6673" />

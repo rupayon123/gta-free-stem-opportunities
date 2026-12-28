@@ -40,7 +40,7 @@ const pages = {
   volunteerHours: {
     path: "/volunteer-hours/",
     title: "High School Volunteer Opportunities and Hours in the GTA",
-    description: "Find student volunteer roles by age, region and time commitment. Check school requirements and track completed hours in a private notebook on this browser.",
+    description: "Filter volunteer roles by age and region, then compare time commitments. Check school requirements and track completed hours in a private notebook on this browser.",
     heading: "Plan and record your volunteering",
     intro: "Understand provider requirements and your school’s process. Programme applications and directories do not guarantee a placement.",
     points: ["Distinguish actual roles, programme intakes and provider directories.", "Confirm age, costs and commitment before agreeing.", "Record completed time and export a personal CSV, separate from school approval."],
@@ -104,14 +104,14 @@ const pages = {
     path: "/support/",
     title: "Support",
     description:
-      "Public support for the GTA FREE STEM Apple app and website, including app problems, listing corrections, accessibility concerns, and privacy questions.",
+      "Get help with the GTA FREE STEM website or the iOS and Android apps. Report a listing problem, accessibility concern or privacy question.",
     heading: "GTA FREE STEM support",
     intro:
-      "Get help with the Apple app or website, report a broken listing, or start a privacy request without a paid support service.",
+      "Get help with the apps or website, report a broken listing or start a privacy request.",
     points: [
-      "Open a public support ticket for an app or website problem.",
+      "Send a ticket to the publisher’s private support inbox.",
       "Report listing corrections with a public provider source.",
-      "Keep passwords, precise location, child information, and other private facts out of public tickets."
+      "Leave passwords, precise locations and children’s information out of reports and screenshots."
     ],
     keywords: "GTA FREE STEM support, STEM opportunity app help, GTA FREE STEM privacy support"
   },

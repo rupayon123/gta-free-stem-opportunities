@@ -49,18 +49,18 @@ export const searchFillerTerms: Record<LanguageCode, readonly string[]> = {
 // of the interface language. A topic or a library alias alone is not a marker.
 export const searchRequestMarkers: Record<LanguageCode, readonly string[]> = {
   en: [], // English request words are already shared by every filler list.
-  fr: ["je cherche"],
+  fr: ["je cherche", "pour enfants", "pour les enfants"],
   zh: ["我想找"],
   yue: ["我想搵"],
   pa: ["ਮੈਨੂੰ"],
   ur: ["مجھے"],
   ta: ["எனக்கு"],
   tl: ["gusto ko"],
-  es: ["quiero"],
+  es: ["quiero", "para niños", "para niñas"],
   ar: ["أبحث عن", "أريد", "اريد"],
   fa: ["من دنبال"],
   hi: ["मुझे"],
-  pt: ["quero"],
+  pt: ["quero", "para crianças"],
   gu: ["મને"],
   bn: ["আমি"],
   ja: ["探してください"],
@@ -143,3 +143,40 @@ export const sourceTopicSearchAliases: readonly {
     aliases: ["community", "conversation", "language practice", ...topicTerms("conversation")]
   }
 ];
+
+// These search concepts are narrower than the combined catalogue categories.
+// A request for robots needs actual robotics evidence, even on a row tagged
+// "Coding & Robotics". All other words in the request remain mandatory.
+export const activitySearchTerms = {
+  coding: ["code", "coder", "coders", "programming", "codng", "coding", "codign", "codding", "codage", "programmation", "programación", "programação", "编程", "編程", "코딩", "コーディング", "कोडिंग", "কোডিং", "கோடிங்", "કોડિંગ", "ਕੋਡਿੰਗ", "کوڈنگ", "البرمجة", "برمجة", "برنامه‌نویسی", "kódolás"],
+  robotics: ["robot", "robots", "robotic", "robotics", "robtoics", "robitics", "robtics", "robotcis", "robotique", "robótica", "robotika", "机器人", "機器人", "機械人", "ロボット工学", "ロボット", "로봇공학", "로봇", "रोबोटिक्स", "রোবোটিক্স", "ரோபோடிக்ஸ்", "રોબોટિક્સ", "ਰੋਬੋਟਿਕਸ", "روبوٹکس", "الروبوتات", "رباتیک"],
+  ai: ["ai", "artificial intelligence", "intelligence artificielle", "inteligencia artificial", "inteligência artificial", "人工智能", "人工知能", "인공지능", "الذكاء الاصطناعي", "هوش مصنوعی"],
+  science: ["science", "sciences", "scince", "sceince", "ciencia", "ciencias", "ciência", "科学", "科學", "과학", "विज्ञान", "বিজ্ঞান", "அறிவியல்", "વિજ્ઞાન", "ਵਿਗਿਆਨ", "سائنس", "العلوم"],
+  kids: ["kid", "kids", "child", "children", "enfant", "enfants", "niños", "niñas", "crianças", "孩子", "儿童", "兒童", "小朋友", "子供", "こども", "어린이", "बच्चों", "শিশুদের", "குழந்தைகள்", "બાળકો", "ਬੱਚਿਆਂ", "بچوں", "الأطفال", "للأطفال", "کودکان", "bata", "gyerekek"],
+  teens: ["teen", "teens", "teenager", "teenagers", "ados", "adolescents", "adolescentes", "青少年", "청소년", "المراهقين"],
+  family: ["family", "families", "famille", "familles", "familia", "familias", "家庭", "親子", "亲子", "家族", "가족"],
+  class: ["class", "classes", "clases", "cours", "aulas"],
+  machinelearning: ["machine learning", "machine-learning", "apprentissage automatique"],
+  datascience: ["data science", "science des données", "ciencia de datos"],
+  sciencefiction: ["science fiction", "science-fiction"],
+  printing3d: ["3d printing", "3d print", "3d printers", "3d printer", "impression 3d", "impresión 3d"]
+} as const;
+
+export type ActivitySearchTerm = keyof typeof activitySearchTerms;
+
+// Match the provider's subject rather than an automatically assigned label or
+// incidental reference (e.g. scratch art, a family tree or a QR code).
+export const activitySourceSignals: Record<ActivitySearchTerm, RegExp> = {
+  coding: /\b(?:coders?|coding|python|javascript|html|css|arduino|scratch jr|(?:computer|robot|software|block|python|game|web) programming|programming (?:language|skills?|concepts?|class|lab|workshop|basics|for (?:kids|teens))|(?:write|learn|to|with) code|code (?:club|camp|lab|a game|your|for kids)|hour of code)\b/,
+  robotics: /\b(?:robotics?|robots?|(?:blue|bee)[ -]?bots?|ozobots?|spheros?|lego spike|dash (?:and|&) dot)\b/,
+  ai: /\b(?:ai|artificial intelligence|machine[ -]learning|chatgpt)\b/,
+  science: /\b(?:sciences?(?![ -]fiction)|scientists?|scientific|physics|chemistry|biology|astronomy|geology|engineering|circuits?|electricity|magnets?|ecosystems?|ecology|experiments)\b/,
+  kids: /\b(?:kids?|child|children|preschoolers?)\b/,
+  teens: /\b(?:teens?|teenagers?|teenage)\b/,
+  family: /\b(?:families|family(?! (?:trees?|history|doctor|members?|law|archives?|photos?|records?|genealogy))|parents? (?:and|or) (?:their )?children|children (?:and|with) (?:their )?(?:parents?|caregivers?))\b/,
+  class: /\b(?:class(?:es)?|courses?|lessons?|workshops?|bootcamps?|labs?)\b/,
+  machinelearning: /\bmachine[ -]learning\b/,
+  datascience: /\bdata science\b/,
+  sciencefiction: /\bscience[ -]fiction\b/,
+  printing3d: /\b3d[ -]print(?:ing|ers?|s)?\b/
+};

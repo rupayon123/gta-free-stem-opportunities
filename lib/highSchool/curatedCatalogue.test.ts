@@ -4,9 +4,9 @@ import { getCuratedYouthCatalogue } from "./curatedCatalogue";
 import { evaluateYouthListing, parseYouthListing, volunteerInterests } from "./model";
 import { hasLegacyTeenFilterParams, preserveTeenActivityView } from "../explorerFilterParams";
 
-import { blankStudentFilters, studentResults } from "./studentResults";
+import { blankStudentFilters, followUpNote, studentResults } from "./studentResults";
 
-const now = "2026-12-12T17:00:00Z";
+const now = "2026-12-29T17:00:00Z";
 test("reviewed content never counts a programme intake or directory as an individual role", () => {
   const catalogue = getCuratedYouthCatalogue();
   assert.equal(catalogue.state, "ready"); assert(catalogue.listings.length >= 40);
@@ -19,7 +19,10 @@ test("reviewed content never counts a programme intake or directory as an indivi
   assert(roles.length >= 47);
   assert(roles.every(row => row.pathway === "volunteer" && row.interests?.length && row.commitmentOriginal));
   assert.deepEqual(new Set(roles.flatMap(row => row.interests)), new Set(volunteerInterests));
-  assert.equal(decisions.filter(row => row.verifiedFreePrograms).length, 6);
+  const freePrograms = catalogue.listings.filter((_,i)=>decisions[i].verifiedFreePrograms);
+  assert.equal(freePrograms.length, 8);
+  for(const id of ["eup-build-canada-2027","your-voice-is-power-2027"]) assert(freePrograms.some(row=>row.id===id));
+  assert(!freePrograms.some(row=>row.id==="shad-summer-fee-assistance-2027"));
   assert.equal(decisions.filter(row => row.directorySection).length, 1);
   assert(decisions.every(row => !row.mapPin && !row.schoolApproved && row.autoCredit === 0));
 });
@@ -84,7 +87,7 @@ test("school hours, age, format and region narrow organizer records independentl
 test("expired reviews show separate contacts only, never closed, future, conflicting or held records", () => {
   const rows = getCuratedYouthCatalogue().listings;
   const row = rows.find(x => x.id === "newmarket-chess-mentor")!;
-  const later = "2027-01-15T17:00:00Z";
+  const later = "2027-01-29T17:00:00Z";
   const check = (sample: typeof row) => studentResults([sample], "volunteer", later, blankStudentFilters);
   assert.deepEqual(check(row).previous, [[row.sourceUrl,row.provider]]);
   assert.equal(check(row).matches.length,0);
@@ -121,7 +124,7 @@ test("student interests combine with eligibility, source evidence, hours and int
   for (const interests of [[], ["Art"], ["Tutoring","Tutoring"], "Technology"]) {
     assert.throws(() => parseYouthListing({...rows[0],interests}));
   }
-  const old = studentResults(rows,"volunteer","2027-01-16T17:00:00Z",{...blankStudentFilters,accepting:true});
+  const old = studentResults(rows,"volunteer","2027-01-29T17:00:00Z",{...blankStudentFilters,accepting:true});
   assert.equal(old.matches.length + old.previous.length,0);
 });
 
@@ -135,4 +138,45 @@ test("first results include practical fee-confirmed choices outside food service
   assert(!get({region:"Halton"}).includes("uplus-web-accessibility"));
   assert(get({delivery:"virtual",interest:"Tutoring"}).includes("cyber-seniors-online-mentor"));
   assert.equal(get({query:"volunteering with animals",age:"13"}).length,1);
+});
+
+test("everyday searches use eligibility, volunteer actions and fee evidence",()=>{
+  const {listings}=getCuratedYouthCatalogue();
+  const search=(query:string)=>studentResults(listings,"volunteer",now,{...blankStudentFilters,query}).matches;
+  assert.equal(search("volunteer opportunities").length,search("").length);
+  assert(search("volunteer opportunities with animals for 16 year olds").some(({row})=>row.id==="twc-wildlife-support"));
+  assert(!search("volunteer opportunities with animals for 14 year olds").some(({row})=>row.id==="twc-wildlife-support"));
+  assert(search("free volunteering").every(({decision})=>decision.freeBadge));
+  assert(studentResults(listings,"funding",now,{...blankStudentFilters,query:"scholarships for grade 11"}).matches.length);
+});
+
+test("provider names still match when a word doubles as a topic alias", () => {
+  const { listings } = getCuratedYouthCatalogue();
+  for (const query of ["Ontario Tech", "Ontario Tech University"]) {
+    const { matches } = studentResults(listings, "funding", now, { ...blankStudentFilters, query });
+    assert.equal(matches[0]?.row.id, "ontario-tech-first-robotics");
+  }
+  const tech = studentResults(listings, "volunteer", now, { ...blankStudentFilters, query: "tech" });
+  assert(tech.matches.some(({ row }) => row.id === "cyber-seniors-online-mentor"));
+});
+
+test("free intake excludes guides, unconfirmed availability, paid study and registration after the free cutoff", () => {
+  const { listings } = getCuratedYouthCatalogue();
+  for (const pathway of ["funding", "learning", "leadership-careers", "volunteer"] as const) {
+    const { matches } = studentResults(listings, pathway, now, { ...blankStudentFilters, freeOnly: true });
+    assert(matches.length > 0);
+    assert(matches.every(({ row, decision }) => decision.freeBadge && row.cost.status === "no-fee-evidence" &&
+      !["resource", "provider-directory"].includes(row.listingKind) && ["open", "upcoming"].includes(decision.effectiveStatus)));
+  }
+  const essay = listings.find(row => row.id === "horizon-essay-free-entry-2027")!;
+  const after = "2027-01-18T14:00:00Z";
+  const results = studentResults([essay], "funding", after, blankStudentFilters);
+  assert.equal(results.matches.length, 0);
+  assert.deepEqual(results.followUps.map(step => step.date), ["2027-01-24"]);
+  assert.match(followUpNote(essay), /Late registration costs \$5/);
+  assert(!followUpNote({ ...essay, checkedAt: after }).includes("$5"));
+  for (const filters of [{ freeOnly: true }, { accepting: true }, { query: "free" }]) {
+    const filtered = studentResults([essay], "funding", after, { ...blankStudentFilters, ...filters });
+    assert.equal(filtered.matches.length + filtered.followUps.length, 0);
+  }
 });

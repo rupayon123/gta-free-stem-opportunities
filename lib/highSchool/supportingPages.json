@@ -1,0 +1,119 @@
+[
+  {
+    "id": "schulich-leader-nomination-2027",
+    "main": "https://schulichleaders.com/apply/",
+    "url": "https://schulichleaders.com/faq/",
+    "label": "Award amounts and selection rules",
+    "signals": [
+      "120 000 scholarships",
+      "100 000 scholarships",
+      "engineering"
+    ]
+  },
+  {
+    "id": "horatio-alger-application-guide",
+    "main": "https://horatioalger.ca/scholarships-and-services/undergraduate-scholarships/",
+    "url": "https://horatioalger.ca/scholarships-and-services/scholarships/",
+    "label": "Application window for the class of 2028",
+    "signals": [
+      "class of 2028",
+      "January 1 March 31"
+    ]
+  },
+  {
+    "id": "horatio-alger-application-guide",
+    "main": "https://horatioalger.ca/scholarships-and-services/undergraduate-scholarships/",
+    "url": "https://horatioalger.ca/undergraduate-applicant-faq/",
+    "label": "Deadline time, fees and supporting documents",
+    "signals": [
+      "12 00 p m eastern time on March 31",
+      "no fees to apply",
+      "supplemental materials"
+    ]
+  },
+  {
+    "id": "exploravision-stem-prizes-2027",
+    "main": "https://www.exploravision.org/rules-requirements/",
+    "url": "https://www.exploravision.org/faqs/",
+    "label": "Free entry and team size",
+    "signals": [
+      "no entry fee",
+      "two three or four students"
+    ]
+  },
+  {
+    "id": "exploravision-stem-prizes-2027",
+    "main": "https://www.exploravision.org/rules-requirements/",
+    "url": "https://www.exploravision.org/prizes/",
+    "label": "Prize options",
+    "signals": [
+      "ExploraVision",
+      "savings bond",
+      "5 000 in cash"
+    ]
+  },
+  {
+    "id": "shad-summer-fee-assistance-2027",
+    "main": "https://www.shad.ca/participate/",
+    "url": "https://www.shad.ca/apply/",
+    "label": "Application dates",
+    "signals": [
+      "Shad 2027 applications",
+      "Jan 6 11 59 p m ET"
+    ]
+  },
+  {
+    "id": "ontario-tech-first-robotics",
+    "main": "https://safa.ontariotechu.ca/awards-bursaries-and-scholarships/undergraduate-student-finances/scholarships/index.php",
+    "url": "https://admissions.ontariotechu.ca/applicant-information/ontario-high-school-applicants.php",
+    "label": "Ontario application and award dates",
+    "signals": [
+      "First Robotics Canada Scholarship",
+      "February 18",
+      "January 15"
+    ]
+  },
+  {
+    "id": "your-voice-is-power-2027",
+    "main": "https://www.yourvoiceispower.ca/",
+    "url": "https://www.yourvoiceispower.ca/page/official-rules/",
+    "label": "Contest rules and deadline",
+    "signals": [
+      "June 25 2027",
+      "no purchase necessary",
+      "Eastern time"
+    ]
+  },
+  {
+    "id": "zooniverse-strange-galaxies",
+    "main": "https://www.zooniverse.org/projects/vitorms/looking-for-strange-galaxies",
+    "url": "https://blog.zooniverse.org/2025/04/02/fulfilling-service-hour-requirements-through-zooniverse-2/",
+    "label": "How to document volunteer time",
+    "signals": [
+      "signed volunteer certificate",
+      "registration is not required",
+      "sign individual forms"
+    ]
+  },
+  {
+    "id": "zooniverse-strange-galaxies",
+    "main": "https://www.zooniverse.org/projects/vitorms/looking-for-strange-galaxies",
+    "url": "https://www.zooniverse.org/get-involved/volunteer",
+    "label": "Participation and parent approval",
+    "signals": [
+      "no minimum time",
+      "under 16",
+      "registration"
+    ]
+  },
+  {
+    "id": "zooniverse-strange-galaxies",
+    "main": "https://www.zooniverse.org/projects/vitorms/looking-for-strange-galaxies",
+    "url": "https://www.zooniverse.org/projects/vitorms/looking-for-strange-galaxies/about/faq",
+    "label": "Project tutorial and common questions",
+    "signals": [
+      "looking for strange galaxies",
+      "astronomy experience no"
+    ]
+  }
+]

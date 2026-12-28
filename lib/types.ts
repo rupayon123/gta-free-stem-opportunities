@@ -109,6 +109,7 @@ export type Opportunity = {
   city: string;
   region: Region;
   address: string;
+  locationDetails?: string;
   latitude: number;
   longitude: number;
   virtual: boolean;

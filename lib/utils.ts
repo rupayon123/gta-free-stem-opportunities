@@ -34,18 +34,24 @@ export function coordinatesFromPostal(postalCode: string): Coordinates | null {
   return { ...match };
 }
 
+const shortDay = new Intl.DateTimeFormat("en-CA", {timeZone: DISPLAY_TIME_ZONE, month:"short", day:"numeric"});
+const yearMonth = new Intl.DateTimeFormat("en-CA", {timeZone: DISPLAY_TIME_ZONE, month:"long", year:"numeric"});
+const hourMinute = new Intl.DateTimeFormat("en-US", {timeZone: DISPLAY_TIME_ZONE, hour:"numeric",minute:"2-digit",hour12:true});
+const timeOfDay = (date: Date) => hourMinute.format(date).toLowerCase().replace(/:00(?=\s)/,"").replace(/\s+/g," ");
+export function sessionMonth(startDate:string) {
+  return yearMonth.format(new Date(startDate.length===10?startDate+"T12:00:00Z":startDate));
+}
 export function formatDateRange(startDate: string, endDate?: string) {
-  const formatter = new Intl.DateTimeFormat("en-CA", {
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZone: DISPLAY_TIME_ZONE
-  });
-  const start = formatter.format(new Date(startDate));
-  if (!endDate) return start;
-  const end = formatter.format(new Date(endDate));
-  return `${start} - ${end}`;
+  const start=new Date(startDate.length===10 ? startDate+"T12:00:00Z":startDate);
+  const from=shortDay.format(start);
+  if(startDate.length===10)return from;
+  const time=timeOfDay(start);
+  if(!endDate)return from+" · "+time;
+  const end=new Date(endDate);
+  const to=shortDay.format(end), finish=timeOfDay(end);
+  if(from!==to)return from+" · "+time+" – "+to+" · "+finish;
+  const samePeriod=time.slice(-2)===finish.slice(-2);
+  return from+" · "+(samePeriod?time.slice(0,-3):time)+"–"+finish;
 }
 
 export function formatDeadline(deadline?: string) {
@@ -57,11 +63,12 @@ export function formatDeadline(deadline?: string) {
   }).format(new Date(deadline));
 }
 
-export function createCalendarFile(opportunity: Opportunity) {
+export function createCalendarFile(opportunity: Pick<Opportunity, "id"|"title"|"startDate"|"endDate"|"summary"|"provider"|"freeStatusProof"|"registrationUrl"|"address"|"locationDetails">) {
   const start = toIcsDate(opportunity.startDate);
   const end = toIcsDate(opportunity.endDate ?? opportunity.startDate);
   const description = [
     opportunity.summary,
+    ...(opportunity.locationDetails ? ["Room or floor: "+opportunity.locationDetails] : []),
     "",
     `Provider: ${opportunity.provider}`,
     `Free status: ${opportunity.freeStatusProof}`,
@@ -131,8 +138,8 @@ export function filterOpportunities(
         const { min, max } = opportunity.ages;
         if (!Number.isFinite(min) || min < 0 || (max !== undefined && (!Number.isFinite(max) || max < min))) return false;
         // The library classifier also emits 0+ when it cannot determine a range.
-        // Only offer that ambiguous range to multiple ages with an all-ages audience marker.
-        if (ages.length > 1 && min === 0 && max === undefined &&
+        // Require an explicit all-ages marker for every numeric-age search.
+        if (min === 0 && max === undefined &&
           ![...opportunity.tags, ...opportunity.grades, opportunity.ageLabel ?? ""].some(label => /^all[ -]ages$/i.test(label.trim()))) return false;
         const fits = (age: number) => age >= min && (max === undefined || age <= max);
         const matches = filters.matchAnyAge ? ages.some(fits) : ages.every(fits);

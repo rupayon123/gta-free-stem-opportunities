@@ -50,7 +50,7 @@ export function isOpportunityDateExpired(opportunity: Opportunity, now = new Dat
       return value < gtaDate;
     }
     const timestamp = dateValue(value);
-    return timestamp !== null && timestamp < now.getTime();
+    return timestamp !== null && timestamp <= now.getTime();
   });
 }
 
